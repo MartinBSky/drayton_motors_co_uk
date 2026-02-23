@@ -1,0 +1,20 @@
+@import "bootstrap/scss/functions";
+
+@import "bootstrap/scss/variables";
+
+@import "bootstrap/scss/utilities";
+
+$utilities: (
+  "font-size": (
+    property: "font-size",
+    class: fs,
+    values: (
+      1: var(--bsk-h1-font-size),
+      2: var(--bsk-h2-font-size),
+      3: var(--bsk-h3-font-size),
+      4: var(--bsk-h4-font-size),
+      5: var(--bsk-h5-font-size),
+      6: var(--bsk-h6-font-size),
+    )
+  ),
+);

@@ -1,0 +1,29 @@
+// reorder
+
+// reorder content panels for mobile
+
+.reorder {
+
+  @media only screen and (width <= 991px) {
+
+    div:first-of-type:is(.tl-grid-img-block-aside) {
+      order: 1;
+      margin-bottom: var(--bsk-spacer-0);
+    }
+
+    div:nth-of-type(2):is(.tl-grid-img-block) {
+      margin-bottom: var(--bsk-spacer-4);
+    }
+  }
+}
+
+
+// reorder any child of col-6 for mobile
+
+.reorder {
+
+    .col-lg-6:is(div:first-of-type) {
+      order: 1;
+    }
+  }
+
