@@ -1,0 +1,36 @@
+<template bsk-element="bsk-anchor-group">
+    <style>
+        bsk-anchor-group .sticky {
+            position: relative;
+            transition: top .5s;
+            z-index: 999;
+            opacity: 0.95;
+        }
+
+        bsk-anchor-group .sticky.fixed {
+            position: fixed;
+            top: 0;
+        }
+        bsk-anchor-group .nav-link {
+            color: var(--bs-dark);
+        }
+
+        bsk-anchor-group .nav-link.active {
+            color: var(--bs-primary) !important;
+        }
+    </style>
+    <section @vue:mounted="init($el)" class="sticky w-100" :class="{'fixed top-0': fixToTop}" id="bsk-scrollspy-outer">
+        <div class="bg-light w-100">
+            <nav id="bsk-scrollspy"
+                class="d-flex align-items-center justify-content-start w-100 mb-4 mb-lg-0 px-3 py-2">
+                <ul class="nav gap-0 mb-0 me-auto">
+                    <li v-for="(obj,index) in arrOfObjs" :key="index" class="nav-item">
+                        <a class="nav-link" :href="obj.href">{{obj.text}}</a>
+                    </li>
+                </ul>
+                <slot name="ctas"></slot>
+            </nav>
+
+        </div>
+    </section>
+</template>

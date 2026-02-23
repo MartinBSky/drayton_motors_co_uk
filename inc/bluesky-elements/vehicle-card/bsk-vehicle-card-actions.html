@@ -1,0 +1,33 @@
+<template bsk-element="bsk-vehicle-card-actions">
+
+  <style>
+    bsk-vehicle-card-actions[is="blank"] .btn {
+      width: fit-content;
+      margin: auto;
+      position: relative;
+    }
+
+    bsk-vehicle-card-actions[is="blank"] .btn:after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      width: calc(100% - 2.5rem);
+      height: 2px;
+      background-color: var(--bs-primary);
+    }
+  </style>
+
+  <span class="d-none" @vue:mounted="init($el)"></span>
+
+  <a v-if="is === 'stretched'" :href="url" class="stretched-link"></a>
+
+  <a v-else :href="url" class="d-flex justify-content-center btn btn-block gtm-track--repeater_button"
+    :class="dynamicButtonClasses()" :title="`${regyear} ${manufacturer} ${model} | £${price}`"
+    :data-vehicle_regyear="regyear" :data-vehicle_manufacturer="manufacturer" :data-vehicle_model="model"
+    :data-vehicle_version="version" :data-vehicle_price="price" :data-vehicle_stockid="stockid" :data-item_index="index"
+    data-link_identifier="list image" data-item_description="Car Thumbnail">
+    View car details
+  </a>
+
+
+</template>

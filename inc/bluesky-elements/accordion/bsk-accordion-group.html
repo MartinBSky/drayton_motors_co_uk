@@ -1,0 +1,5 @@
+<template bsk-element="bsk-accordion-group">
+    <div class="accordion" :class="{'accordion-flush' : flush}" :id="id" @vue:mounted="init($el)">
+        <slot name="accordion-items"></slot>
+    </div>
+</template>

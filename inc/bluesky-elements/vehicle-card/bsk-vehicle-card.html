@@ -1,0 +1,36 @@
+<template bsk-element="bsk-vehicle-card">
+  <style>
+    @media only screen and (min-width: 768px) {
+
+      .bsk-vehicle-card.list-view {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto;
+        grid-gap: 1.5rem;
+      }
+
+      .bsk-vehicle-card.list-view bsk-vehicle-card-img {
+        grid-column: 1 / span 2;
+      }
+
+      .bsk-vehicle-card.list-view bsk-vehicle-card-body {
+        grid-column: 3 / span 2;
+        width: 100%;
+        margin: auto;
+      }
+    }
+
+    @media only screen and (min-width: 1400px) {
+      .bsk-vehicle-card.list-view {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .bsk-vehicle-card.list-view bsk-vehicle-card-body {
+        grid-column: 3 / span 3;
+      }
+    }
+  </style>
+  <article v-cloak @vue:mounted="init($el)" v-wrap class="bsk-vehicle-card card text-center"
+    :class="{'list-view' : store.ucr.gridType === 'list'}">
+  </article>
+</template>

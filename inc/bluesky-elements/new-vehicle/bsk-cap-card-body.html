@@ -1,0 +1,14 @@
+<template bsk-element="bsk-cap-card-body">
+    <style>
+        bsk-cap-card-body > [slot="content"] {
+            display: flex;
+            flex-direction: column;
+            padding: var(--bsk-spacer-3);
+            gap: var(--bsk-spacer-3);
+        }
+        bsk-cap-card-body > [slot="content"] > * {
+            width: 100%;
+        }
+    </style>
+    <slot name="content"></slot>
+</template>

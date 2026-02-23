@@ -1,0 +1,16 @@
+<template bsk-element="bsk-thumbnail-logo-links">
+    <style>
+        bsk-thumbnail-logo-links .d-grid {
+            grid-template-columns: repeat(var(--logo-cols), 1fr);
+        }
+    </style>
+    <div class="bg-white p-3 d-grid gap-2" data-mh="spotlight-tags" style="height: 67px;"
+        :style="{ '--logo-cols': logoCols }" @vue:mounted="init($el)">
+
+        <a v-for="csv in totalLogoLinksToInject" class="flex-c" :href="splitAndTrim(csv, 1)" tabindex="0"><img
+                :src="splitAndTrim(csv, 2)" height="35" width="auto" :alt="splitAndTrim(csv, 0)"
+                class="mx-0 w-100 h-auto" loading="lazy">
+        </a>
+
+    </div>
+</template>
