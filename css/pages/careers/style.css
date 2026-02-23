@@ -1,0 +1,150 @@
+/* shared styles for list and details */
+:is(.careers-list, .careers-details) {
+    .title-icon {
+        height: 2rem;
+        width: 2rem;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0.75;
+    }
+}
+
+/* careers details */
+.careers-details {
+    .career-benefits {
+        max-width: 92ch;
+        line-height: 150%;
+    }
+
+    .career-cms-grid {
+        .grid-section > div {
+            /* override default padding */
+            padding: 0rem !important;
+            & > .container {
+                padding: 0rem !important;
+            }
+        }
+    }
+}
+
+.careers-details {
+    .career-grid {
+        display: grid;
+        grid-template-rows: repeat(5, auto);
+        grid-template-columns: 1fr;
+    }
+
+    .career-back {
+        grid-row: 1;
+        grid-column: 1 / span 1;
+    }
+
+    .career-summary {
+        grid-row: 2;
+        grid-column: 1 / span 1;
+    }
+
+    .career-apply {
+        grid-row: 3;
+        grid-column: 1 / span 1;
+    }
+
+    .career-cms-grid {
+        grid-row: 4;
+        grid-column: 1 / span 1;
+    }
+
+    .career-other-vancies {
+        grid-row: 5;
+        grid-column: 1 / span 1;
+    }
+}
+
+@media only screen and (max-width: 1199px) {
+    .aside-hr {
+        display: block;
+        grid-row: 5;
+        grid-column: 1;
+    }
+
+    .career-other-vancies {
+        margin-top: 3rem;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+    .career-other-vancies {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1.5rem;
+        h3 {
+            grid-column: 1 / span 2;
+        }
+        article {
+            grid-column-end: span 1;
+        }
+    }
+}
+
+@media only screen and (min-width: 1200px) {
+    .careers-details {
+        .career-grid {
+            display: grid;
+            grid-template-rows: repeat(3, auto);
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .career-back {
+            grid-row: 1;
+            grid-column: 1 / span 7;
+        }
+
+        .career-summary {
+            grid-row: 2;
+            grid-column: 1 / span 7;
+        }
+
+        .career-cms-grid {
+            grid-row: 3;
+            grid-column: 1 / span 7;
+        }
+
+        .career-apply {
+            grid-row: 2;
+            grid-column: 8 / span 5;
+        }
+
+        .career-other-vancies {
+            grid-row: 3;
+            grid-column: 8 / span 5;
+            margin-top: 5rem;
+        }
+
+        .aside-hr {
+            display: inline-block;
+            grid-row: 3;
+            grid-column: 8 / span 5;
+        }
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    .careers-details {
+        .career-apply {
+            grid-row: 2;
+            grid-column: 9 / span 4;
+        }
+
+        .career-other-vancies {
+            grid-row: 3;
+            grid-column: 9 / span 4;
+        }
+
+        .aside-hr {
+            display: inline-block;
+            grid-row: 3;
+            grid-column: 9 / span 4;
+        }
+    }
+}

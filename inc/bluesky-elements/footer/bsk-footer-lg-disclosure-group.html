@@ -1,0 +1,146 @@
+<template bsk-element="bsk-footer-lg-disclosure-group">
+  <style>
+    bsk-footer-lg-disclosure-group
+      :is(.accordion-item, .accordion-header, .accordion-button, .accordion-button:focus) {
+      background-color: var(--bs-dark);
+      color: var(--bs-white);
+    }
+
+    bsk-footer-lg-disclosure-group .accordion-item {
+      border: none;
+    }
+
+    bsk-footer-lg-disclosure-group .accordion-button:focus {
+      box-shadow: none;
+    }
+
+    bsk-footer-lg-disclosure-group .accordion-item .accordion-button::after {
+      content: "";
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='1em' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E")
+        no-repeat 50% 50%;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='1em' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E")
+        no-repeat 50% 50%;
+      -webkit-mask-size: 1.2rem;
+      mask-size: 1.2rem;
+      background-color: var(--bs-white);
+      position: absolute;
+      right: 0px;
+      top: 0px;
+      height: 100%;
+      width: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 150ms;
+      transform: rotate(0deg);
+    }
+
+    bsk-footer-lg-disclosure-group
+      .accordion-item[open]
+      .accordion-button::after {
+      transform: rotate(180deg);
+    }
+
+    bsk-footer-lg-disclosure-group .list-group-item {
+      padding: var(--bsk-spacer-2) 0rem;
+      border-bottom: none;
+    }
+
+    @media only screen and (max-width: 991px) {
+      bsk-footer-lg-disclosure-group .accordion-item {
+        border-bottom: 1px solid var(--bs-gray-200);
+      }
+    }
+
+    @media only screen and (min-width: 992px) {
+      bsk-footer-lg-disclosure-group .accordion {
+        height: 100%;
+      }
+
+      bsk-footer-lg-disclosure-group .accordion-button {
+        border-bottom: 1px solid var(--bs-gray-200);
+        pointer-events: none;
+      }
+
+      bsk-footer-lg-disclosure-group .accordion-item .accordion-button::after {
+        display: none;
+      }
+
+      bsk-footer-lg-disclosure-group[is="form-footer"]
+        .accordion-item:nth-of-type(odd)
+        .list-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+  <div
+    @vue:mounted="init($el)"
+    class="accordion border-bottom-0 row mx-1 mx-sm-3 mx-lg-0 py-2 py-lg-0"
+    :class="is == 'footer-form' ? 'row-cols-lg-2' : 'row-cols-lg-2 row-cols-xl-3'">
+    <!-- Disclosure One : START -->
+    <details
+      class="accordion-item"
+      :open="openDisclosureGroupItems">
+      <summary
+        class="accordion-button px-0"
+        :class="{ 'border-bottom-0' : ! isFooterFormVariant}">
+        <div class="accordion-header user-select-none">{{sectionOneTitle}}</div>
+      </summary>
+      <div class="accordion-body pt-0 pt-lg-2 ps-0">
+        <slot name="section-one"></slot>
+      </div>
+    </details>
+    <!-- Disclosure One : END -->
+
+    <!-- Disclosure Two : START -->
+    <details
+      class="accordion-item"
+      :class="{'col-lg-3 offset-lg-1' : is == 'footer-form'}"
+      :open="openDisclosureGroupItems">
+      <summary
+        class="accordion-button px-0"
+        :class="{ 'border-bottom-0' : ! isFooterFormVariant}">
+        <div class="accordion-header user-select-none">{{sectionTwoTitle}}</div>
+      </summary>
+      <div class="accordion-body pt-0 pt-lg-2 ps-0">
+        <slot name="section-two"></slot>
+      </div>
+    </details>
+    <!-- Disclosure Two : END -->
+
+    <!-- Disclosure Three : START -->
+    <details
+      v-if="! isFooterFormVariant"
+      class="accordion-item"
+      :open="openDisclosureGroupItems">
+      <summary
+        class="accordion-button px-0"
+        :class="{ 'border-bottom-0' : ! isFooterFormVariant}">
+        <div class="accordion-header user-select-none">{{sectionTwoTitle}}</div>
+      </summary>
+      <div class="accordion-body pt-0 pt-lg-2 ps-0">
+        <slot name="section-three"></slot>
+      </div>
+    </details>
+    <!-- Disclosure Three : END -->
+
+    <!-- Disclosure Bottom : START -->
+    <details
+      class="accordion-item align-self-lg-end"
+      :class="isFooterFormVariant ? 'col-lg-10' : 'col-lg-12 col-xl-12'"
+      :open="openDisclosureGroupItems">
+      <summary
+        class="accordion-button px-0"
+        :class="{ 'border-bottom-0' : ! isFooterFormVariant}">
+        <div class="accordion-header user-select-none">
+          {{sectionBottomTitle}}
+        </div>
+      </summary>
+      <div class="accordion-body pt-0 pt-lg-2 ps-0 pb-0">
+        <slot name="section-bottom"></slot>
+      </div>
+    </details>
+    <!-- Disclosure Bottom : END -->
+  </div>
+</template>

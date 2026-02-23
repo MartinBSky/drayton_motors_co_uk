@@ -1,0 +1,9 @@
+<template bsk-element="bsk-features-json"></template>
+    <div @vue:mounted="init($el)">
+
+        <div v-for="feature in featuresData" >
+            {{ feature.Name }} : {{ feature.Category }}
+        </div>
+
+    </div>
+</template>

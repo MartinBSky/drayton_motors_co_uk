@@ -1,0 +1,12 @@
+<template bsk-element="bsk-simple-spotlight-group">
+  <div
+    v-wrap
+    :class="is == 'strip' ? 'container-fluid bg-light mb-0' : ''">
+    <div class="container">
+      <div
+        class="row row-cols-1 row-cols-lg-3"
+        :class="is != 'strip' ? 'gap-5 gap-lg-0' : 'bg-light'"
+        @vue:mounted="init($el)"></div>
+    </div>
+  </div>
+</template>
