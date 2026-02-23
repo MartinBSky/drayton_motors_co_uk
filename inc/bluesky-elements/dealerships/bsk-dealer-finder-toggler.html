@@ -1,0 +1,14 @@
+<template bsk-element="bsk-dealer-finder-toggler">
+    <a href="#"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offCanvasDealerFinder"
+        aria-controls="offCanvasDealerFinder"
+        class="nav-link gap-2 d-flex align-items-center text-white p-0">
+        <i class="fa-regular fa-location-dot"
+            :class="iconClass"></i>
+        <span v-if="text"
+            class="d-none d-xl-block">
+            {{text}}
+        </span>
+    </a>
+</template>
