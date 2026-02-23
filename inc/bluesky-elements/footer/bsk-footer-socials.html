@@ -1,0 +1,36 @@
+<template bsk-element="bsk-footer-socials">
+    <ul class="social-icons d-flex justify-content-center justify-content-lg-start mb-0 gap-3"
+        :class="is != 'wide' ? 'gap-lg-2' : ''">
+
+        <li v-if="facebook" class="me-2 mb-0">
+            <a :href="facebook" target="_blank">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+        </li>
+
+        <li v-if="instagram" class="me-2 mb-0">
+            <a :href="instagram" target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </li>
+
+        <li v-if="linkedin" class="me-2 mb-0">
+            <a :href="linkedin" target="_blank">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+        </li>
+
+        <li v-if="youtube" class="me-2 mb-0">
+            <a :href="youtube" target="_blank">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+        </li>
+
+        <li v-if="twitter" class="me-2 mb-0">
+            <a :href="twitter" target="_blank">
+                <i class="fa-brands fa-twitter"></i>
+            </a>
+        </li>
+
+    </ul>
+</template>

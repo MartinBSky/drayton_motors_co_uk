@@ -1,0 +1,37 @@
+<template bsk-element="bsk-footer">
+    <footer
+    class="footer bg-light"
+    :class="is == 'centered' ? 'footer--centered py-5' : ''"
+    @vue:mounted="init($el)">
+        <div v-if="is == 'centered'" >
+            <div class="container-lg d-flex flex-column align-items-center gap-4 gap-lg-3">
+                <slot name="one"></slot>
+                <slot name="two"></slot>
+                <slot name="three"></slot>
+                <slot name="four"></slot>
+                <slot name="bottom"></slot>
+           </div>
+        </div>
+        <div v-else class="container p-0">
+            <div class="row px-2 py-5 py-lg-9 text-center text-lg-start">
+                <div
+                    class="col-12 col-lg-2 d-flex justify-content-between flex-column align-items-center align-items-lg-start gap-lg-3">
+                    <slot name="one"></slot>
+                </div>
+
+                <div class="col-12 col-lg-2 offset-lg-2">
+                    <slot name="two"></slot>
+                </div>
+
+                <div class="col-12 col-lg-2">
+                    <slot name="three"></slot>
+                </div>
+                <div
+                    :class="slotThreeIsUnused ? 'col-12 col-lg-4 ms-lg-auto d-flex justify-content-start flex-column align-items-center align-items-lg-start gap-lg-3' : 'col-12 col-lg-3 offset-lg-1'">
+                    <slot name="four"></slot>
+                </div>
+            </div>
+        </div>
+        <slot name="bottom"></slot>
+    </footer>
+</template>
