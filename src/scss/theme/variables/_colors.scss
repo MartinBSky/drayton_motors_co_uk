@@ -1,0 +1,25 @@
+// #(?:[0-9a-fA-F]{3}){1,2}
+
+// Colors
+// Alt for dark/light variants
+$primary: #007bff; // Priamry brand color
+$primary--alt: #002271;
+$secondary: #ff9900; 
+$secondary--alt: #be3300; 
+
+// Backgrounds
+$background: #fff; // applied to the body element
+$background--bars: red; // Color of the bars either side of the page (when the width gets to a max size) 
+$background--inverted: #212121; // Light version if dark site (or vice versa)
+$background--primary: #369; // Background in front of body
+$background--secondary: #f7f7f7;
+
+// Text colour - used on body (default)
+$text: #282828;
+$text--inverted: #fff;
+$text--secondary: #333;
+
+// Generic anchor links
+$link: $primary;
+$link--visited: $primary;
+$link--hover: $primary--alt;

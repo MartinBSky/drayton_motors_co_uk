@@ -1,0 +1,12 @@
+@use "../theme/variables/viewports";
+@use "../theme/variables/colors";
+
+body {
+  background-color: colors.$background--bars;
+}
+
+#form1 {
+  margin: 0 auto;
+  max-width: viewports.$max-width;
+  background-color: colors.$background;
+}

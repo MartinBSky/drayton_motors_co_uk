@@ -1,0 +1,7 @@
+@use "../../theme/variables/viewports";
+
+@mixin bp($size) {
+	@media only screen and (min-width: #{map-get(viewports.$viewports, $size)}) {
+		@content
+	}
+}

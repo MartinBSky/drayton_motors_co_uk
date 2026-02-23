@@ -1,0 +1,27 @@
+@use "../../base/extends";
+
+.used-car-search {
+	@extend %default-margin-top;
+
+	&__fields {
+		display: flex;
+
+		flex-direction: column;
+	}
+
+	&__field {
+		@extend %default-margin-bottom;
+
+		display: flex;
+
+		flex-direction: column;
+	}
+
+	&__input {
+		width: 100%;
+	}
+}
+
+.price-payment-tab {
+	@extend %default-margin-y;
+}

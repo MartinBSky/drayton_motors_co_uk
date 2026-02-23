@@ -1,0 +1,29 @@
+@forward "headings";
+@forward "copy";
+
+@use "../mixins";
+@use "../../theme/variables/colors";
+@use "../../theme/variables/typography";
+
+
+@font-face {
+	font-family: "uknumberplateregular";
+	font-style: normal;
+	font-weight: normal;
+
+	src: url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot");
+	src: url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot?#iefix") format("embedded-opentype"),
+	url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff2") format("woff2"),
+	url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff") format("woff"),
+	url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.ttf") format("truetype"),
+	url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.svg#uknumberplateregular") format("svg");
+}
+
+body {
+	color: colors.$text;
+	font-family: typography.family(primary);
+	@include mixins.font-size(1);
+	line-height: typography.line-height(body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}

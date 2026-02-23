@@ -1,0 +1,45 @@
+@use "../../base/extends";
+@use "../../base/mixins";
+@use "../../theme/variables/spacing";
+
+@use "car-repeat";
+@use "results-controls";
+@use "results-filter";
+@use "used-car-search";
+@use "shortlist";
+
+/*
+// ## Used Car Results
+// --------------------------------------------------
+*/
+
+.page_used-car-results {
+
+  .results-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+  
+  .used-list {
+    @extend %default-margin-top;
+    display: flex;
+    flex-wrap: wrap;
+    
+    @include mixins.bp(md) {
+      flex-basis: calc(75% - var(--default-margin-x));
+      margin-right: -1.5rem;
+      margin-left: 1.5rem;
+    }
+  }
+  
+  /* used list vehicle container */
+  .used-list-vehicle {
+    border: 1px solid #ebebeb;
+    margin-bottom: 30px;
+  }
+
+  .results {
+    width: 100%;
+  }
+}

@@ -1,0 +1,14 @@
+@use "../../theme/variables/colors";
+
+/*
+// ## Navigation
+// --------------------------------------------------
+*/
+
+.header__navbar {
+  background-color: colors.$nav__background;
+}
+
+.no-js .collapse {
+  display: block;
+}

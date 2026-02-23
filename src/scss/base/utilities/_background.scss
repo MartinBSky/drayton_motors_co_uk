@@ -1,0 +1,13 @@
+@use "../../theme/variables/colors";
+
+// Namespacing utilities
+.bsk {
+  &-bg {
+    &--primary { 
+      background-color: colors.$background--primary;
+    }
+    &--secondary { 
+      background-color: colors.$background--primary;
+    }
+  }
+}

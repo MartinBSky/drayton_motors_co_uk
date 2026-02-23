@@ -1,0 +1,35 @@
+@use "../theme/variables/spacing";
+@use "../theme/variables/colors";
+@use "../base/mixins";
+@use "../base/extends";
+
+.error-page {
+  @extend %default-margin-bottom;
+  &__title {
+    font-size: 4.5em;
+    color: colors.$primary;
+    @include mixins.bp(md) {
+      font-size: 6em;
+      margin-bottom: 0;
+    }
+    @include mixins.bp(xl) {
+      font-size: 8em;
+    }
+  }
+  &__subtitle{ 
+    margin-bottom: .75em;
+    font-size: 2em;
+    font-weight: bold;
+  }
+  &__body {
+    @extend %default-padding-x;
+  }
+  &__advice {
+    p {
+      margin-bottom: .25em;
+    }
+  }
+  &__list {
+    padding-left: 1.25em;
+  }
+}

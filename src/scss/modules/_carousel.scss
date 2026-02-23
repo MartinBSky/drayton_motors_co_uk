@@ -1,0 +1,150 @@
+@use "../base/functions";
+
+/*
+// ## Carousel
+// --------------------------------------------------
+*/
+
+/* 
+Slider prev/next -
+Used across all sliders on the site.
+*/
+.slick-prev,
+.slick-next {
+	display: block;
+
+	position: absolute;
+	top: 50%;
+	z-index: 1;
+
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: none;
+	color: transparent;
+
+	font-size: 0;
+	line-height: 0;
+
+	background: transparent;
+	outline: none;
+	transform: translate(0, -50%);
+	-ms-transform: translate(0, -50%);
+	-webkit-transform: translate(0, -50%);
+
+	cursor: pointer;
+}
+
+.slick-prev:before,
+.slick-next:before {
+	color: #333333;
+
+	font-family: "mbblueskyicons";
+	font-size: 20px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	line-height: 1;
+
+	opacity: .75;
+}
+
+/*
+Font Icon for prev button
+*/
+.slick-prev:before {
+	content: functions.unicode("e905");
+}
+
+/*
+Font Icon for next button
+*/
+.slick-next:before {
+	content: functions.unicode("e906");
+}
+
+.slick-next {
+	right: -25px;
+}
+
+.slick-prev {
+	left: -25px;
+}
+
+.slick-list {
+	margin: 0 -15px;
+}
+.slick-slide {
+	margin: 30px 15px;
+}
+
+/* 
+Slider dots -
+Used across all sliders on the site.
+*/
+.slick-dots {
+	display: block;
+
+	width: 100%;
+	padding: 0;
+	margin: 2rem 0 0;
+
+	text-align: center;
+
+	list-style: none;
+	li {
+		display: inline-block;
+
+		padding: 0;
+		margin: 0 .5rem .5rem;
+
+		cursor: pointer;
+
+		button {
+			display: block;
+
+			width: 1.6rem;
+			width: 1rem;
+			height: 1rem;
+			padding: 0;
+			border: 1px solid #dee2e6;
+			border-radius: 50%;
+			-webkit-border-radius: 50%;
+			color: transparent;
+
+			font-size: 0;
+			line-height: 0;
+
+			background: transparent;
+			outline: none;
+
+			cursor: pointer;
+
+			-moz-border-radius: 50%;
+		}
+		&.slick-active button {
+			border-color: #336699;
+
+			background: #336699;
+		}
+	}
+}
+
+/*
+// ## Vehicle carousel
+// --------------------------------------------------
+*/
+
+/*
+Gallery Thumbs
+*/
+.gallery,
+.gallery-thumbs {
+	.slick-list {
+		margin-right: 0;
+		margin-left: 0;
+	}
+	.slick-slide {
+		padding: 0;
+		margin: 0;
+	}
+}
