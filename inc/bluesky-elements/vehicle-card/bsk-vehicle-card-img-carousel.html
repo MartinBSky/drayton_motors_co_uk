@@ -1,0 +1,146 @@
+<template bsk-element="bsk-vehicle-card-img-carousel">
+    <style>
+        bsk-vehicle-card-img-carousel {
+            position: relative;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel_wrapper button {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            border: 0;
+            width: 1.5rem;
+            z-index: 200;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel_wrapper button:disabled svg {
+            opacity: 0.5;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel_wrapper button.vehicle-card-img-carousel__prev {
+            left: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.3333333333), rgba(0, 0, 0, 0));
+            ;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel_wrapper button.vehicle-card-img-carousel__next {
+            right: 0;
+            background: linear-gradient(to left, rgba(0, 0, 0, 0.3333333333), rgba(0, 0, 0, 0));
+            ;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel {
+            padding-left: 0;
+            list-style-type: none;
+            width: 100%;
+            max-width: 100%;
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            overflow-x: scroll;
+            scrollbar-color: transparent transparent;
+            scrollbar-width: none;
+            margin-bottom: 0;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel__item {
+            scroll-snap-align: center;
+            scroll-snap-stop: normal;
+            flex: 0 0 100%;
+            aspect-ratio: 500 /375;
+            overflow: hidden;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel__item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel__dots {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            gap: var(--bsk-spacer-2);
+            padding-left: 0;
+            margin: 0;
+            position: absolute;
+            bottom: var(--bsk-spacer-2);
+            right: var(--bsk-spacer-2);
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            padding: 6px 8px;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel__dot {
+            height: 6px;
+            width: 6px;
+            background-color: var(--bs-white);
+            border-radius: 50%;
+            transition: scale 500ms;
+        }
+
+        bsk-vehicle-card-img-carousel .vehicle-card-img-carousel__dot.active {
+            scale: 1.5;
+        }
+    </style>
+    <div @vue:mounted="init($el)"
+        :title="`${regyear} ${manufacturer} ${model} | £${price}`"
+        :data-vehicle_regyear="regyear"
+        :data-vehicle_manufacturer="manufacturer"
+        :data-vehicle_model="model"
+        :data-vehicle_version="version"
+        :data-vehicle_price="price"
+        :data-vehicle_stockid="stockid"
+        :data-item_index="index"
+        data-link_identifier="list image"
+        data-item_description="Car Thumbnail">
+        <div class="vehicle-card-img-carousel_wrapper position-relative">
+            <button type="button"
+                v-if="!hasOneVehicleImage"
+                @click="scrollByOne(-1)"
+                :disabled="activeItem <= 0"
+                class="vehicle-card-img-carousel__prev">
+                <i class="fa-regular fa-chevron-left text-white"></i>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <ul class="vehicle-card-img-carousel"
+                ref="carousel">
+                <li v-for="(img, index) in imgsToRender"
+                    class="vehicle-card-img-carousel__item"
+                    :key="index">
+                    <img :src="img"
+                        :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`"
+                        width="500"
+                        height="375"
+                        loading="lazy"
+                        class="vehicle-card-img-carousel__img img-fluid"
+                        :class="{'list-view' : isListGrid()}" />
+                </li>
+            </ul>
+            <button type="button"
+                v-if="!hasOneVehicleImage"
+                @click="scrollByOne(1)"
+                @mouseover="loadAllImages"
+                class="vehicle-card-img-carousel__next">
+                <i class="fa-regular fa-chevron-right text-white"></i>
+                <span class="visually-hidden">Next</span>
+            </button>
+            <ul class="vehicle-card-img-carousel__dots"
+                v-if="!hasOneVehicleImage"
+                @mouseover="loadAllImages">
+                <li v-for="(img, index) in imgsToRender"
+                    :key="index"
+                    class="vehicle-card-img-carousel__dot"
+                    :class="{'active' : activeItem === index}"
+                    @click.prevent="scrollToIndex(index)">
+                    <span class="visually-hidden"> Go to image {{ index }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</template>

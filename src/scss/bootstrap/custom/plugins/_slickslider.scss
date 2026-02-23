@@ -1,0 +1,71 @@
+/*
+// ## Carousel
+// --------------------------------------------------
+*/
+
+.slick,
+.slider {
+
+  &-slider {
+
+    @extend .carousel;
+
+    @extend .slide !optional;
+  }
+
+  &-item {
+
+    @extend .carousel-item;
+
+    .banner__content {
+
+      @extend .carousel-caption;
+    }
+  }
+
+  &-prev {
+
+    @extend .carousel-control-prev;
+  }
+
+  &-next {
+
+    @extend .carousel-control-next;
+  }
+
+  &-dots {
+
+    @extend .carousel-indicators;
+
+    li button {
+
+      @extend [data-bs-target];
+
+      font-size: 0rem;
+      line-height: 0rem;
+    }
+  }
+}
+
+.card-carousel {
+
+  .slick {
+
+    &-dots {
+      position: initial;
+    }
+
+    &-arrow {
+      width: max-content;
+    }
+
+    &-list {
+      margin: 0rem var(--bsk-spacer-5);
+    }
+
+    &-slide {
+
+      @extend .me-2;
+    }
+  }
+}
