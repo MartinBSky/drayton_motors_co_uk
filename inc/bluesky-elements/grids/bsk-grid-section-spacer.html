@@ -1,0 +1,51 @@
+<template bsk-element="bsk-grid-section-spacer">
+    <style>
+        html {
+            --component-gap: 3rem;
+        }
+
+        @media only screen and (min-width: 576px) and (max-width: 767px) {
+            html {
+                --component-gap: 4rem;
+            }
+        }
+
+        @media only screen and (min-width: 768px) and (max-width: 991px) {
+            html {
+                --component-gap: 5rem;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            html {
+                --component-gap: 6rem;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            html {
+                --component-gap: 7.5rem;
+            }
+        }
+
+        bsk-grid-section-spacer {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            gap: var(--component-gap);
+        }
+
+        bsk-grid-section-spacer>* {
+            width: 100%;
+        }
+
+        bsk-grid-section-spacer>*.exclude-from-gap {
+            margin-top: calc(0rem - var(--component-gap));
+        }
+
+        bsk-grid-section-spacer>*:nth-last-child(1) {
+            margin-bottom: var(--component-gap);
+        }
+    </style>
+
+</template>

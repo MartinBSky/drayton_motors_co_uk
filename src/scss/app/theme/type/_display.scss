@@ -1,0 +1,24 @@
+@import "../../custom-properties/maps/display-margin-bottom-scale";
+@import "../../custom-properties/maps/display-margin-bottom-scale-lg";
+@import "../../custom-properties/maps/display-line-height-scale";
+@import "../../custom-properties/maps/display-line-height-scale-lg";
+
+html {
+  @for $i from 1 through 6 {
+    :is(.display#{$i}) {
+      // font size set via core bs vars (passed custom properties)
+      margin-bottom: map-get($bsk-display-margin-bottom-scale, $i);
+      line-height: map-get($bsk-display-line-height-scale, $i);
+    }
+  }
+
+  @media only screen and (min-width: 992px) {
+    @for $i from 1 through 6 {
+      :is(.display#{$i}) {
+        // font size set via core bs vars (passed custom properties)
+        margin-bottom: map-get($bsk-display-margin-bottom-scale-lg, $i);
+        line-height: map-get($bsk-display-line-height-scale-lg, $i);
+      }
+    }
+  }
+}

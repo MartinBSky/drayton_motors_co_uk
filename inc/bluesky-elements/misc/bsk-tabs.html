@@ -1,0 +1,104 @@
+<template bsk-element="bsk-tabs">
+  <style>
+    bsk-tabs .accordion-button:after {
+      /*
+      using mask so we can change the colour of the icon without having to recode and re-encode the svg
+      change mask size to update icon size
+      change bg color to update icon colour
+      */
+      content: "";
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='1em' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='1em' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+      -webkit-mask-size: 1rem;
+      mask-size: 1rem;
+      background-color: var(--bs-dark);
+      position: absolute;
+      right: 0px;
+      top: 0px;
+      height: 100%;
+      width: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 150ms;
+    }
+
+
+    bsk-tabs .tab-pane.card {
+      border: none;
+    }
+
+    bsk-tabs .accordion-button:focus {
+      box-shadow: none;
+    }
+    bsk-tabs .card-header .accordion-button[aria-expanded="true"]:after {
+      transform: rotate(180deg);
+    }
+
+    @media only screen and (max-width: 767px) {
+      bsk-tabs[is="accordions"] div:has(>[slot]) {
+        padding: var(--bsk-spacer-3);
+      }
+      bsk-tabs .tab-content > .tab-pane {
+        display: initial;
+      }
+      bsk-tabs .fade:not(.show) {
+        opacity: initial;
+      }
+    }
+
+  </style>
+  <div ref="tabs" @vue:mounted="init($el)">
+    <ul class="nav nav-pills d-none d-md-flex justify-content-center mb-2 mb-sm-3"
+      :class="[{'gap-3' : is == 'half-row'}, {'d-none d-md-flex' : is == 'accordions'}, {'d-flex' : is != 'accordions'}]"
+      id="myTab" role="tablist">
+      <li v-for="(tab, index) in tabs.split(',')" :key="tab" class="nav-item" role="presentation">
+
+        <button @click="toggleOpen($el)" class="nav-link" :class="{'active' : index == activeIndex}"
+          data-bs-toggle="tab" :id="`${toKebabCase(tab)}-tab`" :data-bs-target="`#pane-${toKebabCase(tab)}`"
+          :aria-controls="`pane-${toKebabCase(tab)}`" type="button" role="tab">
+
+          <span v-if="icons"><i :class="icons.split(',')[index]"></i></span>
+
+          <span v-else>
+            <span class="icon-closed" :class="{'d-none' : index == activeIndex}">
+              <i class="fa-regular fa-circle-plus"></i>
+            </span>
+            <span class="icon-open" :class="{'d-none' : index != activeIndex}">
+              <i class="fa-regular fa-circle-minus"></i>
+            </span>
+          </span>
+
+          {{tab}}
+        </button>
+      </li>
+    </ul>
+    <div class="tab-content overflow-hidden" id="myTabContent" ref="content" :style="dynamicInlineStyles">
+      <div v-for="(tab, index) in tabs.split(',')" :key="tab" class="tab-pane fade mb-3 mb-md-0"
+      :class="[{'active show' : index == activeIndex}, {'accordion-item card border-1 border-top rounded' : is == 'accordions' && ! rmAccordionStyles}]"
+      role="tabpanel" :id="`pane-${toKebabCase(tab)}`" :aria-labelledby="`${toKebabCase(tab)}-tab`">
+
+      <div v-show="is == 'accordions'" class="card-header accordion-header d-md-none border-0 p-0 bg-light" role="tab"
+        :id="`heading-${toKebabCase(tab)}`">
+        <h5 class="mb-0">
+          <a class="accordion-button collapsed bg-light text-decoration-none fs-4 px-2" class="collapsed" data-bs-toggle="collapse"
+            :href="`#collapse-${toKebabCase(tab)}`" aria-expanded="false"
+            aria-controls="`collapse-${toKebabCase(tab)}`">
+            {{tab}}
+          </a>
+        </h5>
+      </div>
+
+      <div :id="`collapse-${toKebabCase(tab)}`" :class="is == 'accordions' ? 'collapse d-md-block' : ''"
+        data-bs-parent="#myTabContent" :aria-labelledby="`heading-${toKebabCase(tab)}`">
+        <slot :name="`${toKebabCase(tab)}`"></slot>
+      </div>
+
+    </div>
+    </div>
+
+    <button v-if="readMore" class="btn btn-outline-primary d-block mx-auto my-4"
+      @click.prevent="toggleMoreSpecs($el)">View
+      {{showAllContent ? 'less' : 'all'}}</button>
+  </div>
+</template>
