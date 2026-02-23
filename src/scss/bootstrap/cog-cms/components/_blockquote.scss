@@ -1,0 +1,17 @@
+blockquote {
+
+    & p::before, p::after {
+        font-family: "Font Awesome 6 Pro";
+        font-size: 100%;
+    }
+
+    & p::before {
+        content: "\f10d"; // fa-quote-left
+        margin-right: var(--bsk-spacer-2);
+    }
+
+    & p::after {
+        content: "\f10e"; // fa-quote-right
+        margin-left:  var(--bsk-spacer-2);
+    }
+}

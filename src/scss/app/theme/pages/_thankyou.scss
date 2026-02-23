@@ -1,0 +1,19 @@
+.thankyou {
+
+  .thankyou-content {
+    margin-top: 120px;
+
+    @include media-breakpoint-down(md) {
+      padding: 0 45px;
+      margin-top: 40px;
+
+      h1 {
+        font-size: var(--bsk-h4-font-size);
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+}
