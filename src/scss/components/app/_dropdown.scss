@@ -1,0 +1,10 @@
+@use "../../theme/variables/colors";
+
+.dropdown-item {
+  &:active {
+    background-color: colors.$primary;
+  }
+  &:visited {
+    color: inherit;
+  }
+}

@@ -1,0 +1,23 @@
+@use "../../base/extends";
+
+.serivce-booking-form {
+  @extend %default-margin-bottom;
+
+  &__fields {
+    @extend %default-margin-bottom;
+  }
+
+  &__field {
+    @extend %default-margin-bottom;
+  }
+  
+  &__submit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    > * { 
+      margin-bottom: .5em;
+    }
+  }
+}

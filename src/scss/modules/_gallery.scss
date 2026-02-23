@@ -1,0 +1,17 @@
+/*
+Gallery Thumbs
+*/
+
+.gallery,
+.gallery-thumbs {
+	.slick{
+    &-list{
+      margin-right: 0;
+      margin-left: 0;
+    }
+    &-slide {
+      padding: 0;
+      margin: 0;
+    } 
+	}
+}

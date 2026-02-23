@@ -1,0 +1,108 @@
+@use "../theme/variables/colors";
+@use "../theme/variables/typography";
+@use "../theme/variables/spacing";
+
+// VARIABLE GENERATORS, Basically dont touch these since this code is a roundabout way to convert the
+// maps into css afters and property setters.
+.dev {
+  &-colors {
+    &__swatch {
+      @each $color-name, $values in colors.$color-map {
+        &--#{$color-name} {
+          @each $variation-name, $color in $values {
+            @if $variation-name == default {
+              border-color: $color;
+              &::after {
+                content: "#{$color}";
+              }
+            } @else {
+              &-#{$variation-name} {
+                border-color: $color;
+                &::after {
+                  content: "#{$color}";
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  &-type {
+    &-font{
+      &--heading {
+        font-family: typography.family(heading);
+        .dev-type-font__family::after {
+          content: "#{typography.family(heading, base)}"
+        }
+        .dev-type-font__weight::after {
+          content: "#{typography.font-weight(heading)}"
+        }
+      }
+      &--body {
+        font-family: typography.family(body);
+        .dev-type-font__family::after {
+          content: "#{typography.family(body, base)}"
+        }
+        .dev-type-font__weight::after {
+          content: "#{typography.font-weight(body)}"
+        }
+      }
+    }
+
+    &-tag {
+      &__line-height-value {
+        &--heading::after {
+          content: "#{typography.line-height(heading)}";
+        }
+        &--p::after {
+          content: "#{typography.line-height(base)}";
+        }
+        &--small::after {
+          content: "#{typography.line-height(small)}";
+        }
+      }
+      
+      &__margin-value {
+        &--heading::after {
+          content: "#{typography.line-height(heading)}";
+        }
+        &--p::after {
+          content: "#{typography.line-height(base)}";
+        }
+        &--small::after {
+          content: "#{typography.line-height(small)}";
+        }
+      }
+    }
+  }
+}
+
+#dev-type-tag {
+  &__fz {
+    @each $tag, $font-size in typography.$font-sizes {
+      &-#{$tag}{
+        &::after {
+          content: "#{$font-size}";
+        }
+      }
+    }
+    &-p {
+      &::after {
+        content: "#{typography.font-size(base)}";
+      }
+    }
+  }
+}
+
+#dev-spacing-value {
+  @each $type, $orientations in spacing.$default-spacing {
+    @each $orientation-name, $orientation in $orientations {
+      @each $size-name, $value in $orientation {
+        &--#{$type}-#{$orientation-name}-#{$size-name}::after {
+          content: "#{$value}"
+        }
+      }
+    }
+  }
+}

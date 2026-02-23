@@ -1,0 +1,83 @@
+{
+  "name": "cog_boilerplate",
+  "version": "1.0.0",
+  "description": "Use this repo as the template for new COG website builds or as a code reference.",
+  "bugs": {
+    "url": "https://github.com/MBBluesky/cog_boilerplate/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://ad-kemp@github.com/MBBluesky/cog_boilerplate.git"
+  },
+  "license": "ISC",
+  "author": "Bluesky Interactive",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "webpack --env node_env=development --config webpack/webpack.watch.js",
+    "dev-m": "webpack --env node_env=development --config webpack/webpack.dev.js",
+    "build": "webpack --env node_env=production --config webpack/webpack.prod.js",
+    "setup": "node webpack/lib/cli",
+    "setup::webpack": "node webpack/lib/cli --webpack",
+    "setup::vb": "node webpack/lib/cli --vb",
+    "setup::workflow": "node webpack/lib/cli --workflow"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead",
+    "not IE 9-11"
+  ],
+  "dependencies": {
+    "autoprefixer": "^10.2.1",
+    "babel-loader": "^8.2.2",
+    "clean-webpack-plugin": "^3.0.0",
+    "css-loader": "^5.0.1",
+    "css-minimizer-webpack-plugin": "^3.0.1",
+    "cssnano": "^5.0.5",
+    "file-loader": "^6.2.0",
+    "fs-extra": "^9.0.1",
+    "ignore-loader": "^0.1.2",
+    "img-optimize-loader": "^1.0.7",
+    "mini-css-extract-plugin": "^1.3.4",
+    "npm": "^6.14.11",
+    "postcss-combine-media-query": "^1.0.1",
+    "postcss-flexbugs-fixes": "^5.0.2",
+    "postcss-hexrgba": "^2.0.1",
+    "postcss-loader": "^4.1.0",
+    "postcss-media-queries-drop-redundant": "0.0.1",
+    "postcss-merge-rules": "^5.0.2",
+    "postcss-sort-media-queries": "^3.10.11",
+    "sass": "^1.32.6",
+    "sass-loader": "^10.1.1",
+    "style-loader": "^2.0.0",
+    "terser-webpack-plugin": "^5.1.1",
+    "webpack": "^5.14.0",
+    "webpack-babel": "^1.0.0",
+    "webpack-cli": "^4.3.1",
+    "webpack-manifest-plugin": "^3.0.0",
+    "webpack-merge": "^5.7.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.10",
+    "@babel/node": "^7.14.7",
+    "@babel/preset-env": "^7.12.11",
+    "@babel/preset-react": "^7.12.10",
+    "arg": "^5.0.0",
+    "bootstrap": "^5.0.1",
+    "browser-sync": "^2.26.14",
+    "browser-sync-webpack-plugin": "^2.3.0",
+    "eslint": "^7.18.0",
+    "eslint-config-airbnb": "^18.2.1",
+    "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-config-node": "^4.1.0",
+    "eslint-config-prettier": "^7.2.0",
+    "eslint-plugin-import": "^2.22.1",
+    "eslint-plugin-jsx-a11y": "^6.4.1",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-prettier": "^3.3.1",
+    "esm": "^3.2.25",
+    "inquirer": "^8.1.1",
+    "prettier": "^2.2.1"
+  }
+}

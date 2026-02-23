@@ -1,0 +1,24 @@
+@use 'inputs';
+@use 'colors';
+
+// Button
+$radius: .2em;
+$padding-x: 1em;
+$padding-y: .5em;
+
+$colors: (
+  primary: (
+    color: colors.$primary,
+    text: colors.$text--inverted,
+    hover: colors.$primary--alt
+  ),
+  secondary: (
+    color: colors.$secondary,
+    text: colors.$text--inverted,
+    hover: colors.$secondary--alt,
+  )
+);
+
+@function colors($variant, $element: color){
+  @return map-get($colors, $variant, $element);
+}

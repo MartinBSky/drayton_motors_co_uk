@@ -1,0 +1,7 @@
+@use "../../base/extends";
+
+.page_service-booking {
+  main {
+    @extend %default-margin-top;
+  }
+}

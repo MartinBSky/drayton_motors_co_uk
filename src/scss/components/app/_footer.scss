@@ -1,0 +1,89 @@
+@use "sass:color";
+@use "../../theme/variables/colors";
+@use "../../theme/variables/typography";
+
+/*
+// ## Footer
+// --------------------------------------------------
+*/
+
+.footer {
+  background-color: color.scale(colors.$primary, $lightness: -75%);
+  color: colors.$text--inverted;
+  border-top: 1px solid colors.$primary--alt;
+
+  a {
+      color: inherit;
+  }
+
+  &__heading {
+    font-size: typography.font-size(h2);
+    margin-bottom: 30px;
+  }
+
+  &__links {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 30px;
+    }
+    
+    li {
+      margin-bottom: .25rem;
+    }
+  }
+
+  &__company {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  &__logo {
+    display: inline-block;
+    margin-bottom: 15px;
+  
+    @media (min-width: 992px) {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__company-details {
+    font-size: typography.font-size(body);
+  
+    @media (min-width: 992px){
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  
+      height: 100%;
+      align-content: center;
+      text-align: right;
+      justify-content: flex-end;
+    }
+  
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  &__terms {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    font-size: typography.font-size(body);
+  }
+
+  &__copyright {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    font-size: typography.font-size(body);
+  
+    p {
+      margin-bottom: 0;
+    }
+  }
+}
