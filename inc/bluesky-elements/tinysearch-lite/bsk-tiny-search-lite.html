@@ -1,0 +1,84 @@
+<template bsk-element="bsk-tiny-search-lite">
+  <style>
+
+    bsk-tiny-search-lite .hidden-search {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      background-color: #fff;
+      height: 100%;
+      width: 100%;
+      z-index: 1061;
+    }
+
+    bsk-tiny-search-lite .badge {
+      z-index: 1;
+      font-size: 0.6rem;
+    }
+
+  </style>
+
+  <div @vue:mounted="init($el)">
+    {{store.tsl.previousQuery}}
+    <a v-if="mode === 'hidden'" :class="toggleClass" @focus="store.tsl.triggerTinySearch()" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+      <i class="fa-regular fa-search"></i><span class="sr-only">Search</span>
+    </a>
+
+    <div v-if="mode === 'hidden'" class="collapse hidden-search" id="collapseExample">
+      <div class="container-xxl w-100 h-100">
+        <div class="w-100 h-100 p-2 d-flex flex-row gap-1 align-items-center" >
+          <div class="position-relative w-100">
+            <input 
+            tab-index="0"
+            class="form-control form-control-sm"
+            type="text" 
+            :class="{'border-danger': store.tsl.error}"
+            placeholder="Search for a vehicle"
+            @keyup="store.tsl.debouncedTextSearch($event.target.value)"
+            >
+            <span class="pe-none position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" v-if="store.tsl.totalVehicles > 0">
+              {{store.tsl.error ? '0' : store.tsl.totalVehicles}}
+              <span class="sr-only">vehicles</span>
+            </span>
+          </div>
+          <button 
+          @click.prevent="store.tsl.handleSubmit()" 
+          :class="{'disabled': store.tsl.error}" 
+          class="btn btn-sm btn-primary position-relative">
+            Search 
+          </button>
+          <button class="btn-close ps-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+            <span class="sr-only">Close Search</span>
+          </button>
+        </div>
+      </div> 
+    </div>
+
+    <div v-else class="d-flex flex-row gap-1 align-items-center" >
+      <div class="position-relative w-100">
+        <input 
+        tab-index="0"
+        class="form-control form-control-sm"
+        :class="{'border-danger': store.tsl.error}"
+        type="text" 
+        placeholder="Search for a vehicle"
+        @focus="store.tsl.triggerTinySearch()"
+        @keyup="store.tsl.debouncedTextSearch($event.target.value)"
+        >
+        <span class="pe-none position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" v-if="store.tsl.totalVehicles > 0">
+          {{store.tsl.error ? '0' : store.tsl.totalVehicles}}
+          <span class="sr-only">vehicles</span>
+        </span>
+      </div>
+      <button 
+      @click.prevent="store.tsl.handleSubmit()" 
+      :class="{'disabled': store.tsl.error}" 
+      class="btn btn-sm btn-primary position-relative">
+        Search
+      </button>
+    </div>     
+
+  </div>
+</template>

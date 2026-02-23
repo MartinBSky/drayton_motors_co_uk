@@ -1,0 +1,71 @@
+<template bsk-element="bsk-tiny-search-budget">
+  <style>
+
+  bsk-tiny-search-budget span[slot="cash"], bsk-tiny-search-budget span[slot="finance"] {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  bsk-tiny-search-budget details summary svg {
+    transition: transform 0.3s;
+  }
+  bsk-tiny-search-budget details[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  </style>
+
+  <div @vue:mounted="init($el)">
+    <label 
+    v-if="label"
+    :class="{'loading-shimmer': store.ts.busy}"
+    class="form-label">
+      {{mainLabel}}
+    </label>
+    <details>
+      <summary 
+      class="d-flex align-items-center gap-1 p-3 border-bottom" 
+      :class="{'loading-shimmer': store.ts.busy}">
+        <span>{{dropDownTitle}}</span>
+
+        <span v-if="store.ts.activeFilters && store.ts.activeFilters.some(f => store.ts.budgetOptions.includes(f))">
+          <button 
+          @click.prevent="store.ts.clearFinanceFilters()"
+          class="btn btn-sm btn-link p-0 text-danger"
+          >
+            Clear
+          </button>
+        </span>
+        
+        <span class="ms-auto">
+          <svg width="12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M119.5 326.9L3.5 209.1c-4.7-4.7-4.7-12.3 0-17l7.1-7.1c4.7-4.7 12.3-4.7 17 0L128 287.3l100.4-102.2c4.7-4.7 12.3-4.7 17 0l7.1 7.1c4.7 4.7 4.7 12.3 0 17L136.5 327c-4.7 4.6-12.3 4.6-17-.1z"/></svg>
+        </span>
+      </summary>
+      <div class="d-flex gap-3 p-3 flex-column border rounded-bottom">
+        <ul class="nav nav-pills" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button @click.prevent="store.ts.clearFinanceFilters()" class="nav-link" :class="store.ts.activeBudget && 'active'" id="cash-tab" data-bs-toggle="tab" data-bs-target="#cash" type="button" role="tab" aria-controls="cash" aria-selected="true">
+              {{cashLabel}}
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button @click.prevent="store.ts.setFinance()" class="nav-link" :class="!store.ts.activeBudget && 'active'" id="finance-tab" data-bs-toggle="tab" data-bs-target="#finance" type="button" role="tab" aria-controls="finance" aria-selected="false">
+              {{financeLabel}}
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade" :class="store.ts.activeBudget && 'show active'" id="cash" role="tabpanel" aria-labelledby="cash-tab">
+            <slot name="cash"></slot>
+          </div>
+          <div class="tab-pane fade" :class="!store.ts.activeBudget && 'show active'" id="finance" role="tabpanel" aria-labelledby="finance-tab">
+            <slot name="finance"></slot>
+          </div>
+        </div>
+      </div>      
+
+  </div>
+
+</template>

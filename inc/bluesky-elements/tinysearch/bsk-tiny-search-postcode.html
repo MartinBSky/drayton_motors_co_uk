@@ -1,0 +1,29 @@
+<template bsk-element="bsk-tiny-search-postcode">
+  <style>
+
+  </style>
+
+  <div @vue:mounted="init($el)" class="form-group">
+
+      <label
+      v-if="label"
+      for="postcode-field" 
+      :class="{'loading-shimmer': store.ts.busy}"
+      class="form-label">
+        {{ labelOverride || "Postcode" }}
+      </label>
+
+      <input 
+      id="postcode-field"
+      tab-index="0"
+      class="form-control"
+      :placeholder="placeholder"
+      :value="store.ts.postCode ? store.ts.postCode : ''"
+      :class="{'loading-shimmer': store.ts.busy}"
+      type="text" 
+      @keyup="store.ts.debouncedPostCodeSearch($event.target.value)"
+      >
+
+  </div>
+
+</template>

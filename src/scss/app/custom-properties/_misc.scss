@@ -1,0 +1,26 @@
+@use "sass:list";
+@use "sass:map";
+
+:root {
+    // border-radius
+    // use like this: var(--bsk-border-radius);
+    --bsk-border-radius : #{$border-radius};
+    --bsk-border-radius-sm : #{$border-radius-sm};
+    --bsk-border-radius-lg : #{$border-radius-lg};
+    --bsk-border-radius-pill : #{$border-radius-pill};
+
+    // box-shadow
+    // use like this: var(--bsk-box-shadow);
+    --bsk-box-shadow :  #{$box-shadow};
+    --bsk-box-shadow-sm :  #{$box-shadow-sm};
+    --bsk-box-shadow-lg :  #{$box-shadow-lg};
+    --bsk-box-shadow-inset :  #{$box-shadow-inset};
+
+    // font-family
+    --bsk-font-family-base : #{$font-family-base};
+
+    @if $headings-font-family {
+        --bsk-headings-font-family : #{$headings-font-family};
+    }
+
+  }

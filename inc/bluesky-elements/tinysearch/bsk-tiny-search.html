@@ -1,0 +1,37 @@
+<template bsk-element="bsk-tiny-search">
+  <style>
+    .loading-shimmer {
+      border-color: transparent;
+      color: transparent;
+      pointer-events: none;
+      background: linear-gradient(-45deg, #eee 40%, #fafafa 50%, #eee 60%);
+      background-size: 300%;
+      background-position-x: 100%;
+      animation: shimmer 1s infinite linear;
+    }
+    .loading-shimmer > * {
+      opacity: 0;
+    }
+    bsk-tiny-search details summary svg {
+      transition: all 0.3s;
+    }
+    bsk-tiny-search details summary.active svg {
+      transform: rotate(180deg);
+    }
+    bsk-tiny-search summary::marker {
+      content: "";
+    }
+    @keyframes shimmer {
+      to {
+          background-position-x: 0%
+      }
+    }
+  </style>
+
+  <section @vue:mounted="init($el)">
+    <div class="container-xxl py-5">    
+      <slot name="bsk-tiny-search"></slot>
+      <slot name="bsk-tiny-search-advanced"></slot>
+    </div>
+  </section>
+</template>

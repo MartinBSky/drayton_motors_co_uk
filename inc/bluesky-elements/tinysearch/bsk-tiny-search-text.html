@@ -1,0 +1,28 @@
+<template bsk-element="bsk-tiny-search-text">
+  <style>
+
+  </style>
+
+  <div @vue:mounted="init($el)" class="form-group">
+
+    <label 
+    v-if="label"
+    for="keyword-field" 
+    class="form-label"
+    :class="{'loading-shimmer': store.ts.busy}"
+    >
+      {{ labelOverride || "Keyword search" }}
+    </label>
+    <input 
+      id="keyword-field"
+      tab-index="0"
+      class="form-control" 
+      :placeholder="typeText ? '' : placeholder"
+      :class="{'typed-text': typeText, 'border-danger': store.ts.error, 'loading-shimmer': store.ts.busy}"
+      type="text" 
+      @keyup="store.ts.debouncedTextSearch($event.target.value)"
+    >
+
+  </div>
+
+</template>

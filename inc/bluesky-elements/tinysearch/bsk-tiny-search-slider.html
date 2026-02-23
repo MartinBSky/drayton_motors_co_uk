@@ -1,0 +1,34 @@
+<template bsk-element="bsk-tiny-search-slider">
+  <style>
+  /* SLIDER -- Start */
+
+  bsk-tiny-search-slider input.min::after {
+    content: '';
+    width: 100%;
+    height: 3px;
+    position: absolute;
+    background-image: linear-gradient(to right, lightgrey var(--start), dodgerblue var(--start), dodgerblue var(--stop), lightgrey  var(--stop));
+  }
+  /* SLIDER -- End */
+
+  </style>
+    <template v-for="filter in store.ts.filters.filter(f => f.name === name).map(f => f)" class="form-group">
+      <input @vue:mounted="init($el)"
+      :id="filter.type === 'maxDropDown' ? `fromSlider${name}` : `toSlider${name}`"
+      type="range" 
+      :step="Math.abs(filter.values[0].value - filter.values[1].value)" 
+      :min="filter.values[0].value" 
+      :max="filter.values[filter.values.length - 1].value" 
+      @change="handleFilterChangeSlider(filter.name, $event.target.value)"
+      @input="updateSliderStyles(filter, $event.target.value)" 
+      class="w-100"
+      :class="filter.type === 'maxDropDown' ? 'max' : 'min'" 
+      v-model="filter.type === 'maxDropDown' && filter.selectedValue === -1 ? filter.values[filter.values.length - 1].value : filter.selectedValue"
+      
+      />
+    </template>
+
+  <!--          :style="filter.type === 'minDropDown' ? `--start: ${(filter.values[0].value - filter.selectedValue) / (filter.values[0].value - filter.values[filter.values.length - 1].value) * 100}%;` : `--stop: ${(filter.values[filter.values.length - 1].value - filter.selectedValue) / (filter.values[0].value - filter.values[filter.values.length - 1].value) * 100}%`""
+  -->
+
+</template>

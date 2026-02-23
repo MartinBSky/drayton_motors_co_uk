@@ -1,0 +1,140 @@
+// general image styles :START
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.full-image {
+  @extend .img-fluid;
+}
+
+.responsive-image {
+  &__small {
+    @include media-breakpoint-up(md) {
+      display: none;
+    }
+  }
+
+  &__medium {
+    display: none;
+
+    @include media-breakpoint-only(md) {
+      display: block;
+    }
+  }
+
+  &__large {
+    display: none;
+
+    @include media-breakpoint-up(lg) {
+      display: block;
+    }
+  }
+}
+
+.image-caption {
+  color: $dark;
+  text-transform: capitalize;
+  font-weight: 600;
+  margin: 0rem 0rem var(--bsk-spacer-4) 0rem;
+}
+// general image styles : END
+
+
+// Icons
+// force width override for icons
+.grid-section {
+  > :is([class*="icons"], .logos) {
+    div:has(> .image-with-accreditation-wrapper) {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    div.col-lg-2 > div:has(> .image-with-accreditation-wrapper) {
+      justify-content: center;
+      align-items: center;
+      @media only screen and (min-width: 992px) {
+        justify-content: flex-start;
+        align-items: start;
+      }
+    }
+
+    img {
+      width: min(100%, 7.5rem);
+      @media only screen and (min-width: 992px) {
+        width: 7.5rem;
+      }
+      height: auto;
+      max-width: unset;
+    }
+
+    .image-with-accreditation-wrapper {
+      margin-bottom: var(--bsk-spacer-4);
+      @media only screen and (max-width: 991px) {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+      }
+    }
+
+    .advanced__textarea {
+      padding-top: var(--bsk-spacer-2) !important;
+    }
+  }
+}
+
+// Icons
+@for $i from 1 through 10 {
+  .icons--#{$i}rem,
+  .icon--#{$i}rem {
+    img {
+      width: #{$i}rem !important;
+    }
+  }
+}
+
+//logos
+.grid-section {
+  .logos {
+    .row {
+      row-gap: 1.5rem;
+      .col-lg-3 {
+        @media only screen and (max-width: 991px) {
+          width: 50% !important;
+          margin-bottom: var(--bsk-spacer-0) !important;
+        }
+      }
+    }
+
+    div:has(> .image-with-accreditation-wrapper) {
+      margin: auto;
+      border: 1px solid $gray-300;
+      height: initial;
+      aspect-ratio: 21/9;
+    }
+
+    .image-with-accreditation-wrapper {
+      margin-bottom: var(--bsk-spacer-0);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      width: 100%;
+    }
+  }
+}
+
+// Rounded images
+.rounded-images {
+  img {
+    width: min(200px, 50%);
+    aspect-ratio: 1/1;
+    border-radius: 50rem;
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,16 @@
+<template bsk-element="bsk-tiny-search-button">
+  <style>
+
+  </style>
+
+
+  <button 
+  @vue:mounted="init($el)"
+  @click.prevent="handleClick()"
+  :class="`${buttonClass} ${store.ts.busy ? 'loading-shimmer' : ''}`"
+  >
+    <slot name="text"></slot>
+  </button>
+
+
+</template>

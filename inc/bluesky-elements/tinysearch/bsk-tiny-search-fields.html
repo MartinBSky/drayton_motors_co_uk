@@ -1,0 +1,230 @@
+<template bsk-element="bsk-tiny-search-fields">
+  <style>
+    bsk-tiny-search-fields summary::marker {
+      content: "";
+    }
+    bsk-tiny-search-fields .checklist-dropdown {
+      height: 250px;
+      overflow-y: auto;
+      z-index: 1;
+    }
+
+    bsk-tiny-search-fields .option-image {
+      max-height: 1.5rem;
+      width: 2em;
+    }
+
+    bsk-tiny-search-fields .option-swatch {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+    }
+
+    bsk-tiny-search-fields details summary svg {
+      transition: transform 0.3s;
+    }
+    bsk-tiny-search-fields details[open] summary svg {
+      transform: rotate(180deg);
+    }
+
+  </style>
+
+  <div @vue:mounted="init($el)">
+    <div class="form-group" 
+    v-if="!store.ts.busy"
+    >
+      <div 
+      v-for="filter in store.ts.filters.filter(f => f.name === name).map(f => f)" 
+      >
+
+        <label v-if="filter.type === 'codeweaversDropDown'"
+        :for="`${filter.friendlyName || filter.name}-field`" 
+        :class="{'d-none': filter.values.length === 0}"
+        class="form-label">
+          {{filter.friendlyName || filter.name}}
+        </label>
+
+        <label v-else-if="label"
+        :for="`${filter.friendlyName || filter.name}-field`" 
+        :class="{'loading-shimmer': store.ts.busy}"
+        class="form-label">
+          {{filter.type === 'minDropDown' && 'Min' || filter.type === 'maxDropDown' && 'Max' || ''}}
+          {{labelOverride || filter.friendlyName || filter.name}}
+        </label>
+
+        <div v-if="filter.type === 'dropDown'">
+          <select 
+          :id="`${filter.friendlyName || filter.name}-field`" 
+          class="form-select"
+          :disabled="filter.values.length === 0"
+          :class="{'loading-shimmer': store.ts.busy}"
+          @change="handleFilterChangeDropdown(filter.column, $event.target.value)"
+          >
+            <option value="">
+              All {{pluralize(filter.friendlyName || filter.name)}}
+            </option>
+            <option 
+            v-for="option in filter.values" 
+            :value="option.value.toLowerCase()"
+            :selected="option.value.toLowerCase() === filter.selectedValue.toLowerCase()">
+              {{option.text || option.value}} {{count ? `(${option.count})` : ''}}
+            </option>
+          </select>
+        </div>
+
+        <div v-else-if="filter.type === 'checkList'"
+        :id="`${filter.friendlyName || filter.name}-field`" 
+        >
+          <details>
+            <summary 
+            class="d-flex align-items-center gap-1 p-3 border-bottom " 
+            :class="{'loading-shimmer': store.ts.busy}">
+              <span v-if="filter.values.filter(v => v.selected).length > 0">
+                {{filter.values.filter(v => v.selected).length}} 
+                {{filter.values.filter(v => v.selected).length > 1 ? pluralize(filter.friendlyName || filter.name) : `${filter.friendlyName || filter.name}` }} 
+                selected - 
+              </span>
+              <span v-else>
+                {{filter.friendlyName || filter.name}}
+              </span>
+              <span v-if="filter.values.filter(v => v.selected).length > 0">
+                <button 
+                @click.prevent="store.ts.clearFilter(filter.column)"
+                class="btn btn-sm btn-link p-0 text-danger"
+                >
+                  Clear
+                </button>
+              </span>
+              <span class="ms-auto">
+                <svg width="12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M119.5 326.9L3.5 209.1c-4.7-4.7-4.7-12.3 0-17l7.1-7.1c4.7-4.7 12.3-4.7 17 0L128 287.3l100.4-102.2c4.7-4.7 12.3-4.7 17 0l7.1 7.1c4.7 4.7 4.7 12.3 0 17L136.5 327c-4.7 4.6-12.3 4.6-17-.1z"/></svg>
+              </span>
+            </summary>
+            <div class="checklist-dropdown d-flex gap-3 p-3 flex-column border rounded-bottom">
+              <div class="d-flex align-items-center gap-1">
+                <input
+                type="checkbox"
+                id="All"
+                :checked="filter.values.filter(v => v.selected).length > 0 ? false : true"
+                :disabled="filter.values.filter(v => v.selected).length === 0"
+                value=""
+                @change="store.ts.clearFilter(filter.column)"
+                />
+                <label for="All" class="d-flex align-items-center gap-1">
+                  <span>All {{pluralize(filter.friendlyName || filter.name)}}</span>
+                </label>
+              </div>
+
+              <div v-for="option in filter.values" class="d-flex align-items-center gap-1">
+
+                <input 
+                type="checkbox" 
+                :id="`${filter.friendlyName || filter.name}-${option.value}`"
+                :value="option.value"
+                :checked="option.selected"
+                @change="handleFilterChangeMulti(filter.column, $event.target.value, option.selected)"
+                >
+                <label :for="`${filter.friendlyName || filter.name}-${option.value}`" class="d-flex align-items-center gap-1">
+                  <span v-if="filter.appearance.type === 'image'">
+                    <img 
+                    :src="option.appearance || 'https://bluesky.sirv.com/Global/Assets/Images/Logo/_latest/fallback.svg'" 
+                    :alt="option.text || option.value" 
+                    class="option-image"
+                    >
+                  </span>
+                  <span 
+                    v-if="filter.appearance.type === 'swatch'" 
+                    :style="`background: ${option.appearance || option.value}`" 
+                    class="option-swatch"
+                  >
+                  </span>
+                  <span>{{option.text || option.value}} {{count ? `(${option.count})` : ''}}</span>
+                </label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div v-else-if="filter.type === 'minDropDown' || filter.type === 'maxDropDown'"
+        :class="{'loading-shimmer': store.ts.busy}"
+        >
+
+          <select 
+          :id="`${filter.type === 'minDropDown' && 'Min' || filter.type === 'maxDropDown' && 'Max' || ''}${filter.friendlyName || filter.name}-field`"
+          class="form-select"
+          :disabled="filter.values.length === 0"
+          @change="handleFilterChangeDropdown(filter.name, $event.target.value)"
+          >
+            <option value="">
+              {{filter.type === 'minDropDown' && 'Min' || filter.type === 'maxDropDown' && 'Max' || ''}} {{filter.friendlyName || filter.name}}
+            </option>
+            <option 
+            v-for="option in filter.values" 
+            :value="option.value"
+            :selected="option.value === filter.selectedValue">
+            {{filter.appearance.prefix}}{{option.text || option.value}}{{filter.appearance.suffix}}
+            </option>
+          </select>
+      
+        </div>
+
+        <div v-else-if="filter.type === 'codeweaversDropDown'"
+        :class="{'d-none': filter.values.length === 0}"
+        >
+          <select 
+          :id="`${filter.friendlyName || filter.name}-field`"
+          class="form-select"
+          :disabled="filter.values.length === 0"
+          @change="handleFilterChangeDropdown(filter.name, $event.target.value)"
+          >
+            <option disabled :value="`${filter.name === 'codeweaversFinanceType' ? '' : -1}`">
+              {{filter.friendlyName || filter.name}}
+            </option>
+            <option 
+            v-for="option in filter.values" 
+            :value="option.value"
+            :selected="option.value === filter.selectedValue">
+            {{filter.appearance.prefix}}{{option.text || option.value}}{{filter.appearance.suffix}}
+            </option>
+          </select>
+      
+        </div>
+
+        <div v-else-if="filter.type === 'checkbox'">
+          <div class="form-check">
+            <input 
+            type="checkbox" 
+            class="form-check-input"
+            :id="`${filter.friendlyName || filter.name}-field`"
+            :checked="filter.selectedValue"
+            @change="handleFilterChangeDropdown(filter.column, 
+              $event.target.checked ? '1' : ''
+            )"
+            >
+            <label :for="`${filter.friendlyName || filter.name}-field`" class="form-check-label">
+              {{filter.checkboxText || filter.friendlyName || filter.name}}
+            </label>
+          </div>
+          <div v-if="filter.description" class="form-text border bg-light p-2">
+            {{filter.description}}
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div v-else>
+
+      <label v-if="label"
+      :class="{'loading-shimmer': store.ts.busy}"
+      class="form-label">
+      loading...
+      </label>
+
+      <select 
+      class="form-select"
+      :class="{'loading-shimmer': store.ts.busy}"
+      ></select>
+
+    </div>
+  </div>
+
+</template>

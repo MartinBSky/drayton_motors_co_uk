@@ -1,0 +1,28 @@
+<template bsk-element="bsk-tiny-search-make">
+  <style>
+    bsk-tiny-search-make img {
+      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      width: 80px;
+    }
+  </style>
+  <div @vue:mounted="init($el)">
+    <div class="container-xxl" v-show="!store.tsm.busy">
+      <div v-for="filter in store.tsm.filters.filter(f => f.name === 'manufacturer').map(f => f)" class="make-slider py-5">
+
+        <div v-for="option in filter.values" class="d-flex align-items-center justify-content-center position-relative">
+          <a :href="store.tsm.linkBuilder(option.text || option.value)">
+            <span v-if="count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{option.count}}
+              <span class="visually-hidden">{{option.count}} {{option.text || option.value}} vehicles in stock</span>
+            </span>
+            <img :src="`https://bluesky.sirv.com/Global/Assets/logo/${(option.text || option.value).toLowerCase().replace(/\s+/g, '').replace('-', '')}.png`" :alt="`${option.text || option.value} logo`">
+          </a>
+        </div> 
+        
+      </div>
+    </div>
+  </div>
+</template>
