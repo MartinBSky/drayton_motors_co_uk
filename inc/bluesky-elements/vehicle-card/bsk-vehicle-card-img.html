@@ -1,0 +1,62 @@
+<template bsk-element="bsk-vehicle-card-img">
+    <style>
+        bsk-vehicle-card-img {
+            position: relative;
+        }
+
+        .vehicle-card-img__img.list-view {
+            aspect-ratio: 1.4/1;
+            object-fit: cover;
+        }
+
+        @media only screen and (min-width: 992px) {
+            .vehicle-card-img__img.list-view {
+                aspect-ratio: 1.6/1;
+            }
+        }
+    </style>
+    <a @vue:mounted="init($el)"
+        :href="url"
+        class="vehicle-card-img gtm-track--repeater_image card-head d-flex flex-column gap-1"
+        :title="`${regyear} ${manufacturer} ${model} | £${price}`"
+        :data-vehicle_regyear="regyear"
+        :data-vehicle_manufacturer="manufacturer"
+        :data-vehicle_model="model"
+        :data-vehicle_version="version"
+        :data-vehicle_price="price"
+        :data-vehicle_stockid="stockid"
+        :data-item_index="index"
+        data-link_identifier="list image"
+        data-item_description="Car Thumbnail">
+        <img :src="imgSrc ? imgSrc : '/COGNoImage/noimage(300).jpg'"
+            :data-src="imgSrc ? imgSrc : '/COGNoImage/noimage(300).jpg'"
+            class="vehicle-card-img__img card-img-top lazyloaded"
+            :class="{'list-view' : isListGrid()}"
+            loading="lazy"
+            decoding="async"
+            width="300"
+            :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`" />
+        <div v-if="is === 'thumbs'"
+            class="row row-cols-3 g-1"
+            id="thumbs">
+            <img :src="imgSrc2 ? imgSrc2 : '/COGNoImage/noimage(300).jpg'"
+                :data-src="imgSrc2 ? imgSrc2 : '/COGNoImage/noimage(300).jpg'"
+                class="vehicle-card-img__img lazyloaded"
+                :class="{'list-view' : isListGrid()}"
+                width="100"
+                :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`" />
+            <img :src="imgSrc3 ? imgSrc3 : '/COGNoImage/noimage(300).jpg'"
+                :data-src="imgSrc3 ? imgSrc3 : '/COGNoImage/noimage(300).jpg'"
+                class="vehicle-card-img__img lazyloaded"
+                :class="{'list-view' : isListGrid()}"
+                width="100"
+                :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`" />
+            <img :src="imgSrc4 ? imgSrc4 : '/COGNoImage/noimage(300).jpg'"
+                :data-src="imgSrc4 ? imgSrc4 : '/COGNoImage/noimage(300).jpg'"
+                class="vehicle-card-img__img lazyloaded"
+                :class="{'list-view' : isListGrid()}"
+                width="100"
+                :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`" />
+        </div>
+    </a>
+</template>

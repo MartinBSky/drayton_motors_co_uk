@@ -1,0 +1,285 @@
+
+@media only screen and (width >= 768px) {
+// Image Overlap
+
+// First instance of .image-overlap
+
+.grid-section > .image-overlap.first {
+
+    .column:has(.advanced__textarea) {
+        margin: 0 0 calc(2 * var(--bsk-section-spacer-3)) 0;
+    }
+}
+
+// Last instance of .image-overlap
+
+.grid-section > .image-overlap.last {
+    margin-bottom: var(--bsk-section-spacer-3) auto !important;
+
+    .column:has(.advanced__textarea) {
+        margin: calc(2 * var(--bsk-section-spacer-3)) 0 0;
+    }
+
+}
+
+
+
+.grid-section > div.image-overlap {
+    margin-bottom: calc(-2* var(--bsk-section-spacer-3));
+}
+
+.grid-section > div.image-overlap:last-child {
+    margin-bottom: var(--bsk-section-spacer-3);
+}
+
+
+.image-overlap .row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+
+    .col-lg-6 {
+        width: auto;
+        grid-row: 1 / 2;
+        align-self: center;
+
+        > div {
+            padding: var(--bsk-spacer-3) var(--bsk-spacer-4)!important;
+        }
+    }   
+
+    .col-lg-6:has(.advanced__textarea) > div {
+        padding: 0 3rem 0 0!important;
+    }  
+
+    .col-lg-6 + .col-lg-6:has(.advanced__textarea) > div {
+        padding: 0 0 0 3rem!important;
+    }     
+
+    
+        
+    .column:first-child:has(.image-with-accreditation-wrapper) {
+        grid-column: 1 / 8;
+    }
+
+    .column:last-child:has(.image-with-accreditation-wrapper) {
+        grid-column: 6 / -1;
+    }
+
+    .column:first-child:has(.advanced__textarea) {
+        grid-column: 1 / 6;
+    }
+
+    .column:last-child:has(.advanced__textarea) {
+        grid-column: 8 / -1;
+    }
+
+    .col-lg-6:has(.advanced__textarea) {
+        z-index: 2;
+        margin: calc(2* var(--bsk-section-spacer-3)) 0;
+    }
+
+    .col-lg-6:has(.image-with-accreditation-wrapper) {
+        position: relative;
+        height: 100%;
+
+        > div {
+            position: relative;
+            height: 100%;
+        }
+    }
+
+    .image-with-accreditation-wrapper  {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+// 2 Column Text Overlap
+
+    .text-overlap .row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+
+        .col-lg-6 {
+            width: auto;
+            grid-row: 1 / 2;
+            align-self: center;
+
+            > div {
+                padding: var(--bsk-spacer-3) var(--bsk-spacer-3)!important;
+            }
+        }        
+
+        .col-lg-6:first-child {
+            grid-column: 1 / 4;
+        }
+
+        .col-lg-6:last-child {
+            grid-column: 3 / -1;
+        }
+
+        .col-lg-6:has(.advanced__textarea) {
+            z-index: 2;
+            background-color: #fff;
+        }
+
+        .col-lg-6:has(.image-with-accreditation-wrapper) {
+            padding: 0;
+        }
+
+        .image-with-accreditation-wrapper img {
+            object-fit: contain;
+            height: auto!important;
+        }
+    }
+
+
+    // Sidebar Text Overlap
+
+    .text-overlap-sidebar .row {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+
+        .column {
+            width: auto;
+            grid-row: 1 / 2;
+            align-self: center;
+        }    
+        
+        .column:first-child:has(.image-with-accreditation-wrapper) {
+            grid-column: 1 / 6;
+        }
+
+        .column:last-child:has(.image-with-accreditation-wrapper) {
+            grid-column: 8 / -1;
+        }
+
+        .column:first-child:has(.advanced__textarea) {
+            grid-column: 1 / 9;
+        }
+
+        .column:last-child:has(.advanced__textarea) {
+            grid-column: 5 / -1;
+        }
+
+
+        .col-lg-8 {
+            z-index: 2;
+            background-color: #fff;
+
+            .advanced__textarea:last-child p:last-child {
+                margin-bottom: 0rem;
+              }
+
+            > div {
+                padding: var(--bsk-spacer-4);
+            }
+        }
+
+        .image-with-accreditation-wrapper {
+            margin: 0;
+
+            img {
+                object-fit: contain;
+                height: auto!important;
+            }
+        }
+    }
+
+}
+
+
+
+
+//Full Overlay
+
+@media only screen and (width >= 768px) {
+
+.full-overlay {
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: 5rem auto 5rem;
+            margin: 0;
+
+            .col-lg-6 {
+                width: auto;
+                grid-row: 1 / 4;
+                align-self: center;
+            }        
+
+            .col-lg-6:first-child:has(.advanced__textarea) {            
+                grid-column: 2 / 7;
+            }
+
+            .col-lg-6:last-child:has(.advanced__textarea) {            
+                grid-column: 7 / 12;   
+            }
+
+            .col-lg-6:has(.advanced__textarea) {
+                background-color: #fff;
+                z-index: 2;
+                grid-row: 2;
+                padding: 0;
+
+                > div {
+                    padding: var(--bsk-spacer-4) var(--bsk-spacer-5)!important;
+                }
+            }
+
+            .col-lg-6:has(.image-with-accreditation-wrapper) {
+                z-index: 1;
+                grid-column: 13 / 1;
+                position: relative;
+                height: 100%;
+                width: 100%;
+
+                .image-with-accreditation-wrapper {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                    left: 0;
+                }
+            }
+
+         
+        }
+    }
+
+    div.full-overlay > .container :is(.col-lg-6, .col-lg-4, .col-lg-3):not(div:last-of-type):has(.image-with-accreditation-wrapper) {
+        margin: 0 !important;
+    }
+}
+
+@media only screen and (width <= 767px) {
+
+    .text-overlap-sidebar, .text-overlap, .full-overlay, .image-overlap {
+
+        .column:has(.image-with-accreditation-wrapper) {
+            order: 1;
+        }
+
+        .column:has(.advanced__textarea) {
+            order: 2;
+        }
+    }
+
+     .row {
+
+        .column > div {
+            padding: 0!important;
+        }
+    }
+ 
+}
