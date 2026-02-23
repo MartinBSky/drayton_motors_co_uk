@@ -1,0 +1,13 @@
+<template bsk-element="bsk-vehicle-card-location">
+    <style>
+        bsk-vehicle-card-location a {
+            font-weight: 600;
+        }
+    </style>
+    <a @vue:mounted="init($el)"
+        :href="locationUrl"
+        class="text-start d-block text-decoration-none text-dark">
+        <i class="fa-solid fa-location-pin me-1"></i>
+        {{location}}
+    </a>
+</template>
