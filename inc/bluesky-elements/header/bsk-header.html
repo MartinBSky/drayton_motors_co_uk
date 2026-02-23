@@ -1,0 +1,66 @@
+<template bsk-element="bsk-header">
+    <style>
+        bsk-header:is([is="centre"]) [slot="nav"] {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        bsk-header:not([is="centre"]) [class*="container"] {
+            justify-content: flex-start;
+        }
+
+        bsk-header:not([is="centre"]) .navbar-toggler {
+            margin-left: auto;
+        }
+
+        @media only screen and (max-width: 1199px) {
+            bsk-header:is([is="centre"]) [slot="left-nav"] {
+                display: none;
+            }
+
+            bsk-header:is([is="centre"]) [slot="nav"] {
+                flex-direction: column;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+
+            bsk-header:is([is="centre"]) .navbar-collapse {
+                flex-grow: 0;
+            }
+        }
+    </style>
+    <div class="navbar navbar-light navbar--header-main py-lg-3" :class="expand ? `${expand}` : ''">
+        <div class="container-xxl" :class="is == 'mega-menu' ? `gap-4` : ''">
+            <slot v-if="is == 'centre'" name="left-nav"></slot>
+            <a class="navbar-brand" href="/" aria-label="Boilerplate">
+                <img :src="imgSrc" :width="imgWidth" :height="imgHeight" alt="logo">
+            </a>
+            <slot v-if="is == 'mega-menu'" name="left-nav"></slot>
+            <slot name="shortlist"></slot>
+
+
+
+            <button v-if="offcanvas" class="hamburger navbar-toggler"
+                :class="hamburger ? `hamburger--${hamburger}` : ''" type="button" data-bs-toggle="offcanvas"
+                :data-bs-target="`#${offcanvas}`" :aria-controls="offcanvas" aria-label="Toggle Header Navigation">
+                <span class="hamburger-box">
+                    <span class="hamburger-inner"></span>
+                </span>
+            </button>
+
+            <button v-else class="hamburger navbar-toggler" :class="hamburger ? `hamburger--${hamburger}` : ''"
+                type="button" data-bs-toggle="collapse" data-bs-target="#navBar" aria-controls="navBar"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="hamburger-box">
+                    <span class="hamburger-inner"></span>
+                </span>
+            </button>
+
+            <nav class="collapse navbar-collapse" id="navBar">
+                <slot name="nav"></slot>
+            </nav>
+        </div>
+    </div>
+</template>
