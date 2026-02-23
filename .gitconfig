@@ -1,0 +1,14 @@
+[alias]
+  freeze = update-index --skip-worktree
+  thaw = update-index --no-skip-worktree
+  freezeinc = update-index --skip-worktree inc/css/css-head.aspx inc/js/js-foot.aspx
+  thawinc = update-index --no-skip-worktree inc/css/css-head.aspx inc/js/js-foot.aspx
+
+# RUN THIS COMMAND
+# git config --local include.path ../.gitconfig
+
+# TO FREEZE THE FILE AND UNTRACK IT
+# git freeze foo.rb
+
+# TO THAW THE FILE TO CONTINUE TRACKING
+# git thaw foo.rb

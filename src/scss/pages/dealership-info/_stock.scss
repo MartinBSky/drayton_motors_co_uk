@@ -1,0 +1,12 @@
+.page__dealership-details {
+  #DealersshipStock_RepeaterUpdatePanel {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .dealership {
+    &__more-stock {
+      text-align: center;
+    }
+  }
+}

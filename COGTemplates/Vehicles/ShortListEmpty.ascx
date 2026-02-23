@@ -1,0 +1,2 @@
+﻿<h2>Used car shortlist</h2>
+<p>Did you know you could add up to 5 used cars to your shortlist? When viewing a car you like, simply click on the "Add to Shortlist" button, and it'll be saved here so you can access it later.</p>

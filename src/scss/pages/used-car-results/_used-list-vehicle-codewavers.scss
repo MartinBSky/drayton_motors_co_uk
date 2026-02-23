@@ -1,0 +1,9 @@
+.used-list-vehicle--codeweavers {
+  flex-direction: row;
+
+  .used-list-vehicle {
+    &__information {
+      flex-direction: row;
+    }
+  }
+}

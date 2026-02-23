@@ -1,0 +1,126 @@
+@use "../components/ui/buttons";
+@use "../base/extends";
+
+.dev {
+  margin: 0 auto;
+  width: 95rem;
+
+  &__section {
+    @extend %default-margin-bottom;
+  }
+
+  &-colors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    &__swatch-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 12.5rem);
+      gap: 1.5rem;
+    }
+    &__swatch {
+      display: flex;
+      font-size: .8em;
+      padding: .4em .8em;
+      border-top: 7.5rem solid;
+      background-color: #f2f2f2;
+      flex-direction: column;
+    }
+  }
+  
+  &-type {
+    display: grid;
+    
+    grid-template-columns: 16rem 1fr;
+    gap: 2rem;
+    
+    &__title {
+      grid-column: span 2;
+    }
+
+    &__fonts {
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-auto-columns: 1fr;
+      align-content: flex-start;
+      row-gap: 1em;
+    }
+
+    &-font {
+      display: flex;
+      flex-direction: column;
+      width: 16rem;
+      padding: 2rem;
+      text-align: center;
+
+      background-color: #FAFAFA;
+      border: 1px solid #E7E7E7;
+      border-radius: .1em;
+
+      &__type {
+        font-size: 1.5em;
+        margin-bottom: .4em;
+      }
+      
+      &__line {
+        height: 1px;
+        margin: 0 auto .75em;
+        padding: 0;
+        width: 10rem;
+        background-color: #E6E6E6;
+      }
+    }
+
+    &__tags {
+      padding: 0;
+    }
+
+    &-tag {
+      display: grid;
+      grid-template-areas: "tagname preview" "tagname values";
+      grid-template-columns: 6rem auto;
+      justify-content: flex-start;
+
+      &__name {
+        grid-area: tagname;
+        margin-top: 1em;
+      }
+      &__preview {
+        grid-area: preview;
+        margin-bottom: 0;
+      }
+      &__values {
+        grid-area: values;
+        > * {
+          display: inline-block;
+          margin-right: 2rem;
+        }
+      }
+    }
+  }
+
+  &-spacing {
+    &-grid {
+      text-align: center;
+
+      &__data, &__header {
+        padding: .2em .8em;
+      }
+
+      &__data {
+        font-size: .9em;
+      }
+
+      &__body {
+        background-color: #fbfbfb;
+
+        > :nth-child(2n - 1) {
+          background-color: #efefef;
+        }
+      }
+    }
+  }
+}

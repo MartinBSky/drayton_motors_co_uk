@@ -1,0 +1,18 @@
+@use '../base/extends';
+
+.bsk-card {
+  @extend %default-padding;
+
+  display: flex;
+  flex-direction: column;
+
+  &--img-head {
+    padding: 0;
+
+    .bsk-card {
+      &__body {
+        @extend %default-padding;
+      }
+    }
+  }
+}

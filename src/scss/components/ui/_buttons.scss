@@ -1,0 +1,57 @@
+@use "../../theme/variables/buttons";
+@use "../../theme/variables/colors";
+
+/*
+// ## Buttons
+// --------------------------------------------------
+*/
+
+.btn {
+  font-size: 1em;
+  color: var(--button-text);
+  background-color: var(--button-color);
+  border-radius: buttons.$radius;
+  padding: buttons.$padding-y buttons.$padding-x;
+  
+  @each $button-color, $values in buttons.$colors {
+    &--#{$button-color} {
+      --button-color: #{buttons.colors($button-color, color)};
+      --button-hover-color: #{buttons.colors($button-color, hover)};
+      --button-text: #{buttons.colors($button-color, text)};
+    }
+  }
+
+  &:visited {
+    color: var(--button-text);
+  }
+
+  &:hover, &:active {
+    --button-color: var(--button-hover-color);
+    color: var(--button-text);
+  }
+  
+  &--outline {
+    color: var(--button-color);
+    border: 1px solid var(--button-color);
+    background: none;
+    
+    &:visited {
+      color: var(--button-color);
+    }
+
+    &:hover, &:active {
+      background-color: var(--button-color);
+      color: var(--button-text);
+    }
+  }
+
+  &--round {
+    border-radius: 50%;
+  }
+  
+  &--circle {
+    background-color: var(--button-color);
+    color: var(--button-text);
+    border-radius: 50%;
+  }
+}
