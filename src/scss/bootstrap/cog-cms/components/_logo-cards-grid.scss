@@ -1,0 +1,155 @@
+// logo cards grid layout(s) : START
+
+.logo-cards {
+
+  .tl-grid-cards__row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--bsk-spacer-4);
+    row-gap: var(--bsk-spacer-4);
+
+    @media only screen and (width >= 992px) {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  // set grid columns for logo cards based on number of child items.
+
+  @media only screen and (width >= 992px) {
+
+    .tl-grid-cards__row {
+
+      &:has(> .tl-grid-cards__item:last-of-type:not(:nth-of-type(1))) {
+        column-gap: var(--bsk-spacer-3);
+      }
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(2))) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(3))) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(4), :nth-of-type(8))) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(5), :nth-of-type(10))) {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(7))) {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+  }
+
+  @media only screen and (width >= 768px) and (width <= 1199px) {
+
+    .tl-grid-cards__row {
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(3), :nth-of-type(6))) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+
+  @media only screen and (width >= 1200px) {
+
+    .tl-grid-cards__row {
+
+      &:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(6))) {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  }
+
+  // set 12 col grid for mob when we have 3,5,7 items
+
+  @media only screen and (width <= 767px) {
+
+    .tl-grid-cards__row:has(> .tl-grid-cards__item:last-of-type:is(:nth-of-type(3), :nth-of-type(5), :nth-of-type(7))) {
+      grid-template-columns: repeat(12, 1fr) !important;
+    }
+  }
+
+  // Additional layout for 3 items at mob and again tablet
+
+  @media only screen and (width <= 767px) {
+
+    .tl-grid-cards__row:has(> .tl-grid-cards__item:last-of-type:nth-of-type(3)) {
+
+      .tl-grid-cards__item {
+        grid-column: span 6;
+      }
+
+      .tl-grid-cards__item:nth-of-type(3) {
+        grid-column: 4 / span 6;
+      }
+    }
+  }
+
+  // Additional layout for 5 items at mob and again tablet and up
+
+  @media only screen and (width <= 767px) {
+
+    .tl-grid-cards__row:has(> .tl-grid-cards__item:last-of-type:nth-of-type(5)) {
+
+      .tl-grid-cards__item {
+        grid-column: span 6;
+      }
+
+      .tl-grid-cards__item:nth-of-type(5) {
+        grid-column: 4 / span 6;
+      }
+    }
+  }
+
+  @media only screen and (width >= 768px) and (width <= 1399px) {
+
+    .tl-grid-cards__row:has(> .tl-grid-cards__item:last-of-type:nth-of-type(5)) {
+
+      .tl-grid-cards__item:nth-of-type(1) {
+        grid-column: 2 / span 2;
+      }
+
+      .tl-grid-cards__item {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  // Additional layout for 7 items at mob and again tablet
+
+  @media only screen and (width <= 767px) {
+
+    .tl-grid-cards__row:has(> .tl-grid-cards__item:last-of-type:nth-of-type(7)) {
+
+      .tl-grid-cards__item {
+        grid-column: span 6;
+      }
+
+      .tl-grid-cards__item:nth-of-type(7) {
+        grid-column: 4 / span 6;
+      }
+    }
+  }
+}
+
+@media only screen and (width >= 768px) and (width <= 1399px) {
+
+  .tl-grid-cards__row:has(> .tl-grid-cards__item:last-of-type:nth-of-type(7)) {
+    grid-template-columns: repeat(3, 1fr) !important;
+
+    .tl-grid-cards__item {
+      grid-column: span 1;
+    }
+
+    .tl-grid-cards__item:nth-of-type(7) {
+      grid-column: 2 / span 1;
+    }
+  }
+}
+
+// logo cards grid layout(s) : END
