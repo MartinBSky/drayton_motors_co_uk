@@ -1,0 +1,62 @@
+<template bsk-element="bsk-features-categorised">
+    <style>
+        bsk-features-categorised [slot="content"] li {
+            line-height: 170%;
+        }
+
+        bsk-features-categorised [slot="content"] svg {
+            transform: translateY(0.35rem);
+        }
+
+        bsk-features-categorised .accordion-button {
+            padding: 1.25rem 1.25rem;
+        }
+
+        bsk-features-categorised .accordion-button::after {
+            right: 2rem !important;
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-features-categorised [slot="content"] ul {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                column-gap: 1rem;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <div class="accordion"
+            id="featuresCatAccordion">
+            <div v-for="(category,index) in categories"
+                :key="category"
+                class="accordion-item">
+                <h2 class="accordion-header mb-1"
+                    :id="`heading_${category}`">
+                    <button class="accordion-button"
+                        :class="{'collapsed' : index !== 0 }"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        :data-bs-target="`#${category}`"
+                        aria-expanded="false"
+                        :aria-controls="category">
+                        {{category.replace(/([A-Z])/g, ' $1').trim()}}
+                    </button>
+                </h2>
+                <div :id="category"
+                    class="accordion-collapse collapse"
+                    :class="{'show' : index === 0 }"
+                    :aria-labelledby="`heading_${category}`"
+                    data-bs-parent="#featuresCatAccordion">
+                    <div class="accordion-body">
+                        <ul class="list-unstyled">
+                            <li v-for="feature in featuresCategorised[category]"
+                                class="mb-3 d-flex gap-2">
+                                <i class="fa-solid fa-check text-primary"></i>{{feature}}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
