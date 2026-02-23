@@ -1,0 +1,50 @@
+{
+  "title": "Your search results",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "image": "",
+  "listImage": "",
+  "template": null,
+  "subPages": [
+    {
+      "title": "Audi Used cars",
+      "url": "/pages/used-car-results/audi/",
+      "synopsis": "",
+      "image": ""
+    },
+    {
+      "title": "Test page for data tab",
+      "url": "/pages/used-car-results/test/",
+      "synopsis": "",
+      "image": ""
+    },
+    {
+      "title": "BMW",
+      "url": "/pages/used-car-results/bmw/",
+      "synopsis": "",
+      "image": ""
+    },
+    {
+      "title": "Landrover",
+      "url": "/pages/used-car-results/landrover/",
+      "synopsis": "",
+      "image": ""
+    },
+    {
+      "title": "Landrover Defender",
+      "url": "/pages/used-car-results/landrover-defender/",
+      "synopsis": "",
+      "image": ""
+    },
+    {
+      "title": "Porsche",
+      "url": "/pages/used-car-results/porsche/",
+      "synopsis": "",
+      "image": ""
+    }
+  ],
+  "cogCmsSeoDto": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Your search results"
+  }
+}

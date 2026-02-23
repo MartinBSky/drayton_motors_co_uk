@@ -1,0 +1,28 @@
+[
+  {
+    "bannerHeadline": "Banner Headline",
+    "bannerSubheading": "",
+    "bannerText": "Main banner text section. Text goes in here. ",
+    "buttonValue": "Banner Button",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/h51l0kqi/slide-1-med.jpg",
+    "imageAltText": "Mercedes-Benz",
+    "largeImage": "https://bluesky-cogcms.cdn.imgeng.in/media/hwmp4bl3/slide-1-lg.jpg",
+    "openLinkInANewTab": true,
+    "smallImage": "https://bluesky-cogcms.cdn.imgeng.in/media/hgeasroj/slide-1-mob.jpg",
+    "tagsAsString": "Mercedes-Benz",
+    "url": ""
+  },
+  {
+    "bannerHeadline": "This is the banner headline",
+    "bannerSubheading": "",
+    "bannerText": "This is the banner synopsis",
+    "buttonValue": "Get your latest version",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/bshn1mhm/slide-2-med.jpg",
+    "imageAltText": "Alt text",
+    "largeImage": "https://bluesky-cogcms.cdn.imgeng.in/media/kailm4kj/slide-2-lg.jpeg",
+    "openLinkInANewTab": true,
+    "smallImage": "https://bluesky-cogcms.cdn.imgeng.in/media/qa4pnk1g/slide-2-mob.jpg",
+    "tagsAsString": "",
+    "url": "/"
+  }
+]

@@ -1,0 +1,10 @@
+<template bsk-element="bsk-footer-links">
+  <div class="footer__links">
+    <h6
+      v-if="title"
+      class="h6 fw-bold mb-0">
+      {{title}}
+    </h6>
+    <slot name="list"></slot>
+  </div>
+</template>

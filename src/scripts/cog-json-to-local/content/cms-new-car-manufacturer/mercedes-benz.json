@@ -1,0 +1,52 @@
+{
+  "manufacturerBody": "&lt;p&gt;Body content set in COGCMS. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id dui nec massa pharetra cursus in vel ipsum. Duis at ornare arcu. Proin eu turpis tortor. Duis luctus lacus a mi eleifend pellentesque. Mauris in cursus elit. Vestibulum hendrerit ante sit amet nunc pharetra auctor in vel ipsum. Vivamus sed nisl et justo faucibus pulvinar non eget nibh. Aliquam tristique hendrerit nulla, a cursus justo posuere quis.&#160;&lt;/p&gt;",
+  "manufacturerLogo": "https://bluesky-cogcms.cdn.imgeng.in/media/21457/mercedes-benz-logo.png",
+  "manufacturerTitle": "Mercedes-Benz",
+  "models": [
+    {
+      "isComingSoon": false,
+      "listImage": "https://bluesky-cogcms.cdn.imgeng.in/media/21506/imagemq6020190730111240.jpeg",
+      "listPrice": "23,000",
+      "listSynopsis": "List synopsis set in COGCMS. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum luctus arcu, nec aliquet felis accumsan quis. Aliquam ut sapien a purus pellentesque ultricies sit amet at urna. Sed lacus risus, egestas sit amet pretium nec, vestibulum sed ipsum. Morbi auctor nibh ut urna tempus congue. Praesent sodales mi libero. Suspendisse porttitor lectus nec elementum pretium. Suspendisse eleifend sit amet ligula in varius. Proin non dignissim dui.",
+      "listTitle": "A-Class",
+      "menuImage": "https://bluesky-cogcms.cdn.imgeng.in/media/21552/mill-electric-hold.png",
+      "tagsAsString": "",
+      "url": "/mercedes-benz/new-cars/a-class/"
+    },
+    {
+      "isComingSoon": false,
+      "listImage": "https://bluesky-cogcms.cdn.imgeng.in/media/21510/imagemq6020191112113905.jpeg",
+      "listPrice": "29,040.00",
+      "listSynopsis": "List synopsis set in COGCMS. Quisque venenatis elementum suscipit. Cras elit lacus, laoreet sed rutrum ac, rhoncus vel metus. Phasellus a nunc a mauris convallis tristique id eget diam. Curabitur hendrerit ante vestibulum, gravida diam vel, accumsan lorem. Proin scelerisque turpis sit amet nunc sagittis venenatis non vel sapien. Duis pretium velit in arcu luctus, tristique cursus tellus tempus. Nunc orci urna, pellentesque sit amet mattis ac, imperdiet in lorem. Vestibulum neque arcu, posuere at sollicitudin sit amet, vestibulum nec purus.",
+      "listTitle": "C-Class",
+      "menuImage": "",
+      "tagsAsString": "",
+      "url": "/mercedes-benz/new-cars/c-class/"
+    },
+    {
+      "isComingSoon": true,
+      "listImage": "",
+      "listPrice": "",
+      "listSynopsis": "Introducing the all-new EQC.",
+      "listTitle": "EQC Class",
+      "menuImage": "",
+      "tagsAsString": "",
+      "url": "/mercedes-benz/new-cars/eqc-class/"
+    },
+    {
+      "isComingSoon": false,
+      "listImage": "",
+      "listPrice": "",
+      "listSynopsis": "",
+      "listTitle": "E Class",
+      "menuImage": "",
+      "tagsAsString": "",
+      "url": "/mercedes-benz/new-cars/e-class/"
+    }
+  ],
+  "seoInformation": {
+    "canonicalLink": "/mercedes-benz/new-cars/",
+    "metaDescription": "Mercedes-Benz New Cars",
+    "metaTitle": "Mercedes-Benz"
+  }
+}

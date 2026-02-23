@@ -1,0 +1,26 @@
+@use "sass:map";
+
+.tl-grid-call-to-action-box {
+  @extend .p-5;
+  @extend .mb-0;
+  @extend .bg-light;
+  @extend .rounded-3;
+
+  h2 {
+    @extend .display-5;
+    @extend .fw-bold;
+  }
+
+  p {
+    @extend .fs-6;
+    @extend .mb-3;
+    line-height: 180%;
+    @media only screen and (min-width: 992px) {
+      width: 75%;
+    }
+  }
+
+  button {
+    @extend .btn-lg;
+  }
+}

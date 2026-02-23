@@ -1,0 +1,13 @@
+{
+  "title": "Thank you for your enquiry",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n    &lt;div &gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-12 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;p class=&quot;mb-4&quot;&gt;One of our team will be in touch soon in response to your enquiry.&lt;/p&gt;\n&lt;p&gt;&lt;a href=&quot;/&quot; class=&quot;btn btn-outline-primary fw-semi&quot;&gt;&lt;span class=&quot;btn-text&quot;&gt;Return to homepage&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "image": "",
+  "listImage": "",
+  "template": null,
+  "subPages": [],
+  "cogCmsSeoDto": {
+    "canonicalLink": "",
+    "metaDescription": "#pagedescription# set in COGCMS",
+    "metaTitle": "#pagetitle# set in COGCMS"
+  }
+}

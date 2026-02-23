@@ -1,0 +1,32 @@
+{
+  "title": "CMS Pages Folder",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n    &lt;div &gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-12 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;p&gt;Example page (folder) that outputs subpages below.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "image": "",
+  "listImage": "",
+  "template": null,
+  "subPages": [
+    {
+      "title": "Example Subpage",
+      "url": "/pages/example/example-subpage/",
+      "synopsis": "This is an example subpage for demonstration purposes and code examples.",
+      "image": ""
+    },
+    {
+      "title": "Ford News",
+      "url": "/pages/example/page-url/",
+      "synopsis": "this is some news about ford",
+      "image": ""
+    },
+    {
+      "title": "Ranger raptor",
+      "url": "/pages/example/ranger-raptor/",
+      "synopsis": "Ranger raptorRanger raptorRanger raptorRanger raptor",
+      "image": ""
+    }
+  ],
+  "cogCmsSeoDto": {
+    "canonicalLink": "",
+    "metaDescription": "SEO META Description generated from COG CMS.",
+    "metaTitle": "SEO META Title generated from COG CMS"
+  }
+}

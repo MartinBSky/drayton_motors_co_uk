@@ -1,0 +1,18 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/utilities";
+
+$utilities: map-merge(
+    $utilities,
+    (
+        "section-padding-end": (
+            property: padding-right,
+            class: "section-pe",
+            values: (
+                1: var(--bsk-section-spacer-1),
+                2: var(--bsk-section-spacer-2),
+                3: var(--bsk-section-spacer-3),
+            ),
+        ),
+    )
+);

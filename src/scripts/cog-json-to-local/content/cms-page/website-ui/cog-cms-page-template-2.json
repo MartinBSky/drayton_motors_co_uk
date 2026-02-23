@@ -1,0 +1,39 @@
+{
+  "title": "COG CMS - Page template 2",
+  "titleUrl": "",
+  "cta1Text": "",
+  "cta1Url": "",
+  "cta2Text": "",
+  "cta2Url": "",
+  "folder": "Website UI",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n    &lt;div &gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-12 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;h2&gt;Heading&lt;/h2&gt;\n&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat luctus commodo. Phasellus fermentum cursus fringilla. Donec suscipit nibh neque, vel interdum ligula molestie a. Integer vitae eros id nisi posuere lobortis blandit nec tellus. In pulvinar massa in purus facilisis, in ultricies libero interdum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Etiam sed porttitor magna, et egestas nisi. Nam tincidunt justo at pulvinar accumsan.&lt;br /&gt;Donec ac massa pellentesque, interdum ipsum vel, imperdiet diam. Mauris lorem arcu, facilisis ac euismod ac, tempor in tortor. Donec tortor elit, fermentum vel nisl ac, aliquam porta ex. In ac quam id est elementum placerat sed a mi. Cras pellentesque quis libero ac sollicitudin.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n    &lt;div class=&#39;text-align-center&#39;&gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-4 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n    &lt;div class=&quot;image-with-accreditation-wrapper&quot;&gt;\r\n        &lt;img src=&quot;https://bluesky-cogcms.cdn.imgeng.in/media/5475/641f33db-449b-446c-8520-240fe7b71851.jpg?&amp;amp;width=1500&amp;amp;center=0.5,0.5&amp;amp;mode=crop&amp;amp;scale=both&quot; alt=&quot;Grey Audi PB18 concept model driving along road&quot; class=&quot;full-image&quot;&gt;\r\n        \r\n    &lt;/div&gt;\r\n    &lt;div class=&quot;c&quot;&gt;&lt;/div&gt;\r\n\r\n\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;h4&gt;Spotlight&lt;/h4&gt;\n&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed at leo eu sapien.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                                    \r\n    &lt;a class=&quot;tl-grid-button _vm_btn _vm_btn--primary&quot;&gt;Find out more&lt;/a&gt; \r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n                    &lt;div class=&quot;col-md-4 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n    &lt;div class=&quot;image-with-accreditation-wrapper&quot;&gt;\r\n        &lt;img src=&quot;https://bluesky-cogcms.cdn.imgeng.in/media/5475/641f33db-449b-446c-8520-240fe7b71851.jpg?&amp;amp;width=1500&amp;amp;center=0.5,0.5&amp;amp;mode=crop&amp;amp;scale=both&quot; alt=&quot;Grey Audi PB18 concept model driving along road&quot; class=&quot;full-image&quot;&gt;\r\n        \r\n    &lt;/div&gt;\r\n    &lt;div class=&quot;c&quot;&gt;&lt;/div&gt;\r\n\r\n\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;h4&gt;Spotlight&lt;/h4&gt;\n&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed at leo eu sapien.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                                    \r\n    &lt;a class=&quot;tl-grid-button _vm_btn _vm_btn--primary&quot;&gt;Find out more&lt;/a&gt; \r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n                    &lt;div class=&quot;col-md-4 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n    &lt;div class=&quot;image-with-accreditation-wrapper&quot;&gt;\r\n        &lt;img src=&quot;https://bluesky-cogcms.cdn.imgeng.in/media/5475/641f33db-449b-446c-8520-240fe7b71851.jpg?&amp;amp;width=1500&amp;amp;center=0.5,0.5&amp;amp;mode=crop&amp;amp;scale=both&quot; alt=&quot;Grey Audi PB18 concept model driving along road&quot; class=&quot;full-image&quot;&gt;\r\n        \r\n    &lt;/div&gt;\r\n    &lt;div class=&quot;c&quot;&gt;&lt;/div&gt;\r\n\r\n\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;h4&gt;Spotlight&lt;/h4&gt;\n&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed at leo eu sapien.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                                    \r\n    &lt;a class=&quot;tl-grid-button _vm_btn _vm_btn--primary&quot;&gt;Find out more&lt;/a&gt; \r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n    &lt;div &gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-12 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat luctus commodo. Phasellus fermentum cursus fringilla. Donec suscipit nibh neque, vel interdum ligula molestie a. Integer vitae eros id nisi posuere lobortis blandit nec tellus. In pulvinar massa in purus facilisis, in ultricies libero interdum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.&lt;/p&gt;\n&lt;p&gt;Etiam sed porttitor magna, et egestas nisi. Nam tincidunt justo at pulvinar accumsan.Donec ac massa pellentesque, interdum ipsum vel, imperdiet diam. Mauris lorem arcu, facilisis ac euismod ac, tempor in tortor. Donec tortor elit, fermentum vel nisl ac, aliquam porta ex. In ac quam id est elementum placerat sed a mi. Cras pellentesque quis libero ac sollicitudin.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "hasDataPointFields": false,
+  "template": null,
+  "pageForList": {
+    "title": "COG CMS - Page template 2",
+    "url": "/pages/website-ui/cog-cms-page-template-2/",
+    "synopsis": "",
+    "image": ""
+  },
+  "banners": [],
+  "autoEdgeFields": {
+    "autoEdgePageType": "",
+    "autoEdgeCustomPageType": ""
+  },
+  "dataPointFields": {
+    "manufacturer": "",
+    "model": "",
+    "bodyType": "",
+    "transmission": "",
+    "fuelType": "",
+    "colour": "",
+    "locationIdS": "",
+    "status": "",
+    "enquiryType": ""
+  },
+  "seoInformation": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "COG CMS - Page template 2"
+  }
+}

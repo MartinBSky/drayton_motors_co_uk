@@ -1,0 +1,80 @@
+[
+  {
+    "bannerHeadline": "Used Cars",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/2vebh5gp/adobestock_226873707.jpeg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": "/used-cars/"
+  },
+  {
+    "bannerHeadline": "New cars",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/zrhbcfvb/adobestock_409406174-1.jpeg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": "/new-cars/"
+  },
+  {
+    "bannerHeadline": "About us",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/2cdnvjy1/adobestock_141954529.jpeg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": "/about-us/"
+  },
+  {
+    "bannerHeadline": "Get in touch",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/azzescgo/adobestock_242320137.jpeg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": "/contact-us/"
+  },
+  {
+    "bannerHeadline": "Electric",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/otffuik2/adobestock_374567159.jpeg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": "/electric/"
+  },
+  {
+    "bannerHeadline": "Servicing",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/hplfdqrl/adobestock_176102920.jpeg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": "/servicing/"
+  }
+]

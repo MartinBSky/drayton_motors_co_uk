@@ -1,0 +1,13 @@
+{
+  "title": "Cookie Preferences",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n    &lt;div &gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-12 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;p&gt;A &#39;cookie&#39; is a piece of information which is placed onto your computer (or other electronic device) when you access our website so that the website can remember who you are. A cookie will typically contain the name of the domain from which the cookie has come, the &#39;lifetime&#39; of the cookie, and a value, usually a randomly generated unique number.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "image": "",
+  "listImage": "",
+  "template": null,
+  "subPages": [],
+  "cogCmsSeoDto": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Cookie Preferences"
+  }
+}

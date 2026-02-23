@@ -1,0 +1,41 @@
+[
+  {
+    "bannerHeadline": "This is the banner headline",
+    "bannerSubheading": "",
+    "bannerText": "This is the banner synopsis",
+    "buttonValue": "Get your latest version",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/13379/6.jpg",
+    "imageAltText": "Alt text",
+    "largeImage": "https://bluesky-cogcms.cdn.imgeng.in/media/13302/hero_desktop.jpg",
+    "openLinkInANewTab": false,
+    "smallImage": "https://bluesky-cogcms.cdn.imgeng.in/media/13383/4.jpg",
+    "tagsAsString": "",
+    "url": ""
+  },
+  {
+    "bannerHeadline": "Audi Q Range",
+    "bannerSubheading": "",
+    "bannerText": "Give them an inch and they'll take a mile",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/13401/video-placeholder.jpg",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": ""
+  },
+  {
+    "bannerHeadline": "",
+    "bannerSubheading": "",
+    "bannerText": "",
+    "buttonValue": "",
+    "image": "https://bluesky-cogcms.cdn.imgeng.in/media/21791/screen-shot-2020-01-14-at-150322.png",
+    "imageAltText": "",
+    "largeImage": "",
+    "openLinkInANewTab": false,
+    "smallImage": "",
+    "tagsAsString": "",
+    "url": ""
+  }
+]

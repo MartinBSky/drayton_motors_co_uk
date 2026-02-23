@@ -1,0 +1,39 @@
+{
+  "title": "Test page for data tab",
+  "titleUrl": "",
+  "cta1Text": "",
+  "cta1Url": "",
+  "cta2Text": "",
+  "cta2Url": "",
+  "folder": "Used car results",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "hasDataPointFields": true,
+  "template": null,
+  "pageForList": {
+    "title": "Test page for data tab",
+    "url": "/pages/used-car-results/test/",
+    "synopsis": "",
+    "image": ""
+  },
+  "banners": [],
+  "autoEdgeFields": {
+    "autoEdgePageType": "UsedSearchResult",
+    "autoEdgeCustomPageType": ""
+  },
+  "dataPointFields": {
+    "manufacturer": "Porsche",
+    "model": "Taycan",
+    "bodyType": "Saloon",
+    "transmission": "Automatic",
+    "fuelType": "Electric",
+    "colour": "Silver",
+    "locationIdS": "",
+    "status": "",
+    "enquiryType": ""
+  },
+  "seoInformation": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Test page for data tab"
+  }
+}
