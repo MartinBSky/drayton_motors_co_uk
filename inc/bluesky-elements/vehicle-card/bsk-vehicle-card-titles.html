@@ -1,0 +1,20 @@
+<template bsk-element="bsk-vehicle-card-titles">
+  <style>
+    bsk-vehicle-card-titles>* {
+      width: 100%;
+    }
+
+    .vehicle-card-titles__title.list-view {
+      font-size: 1.5rem;
+    }
+    .vehicle-card-titles__sub-title.list-view
+    {
+      font-size: 1.5rem;
+    }
+
+  </style>
+  <h3 class="vehicle-card-titles__title card-title mb-1 text-capitalize"
+    :class="store.ucr.gridType == 'list' ? 'list-view fs-2' : 'fs-4'">{{manufacturer}} {{model}}</h3>
+  <h6 class="vehicle-card-titles__sub-title mb-0" :class="store.ucr.gridType == 'list-view' ? 'list' : ''">{{version}}
+  </h6>
+</template>

@@ -1,0 +1,23 @@
+<template bsk-element="bsk-simple-spotlight-group">
+  <style>
+    bsk-simple-spotlight-group .d-grid {
+      grid-template-columns: 1fr;
+    }
+
+    @media only screen and (min-width: 992px) {
+      bsk-simple-spotlight-group .d-grid {
+        grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
+        justify-items: center;
+      }
+    }
+  </style>
+  <div v-wrap :class="is == 'strip' ? 'container-fluid bg-light mb-0' : ''">
+    <div class="container">
+      <div
+        class="d-grid"
+        :class="is != 'strip' ? 'gap-5 gap-lg-0' : 'bg-light'"
+        @vue:mounted="init($el)"
+      ></div>
+    </div>
+  </div>
+</template>
