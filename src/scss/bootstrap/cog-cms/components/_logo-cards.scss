@@ -1,0 +1,44 @@
+// logo card styles : START
+.logo-cards {
+  .tl-grid-card {
+    position: relative;
+  }
+
+  .tl-grid-card__image {
+    all: initial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid $gray-300;
+    padding: var(--bsk-spacer-0);
+    width: 100%;
+    aspect-ratio: 21/9;
+  }
+
+  img {
+    width: max(150px, 50%) !important;
+    max-width: 100%;
+    height: auto;
+    padding: var(--bsk-spacer-5) var(--bsk-spacer-2);
+  }
+
+  .tl-grid-card__body {
+    padding: 0rem;
+    *:not(a):empty {
+      display: none;
+    }
+  }
+  a {
+    all: initial;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent !important;
+    &[href] {
+      cursor: pointer;
+    }
+  }
+}
+// logo card styles : END

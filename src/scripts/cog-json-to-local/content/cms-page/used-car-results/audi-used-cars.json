@@ -1,0 +1,39 @@
+{
+  "title": "Audi Used cars",
+  "titleUrl": "",
+  "cta1Text": "",
+  "cta1Url": "",
+  "cta2Text": "",
+  "cta2Url": "",
+  "folder": "Used car results",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "hasDataPointFields": true,
+  "template": null,
+  "pageForList": {
+    "title": "Audi Used cars",
+    "url": "/pages/used-car-results/audi/",
+    "synopsis": "",
+    "image": ""
+  },
+  "banners": [],
+  "autoEdgeFields": {
+    "autoEdgePageType": "UsedCarSearchResult",
+    "autoEdgeCustomPageType": ""
+  },
+  "dataPointFields": {
+    "manufacturer": "Audi",
+    "model": "",
+    "bodyType": "",
+    "transmission": "",
+    "fuelType": "",
+    "colour": "",
+    "locationIdS": "",
+    "status": "",
+    "enquiryType": ""
+  },
+  "seoInformation": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Audi Used cars"
+  }
+}

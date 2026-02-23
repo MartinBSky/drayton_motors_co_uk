@@ -1,0 +1,87 @@
+/* Gallery */
+// default gallery styles (slider by default)
+.full-gallery-wrap {
+  margin-bottom: 30px;
+}
+.gallery-list-inner,
+.image-gallery {
+  margin: 20px 0px;
+  .image-gallery__ul {
+    display: flex;
+    flex-wrap: wrap;
+    display: -ms-flexbox;
+    -ms-flex-wrap: wrap;
+
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+
+    .gallery-item-container {
+      width: 100%;
+      @media (min-width: 768px) {
+        width: 50%;
+      }
+      @media (min-width: 992px) {
+        width: 33.33333%;
+      }
+    }
+
+    .gallery-item {
+      display: block;
+      width: 400px;
+      height: 300px;
+      max-width: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+  }
+}
+
+// styles for slick slider that only shows
+// a single image at all breakpoints
+// this is set with the class of .gallery-1-slide
+// on the col section in cms
+.gallery-1-slide {
+  .image-gallery__ul {
+    .slick-slide {
+      margin: 0rem;
+    }
+    .slick-dots {
+      position: absolute;
+    }
+  }
+}
+
+// gallery as grid not slider when class of .grid
+.grid > .container {
+  .image-gallery__ul {
+    display: grid !important;
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: var(--bsk-spacer-4);
+    .image-gallery__item a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  @media only screen and (min-width: 992px) {
+    .image-gallery__ul:has(li:last-of-type:not(li:nth-of-type(1))) {
+      column-gap: var(--bsk-spacer-3);
+    }
+
+    .image-gallery__ul:has(li:last-of-type:is(li:nth-of-type(2))) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .image-gallery__ul:has(li:last-of-type:is(li:nth-of-type(3))) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .image-gallery__ul:has(li:last-of-type:is(li:nth-of-type(4))) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .image-gallery__ul:has(li:last-of-type:is(li:nth-of-type(5))) {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+}
+

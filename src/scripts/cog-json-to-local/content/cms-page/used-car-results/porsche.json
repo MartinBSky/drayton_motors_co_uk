@@ -1,0 +1,39 @@
+{
+  "title": "Porsche",
+  "titleUrl": "",
+  "cta1Text": "",
+  "cta1Url": "",
+  "cta2Text": "",
+  "cta2Url": "",
+  "folder": "Used car results",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "hasDataPointFields": true,
+  "template": null,
+  "pageForList": {
+    "title": "Porsche",
+    "url": "/pages/used-car-results/porsche/",
+    "synopsis": "",
+    "image": ""
+  },
+  "banners": [],
+  "autoEdgeFields": {
+    "autoEdgePageType": "",
+    "autoEdgeCustomPageType": ""
+  },
+  "dataPointFields": {
+    "manufacturer": "Porsche",
+    "model": "",
+    "bodyType": "",
+    "transmission": "",
+    "fuelType": "",
+    "colour": "",
+    "locationIdS": "",
+    "status": "",
+    "enquiryType": ""
+  },
+  "seoInformation": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Porsche"
+  }
+}

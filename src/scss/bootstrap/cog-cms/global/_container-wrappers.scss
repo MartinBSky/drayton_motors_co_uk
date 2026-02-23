@@ -1,0 +1,19 @@
+:where(.container-wrapper-sm, .container-wrapper-md, .container-wrapper-lg, .container-wrapper-fluid) {
+  margin: 0rem auto;
+}
+
+.container-wrapper-sm {
+  max-width: map-get($map: $container-max-widths, $key: md);
+}
+
+.container-wrapper-md {
+  max-width: map-get($map: $container-max-widths, $key: lg);
+}
+
+.container-wrapper-lg {
+  max-width: map-get($map: $container-max-widths, $key: xl);
+}
+
+.container-wrapper-fluid {
+  max-width: 100%;
+}

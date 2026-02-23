@@ -1,0 +1,97 @@
+.header_theme_default {
+    .navbar-toggler:focus {
+        box-shadow: none !important;
+    }
+    position: relative;
+    z-index: 1060;
+    box-shadow: $box-shadow-sm;
+}
+
+// mobile menu styling extending bootstrap
+.navbar--header-main {
+    .navbar-toggler {
+        border: 0;
+        padding: 0;
+    }
+
+    @include media-breakpoint-down(xl) {
+        .navbar-nav {
+            margin-top: var(--bsk-spacer-3);
+            margin-bottom: var(--bsk-spacer-3);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding-top: var(--bsk-spacer-2);
+            padding-bottom: var(--bsk-spacer-2);
+
+            &:after {
+                margin-left: auto;
+            }
+
+            &.show {
+                color: $primary;
+                &:after {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        .dropdown-menu {
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left-width: $dropdown-border-width * 3;
+            border-radius: 0;
+        }
+
+        .dropdown-item {
+            font-size: $font-size-sm;
+            padding-top: var(--bsk-spacer-2);
+            padding-right: var(--bsk-spacer-4);
+            padding-bottom: var(--bsk-spacer-2);
+            padding-left: var(--bsk-spacer-4);
+        }
+    }
+}
+
+/*
+Styles for submenus
+taken from https://mdbootstrap.com/docs/standard/extended/dropdown-multilevel/#section-navbar-dropdown
+*/
+header {
+    .dropdown-menu li {
+        position: relative;
+    }
+    .dropdown-menu {
+        .dropdown-submenu {
+            position: absolute;
+            display: none;
+            left: 100%;
+            top: -7px;
+            @media only screen and (max-width: 1199px) {
+                display: contents;
+                > li {
+                    padding-left: var(--bsk-spacer-3);
+                }
+            }
+        }
+    }
+
+    .dropdown-menu .dropdown-submenu-left {
+        right: 100%;
+        left: auto;
+    }
+
+    @media only screen and (min-width: 1200px) {
+        .dropdown-menu {
+            .dropdown-submenu {
+                display: none;
+            }
+            > li:hover > .dropdown-submenu {
+                display: block;
+            }
+        }
+    }
+}

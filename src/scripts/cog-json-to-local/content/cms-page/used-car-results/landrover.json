@@ -1,0 +1,39 @@
+{
+  "title": "Landrover",
+  "titleUrl": "",
+  "cta1Text": "",
+  "cta1Url": "",
+  "cta2Text": "",
+  "cta2Url": "",
+  "folder": "Used car results",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n    &lt;div &gt;\r\n        \r\n        &lt;div class=&quot;container&quot;&gt;\r\n\r\n            &lt;div class=&quot;row c&quot;&gt;\r\n                    &lt;div class=&quot;col-md-12 column&quot;&gt;\r\n                        &lt;div &gt;\r\n                                    \r\n    \r\n&lt;div class=&quot;advanced__textarea&quot;&gt;\r\n    &lt;p&gt;As the second oldest four-wheel-drive brand in the world, British car manufacturer Land Rover know a thing or two about building sturdy vehicles that can take on almost any terrain.&lt;/p&gt;\n&lt;h2&gt;Want to buy a used Land Rover?&lt;/h2&gt;\n&lt;p&gt;First launched in 1947, early Land Rovers bodies were made from an aluminium alloy called Bermabrite, which was in plentiful supply after the war. They were also painted using surplus supplies of aircraft cockpit paint, meaning they were only available in various shades of green.&lt;/p&gt;\n&lt;p&gt;Today, these imposing cars are as popular with ‘off-road’ adventurers who want to be able to take on the challenges of the countryside as they are with growing families looking for a spacious vehicle that provides ultimate protection.&lt;/p&gt;\n&lt;h2&gt;Find a used Land Rover at JCT600&lt;/h2&gt;\n&lt;p&gt;We have a dedicated&#160;&lt;a href=&quot;https://www.jct600.co.uk/brands/land-rover/&quot;&gt;Land Rover dealership in Doncaster&lt;/a&gt;&#160;and offer a range of used models for sale at our other dealerships too.&lt;/p&gt;\n&lt;p&gt;At JCT600, we’re committed to providing customers with only the highest quality used cars. Before a used Land Rover makes it onto our forecourt, it’ll be carefully checked and vetted to ensure its dependable and offers the best possible value.&lt;/p&gt;\n&lt;p&gt;Whether you know exactly what you’re looking for, or you’re after some expert advice, our team are always happy to help – give us a call or drop into one of our showrooms to find out more.&lt;/p&gt;\r\n&lt;/div&gt;\r\n\r\n                        &lt;/div&gt;\r\n                    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n        &lt;/div&gt;\r\n        \r\n    &lt;/div&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "hasDataPointFields": true,
+  "template": null,
+  "pageForList": {
+    "title": "Landrover",
+    "url": "/pages/used-car-results/landrover/",
+    "synopsis": "",
+    "image": ""
+  },
+  "banners": [],
+  "autoEdgeFields": {
+    "autoEdgePageType": "UsedCarSearchResult",
+    "autoEdgeCustomPageType": ""
+  },
+  "dataPointFields": {
+    "manufacturer": "Land Rover",
+    "model": "",
+    "bodyType": "",
+    "transmission": "",
+    "fuelType": "",
+    "colour": "",
+    "locationIdS": "",
+    "status": "",
+    "enquiryType": ""
+  },
+  "seoInformation": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Landrover"
+  }
+}

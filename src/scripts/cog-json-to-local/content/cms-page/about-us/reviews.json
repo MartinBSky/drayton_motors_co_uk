@@ -1,0 +1,39 @@
+{
+  "title": "Reviews",
+  "titleUrl": "",
+  "cta1Text": "",
+  "cta1Url": "",
+  "cta2Text": "",
+  "cta2Url": "",
+  "folder": "About Us",
+  "grid": "\r\n\r\n\r\n\r\n\r\n    &lt;div class=&quot;umb-grid&quot;&gt;\r\n            &lt;div class=&quot;grid-section&quot;&gt;\r\n            &lt;/div&gt;\r\n    &lt;/div&gt;\r\n\r\n\r\n",
+  "hasDataPointFields": false,
+  "template": null,
+  "pageForList": {
+    "title": "Reviews",
+    "url": "/pages/about-us/reviews/",
+    "synopsis": "",
+    "image": ""
+  },
+  "banners": [],
+  "autoEdgeFields": {
+    "autoEdgePageType": "",
+    "autoEdgeCustomPageType": ""
+  },
+  "dataPointFields": {
+    "manufacturer": "",
+    "model": "",
+    "bodyType": "",
+    "transmission": "",
+    "fuelType": "",
+    "colour": "",
+    "locationIdS": "",
+    "status": "",
+    "enquiryType": ""
+  },
+  "seoInformation": {
+    "canonicalLink": "",
+    "metaDescription": "",
+    "metaTitle": "Reviews"
+  }
+}
