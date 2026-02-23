@@ -1,0 +1,14 @@
+.featured-car {
+    img {
+        max-width: 100%;
+        aspect-ratio: 3/2;
+        object-fit: cover;
+    }
+
+    .card-title,
+    .card-subtitle {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

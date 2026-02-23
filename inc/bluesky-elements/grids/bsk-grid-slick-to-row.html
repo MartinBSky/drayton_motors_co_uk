@@ -1,0 +1,35 @@
+<template bsk-element="bsk-grid-slick-to-row">
+    <style>
+        bsk-grid-slick-to-row [slot="grid"]:not(.slick-initialized) {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        bsk-grid-slick-to-row [slot="grid"]>* {
+            grid-column: 1/ span 12;
+        }
+        bsk-grid-slick-to-row .slick-slider .slick-dots {
+            margin: 0.5rem auto 1rem;
+        }
+
+        bsk-grid-slick-to-row:has(bsk-thumbnail-logo-links) .slick-slider .slick-dots {
+            margin: -0.5rem auto 1rem;
+        }
+
+        @media only screen and (min-width: 992px) {
+
+            bsk-grid-slick-to-row [slot="grid"]>* {
+                grid-column-start: auto;
+                grid-column-end: span 3;
+            }
+
+            bsk-grid-slick-to-row[is="large"] [slot="grid"]>* {
+                grid-column-end: span 6;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <slot name="grid"></slot>
+    </div>
+</template>

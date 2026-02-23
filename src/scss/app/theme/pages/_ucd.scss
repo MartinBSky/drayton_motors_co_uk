@@ -1,0 +1,12 @@
+.gallery {
+    > a:not(:first-child) {
+        display: none;
+    }
+}
+
+.gallery-thumbs {
+    > img:not(:first-child),
+    > picture:not(:first-child) {
+        display: none;
+    }
+}

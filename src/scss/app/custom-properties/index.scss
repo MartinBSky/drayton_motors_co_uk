@@ -1,0 +1,56 @@
+@use "sass:list";
+@use "sass:map";
+
+:root {
+
+    // font-sizes
+    // use like this: var(--bsk-h1-font-size);
+    @for $i from 1 through length($display-font-sizes) {
+        @for $i from 1 through length($display-font-sizes) {
+            $key: nth(map-keys($display-font-sizes), $i);
+            --bsk-display-#{$i}-font-size: #{map-get($display-font-sizes, $key)};
+          }
+      }
+
+
+    // display-font-sizes
+    // use like this: var(--bsk-h1-font-size);
+    @for $i from 1 through length($font-sizes) {
+        @for $i from 1 through length($font-sizes) {
+            $key: nth(map-keys($font-sizes), $i);
+            --bsk-h#{$i}-font-size: #{map-get($font-sizes, $key)};
+          }
+      }
+
+    // spacing sizes
+    // use like this: var(--bsk-spacer-1);
+    @for $i from 1 through length($spacers) {
+        @for $i from 1 through length($spacers) {
+            $key: nth(map-keys($spacers), $i);
+            --bsk-spacer-#{$i - 1}: #{map-get($spacers, $key)};
+          }
+    }
+
+    // border-radius
+    // use like this: var(--bsk-border-radius);
+    --bsk-border-radius : #{$border-radius};
+    --bsk-border-radius-sm : #{$border-radius-sm};
+    --bsk-border-radius-lg : #{$border-radius-lg};
+    --bsk-border-radius-pill : #{$border-radius-pill};
+
+    // box-shadow
+    // use like this: var(--bsk-box-shadow);
+    --bsk-box-shadow :  #{$box-shadow};
+    --bsk-box-shadow-sm :  #{$box-shadow-sm};
+    --bsk-box-shadow-lg :  #{$box-shadow-lg};
+    --bsk-box-shadow-inset :  #{$box-shadow-inset};
+
+    // font-family
+    --bsk-font-family-base : #{$font-family-base};
+
+    @if $headings-font-family {
+        --bsk-headings-font-family : #{$headings-font-family};
+    }
+
+
+  }
