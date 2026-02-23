@@ -1,0 +1,20 @@
+<template bsk-element="bsk-shortlist-local-heart">
+  <span
+    v-cloak
+    ref="props.data.url"
+    style="cursor: pointer"
+    class="local-heart"
+    :class="[childClass, addedToList === false ? 'gtm-track--garage_add' : 'gtm-track--garage_remove']"
+    :data-select-msg="addedToList === false ? 'select' : 'selected'"
+    @vue:mounted="init($el)"
+    @click.prevent="toggleShortlist"
+  >
+    <span v-if="!addedToList">
+      <i class="text-primary fa-regular fa-heart"></i>
+    </span>
+    <span v-else>
+      <i class="text-primary fa-solid fa-heart"></i>
+    </span>
+
+  </span>
+</template>

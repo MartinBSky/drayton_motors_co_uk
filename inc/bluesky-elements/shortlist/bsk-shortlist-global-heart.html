@@ -1,0 +1,22 @@
+<template bsk-element="bsk-shortlist-global-heart">
+  <a href="/shortlist/"
+  class="text-decoration-none"
+  >
+    <span
+    v-cloak
+    class="global-heart"
+    :class="childClass !== undefined && childClass"
+    :data-count="store.sl.count"
+  >
+
+  <span v-if="store.sl.count < 1">
+    <i class="text-primary fa-regular fa-heart"></i>
+  </span>
+  <span v-else>
+    <i class="text-primary fa-solid fa-heart"></i>
+  </span>
+
+  </a>
+
+  </span>
+</template>
