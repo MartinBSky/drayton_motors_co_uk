@@ -1,0 +1,27 @@
+<template bsk-element="bsk-labels">
+    <ul @vue:mounted="init($el)"
+        class="list-inline">
+        <li v-for="(value, key) in labelsObj"
+            class="list-inline-item">
+            <span class="badge border text-black bg-light">{{ key.trim() }}</span>
+        </li>
+        <!-- Show "... more" badge if not expanded -->
+        <li v-if="!expanded && allSpecs.length > labelCap"
+            class="list-inline-item">
+            <span class="badge border text-muted bg-light"
+                style="cursor: pointer"
+                @click="toggleExpand">
+                ...
+            </span>
+        </li>
+        <!-- Show "Show less" badge if expanded -->
+        <li v-if="expanded && allSpecs.length > labelCap"
+            class="list-inline-item">
+            <span class="badge border text-muted bg-light"
+                style="cursor: pointer"
+                @click="toggleExpand">
+                Less
+            </span>
+        </li>
+    </ul>
+</template>
