@@ -1,0 +1,21 @@
+import { bskShortlistLocalHeart } from "./bsk-shortlist-local-heart.js";
+import { bskShortlistGlobalHeart } from "./bsk-shortlist-global-heart.js";
+import { bskShortlistAjax } from "./bsk-shortlist-ajax.js";
+import { bskShortlistLoading } from "./bsk-shortlist-loading.js";
+import { bskShortlistSummary } from "./bsk-shortlist-summary.js";
+import { bskShortlistItemCount } from "./bsk-shortlist-item-count.js";
+import { bskShortlistCompare } from "./bsk-shortlist-compare.js";
+import {bskShortlistConfirm} from "./bsk-shortlist-confirm.js";
+import {bskShortlistModal} from "./bsk-shortlist-modal.js";
+
+export const shortlistAll = {
+  bskShortlistLocalHeart,
+  bskShortlistGlobalHeart,
+  bskShortlistAjax,
+  bskShortlistLoading,
+  bskShortlistSummary,
+  bskShortlistItemCount,
+  bskShortlistCompare,
+  bskShortlistConfirm,
+  bskShortlistModal
+};

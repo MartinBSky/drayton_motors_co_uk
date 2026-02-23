@@ -1,0 +1,120 @@
+name: Deploy to DEV
+on:
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - dev
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@master
+
+      - uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+          check-latest: true
+
+      - name: Cache node modules
+        id: cache-node-modules
+        uses: actions/cache@v2
+        env:
+          cache-name: cache-node-modules
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ env.cache-name }}-
+            ${{ runner.os }}-build-
+            ${{ runner.os }}-
+
+      - name: Get Dependencies if needed
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: |
+          npm config set '//npm.fontawesome.com/:_authToken' "${{ secrets.FONT_AWESOME_AUTH_TOKEN }}"
+          npm install
+
+      - name: Build dist
+        run: npm run build
+
+      - name: Optimise bsk elements
+        run: npm run mv-bsk-styles
+
+      - name: Optimise and re-order webpack assets
+        run: npm run mv-webpack-assets
+
+      - name: Archive Build
+        uses: actions/upload-artifact@master
+        with:
+          name: build
+          path: |
+            dist/
+            inc/head/webpack.aspx
+            inc/foot/webpack.aspx
+            inc/bluesky-elements/
+            inc/css/bsk-inline-styles.aspx
+
+  deploy:
+    name: 🚀 Deploy website every commit to dev
+    runs-on: [self-hosted, dev1]
+    needs: build
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v2.3.2
+
+      - name: Remove Existing BSK-Templates and Inline Styles
+        run: |
+          Remove-Item -Path "inc/bluesky-elements/" -Recurse -Force
+          Remove-Item -Path "inc/css/bsk-inline-styles.aspx" -Force
+
+      - name: Get the Dist Folder and BSK Files from archive
+        uses: actions/download-artifact@master
+        with:
+          name: build
+
+      - name: 📂 Sync files
+        # You may pin to the exact commit or the version.
+        # uses: SamKirkland/FTP-Deploy-Action@2a4e9b1312ebeb73a1f72b9330c71831c1e4ce01
+        uses: SamKirkland/FTP-Deploy-Action@4.3.0
+        with:
+          # ftp server
+          server: ${{ secrets.IP_DEV1 }}
+          # ftp username
+          username: ${{ secrets.FTP_USERNAME }}
+          # ftp password
+          password: ${{ secrets.FTP_PASSWORD }}
+          # protocol to deploy with - ftp, ftps, or ftps-legacy
+          protocol: ftp
+          # Path to upload to on the server. Must end with trailing slash /
+          server-dir: /boilerplate_dev_cogplatform_co_uk/
+          # Prints which modifications will be made with current config options, but doesnt actually make any changes
+          dry-run: false
+          # How verbose should the information be - minimal, standard, verbose
+          log-level: minimal
+          # An array of glob patterns, these files will not be included in the publish/delete process
+          exclude: |
+            .git*
+            .git*/**
+            **/.git*/**
+            node_modules/**
+            node_modules/**/*
+            .npmrc*
+            **/.npmrc*/**
+            web.config
+            Admin/**
+            App_Code/**
+            App_WebReferences/**
+            Bin/**
+            COG/**
+            aspnet_client/**
+            Global.asax
+            *_cache/
+            *_imageCache/
+            src/**
+            **/*.md
+            webpack.config.js
+            webpack/**
+            webpack/**/*
