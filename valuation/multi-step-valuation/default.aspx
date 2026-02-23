@@ -1,0 +1,423 @@
+<%@ Page Language="vb" AutoEventWireup="false" CodeFile="default.aspx.vb"
+Inherits="_default" %>
+
+<script runat="server">
+  ReadOnly _cogCmsHomePage As CogCmsHomePageModel = CmsPagesService.GetHomePage()
+  ReadOnly _cogCmsPageFolder As CogCmsPageFolderModel = CmsPagesService.GetPageFolder("Valuation")
+</script>
+
+<!DOCTYPE html>
+<!--[if lt IE 7]><html class="ie ie6 no-js" lang="en"><![endif]-->
+<!--[if IE 7]><html class="ie ie7 no-js" lang="en"><![endif]-->
+<!--[if IE 8]><html class="ie ie8 no-js" lang="en"><![endif]-->
+<!--[if IE 9]><html class="ie ie9 no-js" lang="en"><![endif]-->
+<!--[if (gte IE 10)|!(IE)]><!--><html lang="en" class="no-js"><!--<![endif]-->
+  <head runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>#pagetitle#</title>
+    <meta name="description" content="#pagedescription#" />
+    <meta name="author" content="Bluesky Interactive" />
+    <meta name="robots" content="index,follow,noodp,noydir" />
+    <meta charset="utf-8" />
+    <asp:PlaceHolder runat="server">
+      <COG:SEOCanonical runat="server" />
+      <!--#include file="/inc/head/head.aspx" -->
+    </asp:PlaceHolder>
+
+    <script>
+      window.dataLayer.push({
+        pageType: "Multi-step Valuation - Step 1",
+      });
+
+      window.bsk = {pageType: 'Multi-step Valuation - Step 1'}
+    </script>
+  </head>
+  <body class="page">
+    <form id="form1" runat="server">
+      <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+      <!--#include file="/inc/components/header.aspx" -->
+
+      <div class="py-5 bg-light mb-2">
+        <div class="container">
+          <div class="row row align-items-sm-center">
+            <div class="col-12 col-md-6">
+              <h1 class="h4 mb-0 text-capitalize"><%= _cogCmsPageFolder.Title %></h1>
+            </div>
+            <div class="col-12 col-md-6">
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-no-gutter justify-content-md-end mb-0">
+                  <li class="breadcrumb-item"><a href="/">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page"><%= _cogCmsPageFolder.Title %></li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main class="main mb-5" id="main">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 col-lg-7">
+              <div class="progress-wrap step1">
+                <p>You are 3 steps away from your valuation</p>
+                <div class="valuation-progress progress">
+                  <div
+                    class="valuation-progress__bar progress-bar"
+                    role="progressbar"
+                    style="width: 25%"
+                    aria-valuenow="25"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </div>
+
+              <form class="form">
+                <fieldset class="valuation step1">
+                  <div class="row">
+                    <div class="col-12">
+                      <p>
+                        <asp:Literal
+                          ID="Start"
+                          runat="server"
+                          Text="Welcome to the #sitename# car valuation service. It's a simple 3-step process that will allow us to value your car. Please type the vehicle&rsquo;s registration number into the box below and then click continue."
+                          Visible="true"
+                        />
+                        <asp:Literal
+                          ID="FoundCar"
+                          runat="server"
+                          Text="Your car details are below, if they are correct then click continue."
+                          Visible="false"
+                        />
+                        <asp:Literal
+                          ID="NotFoundCar"
+                          runat="server"
+                          Text="Sorry, we couldn't find your car. Please fill in the form below to continue."
+                          Visible="false"
+                        />
+                      </p>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                      <label for="Regno" class="form-label"
+                        >Registration<span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Regno"
+                        runat="server"
+                        CssClass="reg-plate reg-plate--transparent"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Regno"
+                        ID="RequiredFieldValidator1"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter your vehicle's registration number
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 col-lg-4" id="tr1" runat="server">
+                      <label for="Make" class="form-label"
+                        >Make <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Make"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Make"
+                        ID="RequiredFieldValidator2"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter the make of your vehicle
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 col-lg-4 mb-3" id="tr2" runat="server">
+                      <label for="Model" class="form-label"
+                        >Model <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Model"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Model"
+                        ID="RequiredFieldValidator3"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter the model of your vehicle
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 col-lg-4 mb-3" id="tr3" runat="server">
+                      <label for="Version" class="form-label"
+                        >Version <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Version"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Version"
+                        ID="RequiredFieldValidator4"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter the version of your vehicle
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3" id="tr4" runat="server">
+                      <label for="FuelField" class="form-label"
+                        >Fuel Type <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="FuelField"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="FuelField"
+                        ID="RequiredFieldValidator5"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter the fuel type of your vehicle
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3" id="tr5" runat="server">
+                      <label for="ManYear" class="form-label"
+                        >Year of manufacture
+                        <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="ManYear"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="ManYear"
+                        ID="RequiredFieldValidator6"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter the year of your vehicle
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3" id="tr6" runat="server">
+                      <label for="Engine" class="form-label"
+                        >Engine Size <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Engine"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Engine"
+                        ID="RequiredFieldValidator7"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter your vehicle's engine size
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3" id="tr7" runat="server">
+                      <label for="Doors" class="form-label"
+                        >Number of doors <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Doors"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Doors"
+                        ID="RequiredFieldValidator8"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter the amount of doors your vehicle has
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3" id="tr8" runat="server">
+                      <label for="Colour" class="form-label"
+                        >Colour <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Colour"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Colour"
+                        ID="RequiredFieldValidator9"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter your vehicle's colour
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3" id="tr9" runat="server">
+                      <label for="Transmission" class="form-label"
+                        >Transmission <span class="required">*</span></label
+                      >
+                      <asp:TextBox
+                        ID="Transmission"
+                        runat="server"
+                        CssClass="form-control"
+                      ></asp:TextBox>
+                      <asp:RequiredFieldValidator
+                        ControlToValidate="Transmission"
+                        ID="RequiredFieldValidator10"
+                        runat="server"
+                        ErrorMessage="Required"
+                        Display="Dynamic"
+                        ValidationGroup="a"
+                      >
+                        <div class="alert alert-danger" role="alert">
+                          <span
+                            class="glyphicon glyphicon-exclamation-sign"
+                            aria-hidden="true"
+                          ></span>
+                          <span class="visually-hidden">Error:</span>
+                          Please enter your vehicle's transmission
+                        </div>
+                      </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                      <asp:LinkButton
+                        ID="DaPrev"
+                        class="btn"
+                        runat="server"
+                        Text="&laquo; Go Back"
+                        Style="display: none;"
+                      />
+                      <asp:Button
+                        ID="DaNext"
+                        runat="server"
+                        Text="Continue"
+                        class="btn btn-primary"
+                        ValidationGroup="a"
+                      />
+                    </div>
+                  </div>
+                </fieldset>
+              </form>
+            </div>
+            <div class="col-12 col-lg-5">
+              <section class="section contact-us__dealers">
+                <COG:COGDealerRepeater_V2
+                  ID="DealerLocation"
+                  runat="server"
+                  Template="/COGTemplates/Dealer/DealerLocationRepeater.ascx"
+                  LoadOnPostBack="True"
+                  DealersToInclude="710710"
+                />
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!--#include file="/inc/components/footer.aspx" -->
+    </form>
+    <!--#include file="/inc/js/js-foot.aspx" -->
+  </body>
+</html>

@@ -1,0 +1,21 @@
+.COGPager {
+	@extend .pagination;
+
+	.COGPagerItemSelected {
+		span {
+			z-index: 3;
+			color: $pagination-active-color;
+			@include gradient-bg($pagination-active-bg);
+			border-color: $pagination-active-border-color;
+		}    
+	}
+
+	li {
+		@extend .page-item;
+
+	}
+	
+	a, span {
+		@extend .page-link;
+	}
+}
