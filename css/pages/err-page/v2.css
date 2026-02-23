@@ -1,0 +1,26 @@
+.err-page-v2 {
+
+    .grid-section {
+
+        :is(h2, h3) {
+            max-width: 720px;
+            text-wrap: balance;
+            line-height: 140%;
+            margin: auto;
+        }
+
+        img {
+            width: min(100%, 240px);
+        }
+    }
+
+    & .advanced__textarea {
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}

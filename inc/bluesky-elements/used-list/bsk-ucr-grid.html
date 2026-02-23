@@ -1,0 +1,69 @@
+<template bsk-element="bsk-ucr-grid">
+    <style>
+        bsk-ucr-grid>.d-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            grid-gap: 1.5rem;
+        }
+
+        @media only screen and (min-width: 768px) {
+            bsk-ucr-grid>.d-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media only screen and (min-width: 1600px) {
+            bsk-ucr-grid>.d-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        bsk-ucr-grid>.d-grid.list-view {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            grid-gap: 1.5rem;
+        }
+
+        bsk-ucr-grid .list-transition.list-view>* {
+            animation-duration: 400ms;
+            transform: translateX(-200vw);
+            animation-delay: calc(var(--grid-item-index) * 100ms);
+            animation-fill-mode: forwards;
+            animation-name: slidein;
+        }
+
+        bsk-ucr-grid .grid-transition:not(.list-view)>* {
+            animation-delay: none;
+            animation-delay: calc(var(--grid-item-index) * 50ms);
+            animation-duration: 80ms;
+            animation-name: slideout;
+        }
+
+        @keyframes slidein {
+            from {
+                transform: translateX(-200vw);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideout {
+            from {
+                transform: scale(0.8);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
+    <section v-cloak
+        v-wrap
+        class="container d-grid px-0"
+        :class="[{'list-view' : store.ucr.gridType === 'list'}, {'list-transition' : listTransition}, {'grid-transition' : gridTransition}]"
+        @vue:mounted="init($el)"></section>
+</template>
