@@ -1,0 +1,146 @@
+<template bsk-element="bsk-review">
+    <style>
+        bsk-review .testimonial img {
+            width: 7rem;
+            height: 7rem;
+            border-radius: 50rem;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media only screen and (max-width: 991px) {
+            bsk-review .testimonial__body {
+                max-width: 560px;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            bsk-review .position-lg-absolute {
+                position: absolute !important;
+            }
+        }
+    </style>
+    <article>
+        <blockquote v-if="is == 'bordered'"
+            class="card testimonial py-3"
+            @vue:mounted="init($el)"
+            itemprop="review"
+            itemscope=""
+            itemtype="http://schema.org/Review">
+            <!-- card body : START -->
+            <div class="card-body p-4 px-5">
+                <div class="d-flex align-items-center h-100 flex-wrap justify-content-center justify-content-lg-between position-relative">
+                    <div class="flex-c-col align-items-lg-start gap-1 mb-2">
+                        <!-- Author + Location -->
+                        <div class="fw-semi">
+                            <span style="font-style: normal"
+                                itemprop="author">{{sourceName}}</span>,
+                            <span>{{location}}</span>
+                        </div>
+                        <!-- Star Rating -->
+                        <div class="testimonial__rating mb-0 flex-c justify-content-start"
+                            itemprop="reviewRating"
+                            itemscope=""
+                            itemtype="http://schema.org/Rating">
+                            <meta itemprop="ratingValue"
+                                :content="rating" />
+                            <meta itemprop="bestRating"
+                                content="5" />
+                            <meta itemprop="worstRating"
+                                content="0" />
+                            <i v-for="star in solidStars"
+                                class="fa-solid fa-star"></i>
+                            <i v-for="star in emptyStars"
+                                class="fa-regular fa-star"></i>
+                            <span class="visually-hidden">Rating: <span>{{rating}}</span> / 5
+                            </span>
+                        </div>
+                        <!-- Review Date -->
+                        <time class="text-muted fw-bold position-lg-absolute top-0 end-0"
+                            :data-date="reviewDate">{{reviewDate}}
+                        </time>
+                    </div>
+                    <!-- Review Body -->
+                    <p class="testimonial__body card-text clamp text-center text-lg-start"
+                        itemprop="description">
+                        <slot name="body"></slot>
+                    </p>
+                </div>
+            </div>
+            <!-- card body : END -->
+        </blockquote>
+        <blockquote v-else
+            class="card testimonial py-3 border-0"
+            @vue:mounted="init($el)"
+            itemprop="review"
+            itemscope=""
+            itemtype="http://schema.org/Review">
+            <div class="row">
+                <div class="col-12 col-lg-auto p-0 me-lg-5">
+                    <div class="flex-c align-items-start justify-content-lg-start ms-lg-3 mb-3 mb-lg-0">
+                        <picture>
+                            <source :srcset="`${imgSrc}?width=400&amp;height=300&amp;scale=both&amp;mode=crop`"
+                                media="(min-width: 1200px)"
+                                width="400" />
+                            <source :srcset="`${imgSrc}?width=400&amp;height=300&amp;scale=both&amp;mode=crop`"
+                                media="(min-width: 992px)"
+                                width="400" />
+                            <img :src="`${imgSrc}?width=400&amp;height=300&amp;scale=both&amp;mode=crop`"
+                                :alt="sourceName"
+                                class="card-img-start img-fluid bg-cover ls-is-cached lazyloaded"
+                                loading="lazy" />
+                        </picture>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-9">
+                    <!-- card body : START -->
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center h-100 flex-wrap justify-content-center justify-content-lg-between position-relative">
+                            <div class="flex-c-col align-items-lg-start gap-1 mb-2">
+                                <!-- Author + Location -->
+                                <div class="fw-semi">
+                                    <span style="font-style: normal"
+                                        itemprop="author">{{sourceName}}</span>,
+                                    <span>{{location}}</span>
+                                </div>
+                                <!-- Star Rating -->
+                                <div class="testimonial__rating mb-0 flex-c justify-content-start"
+                                    itemprop="reviewRating"
+                                    itemscope=""
+                                    itemtype="http://schema.org/Rating">
+                                    <meta itemprop="ratingValue"
+                                        :content="rating" />
+                                    <meta itemprop="bestRating"
+                                        content="5" />
+                                    <meta itemprop="worstRating"
+                                        content="0" />
+                                    <i v-for="star in solidStars"
+                                        class="fa-solid fa-star"></i>
+                                    <i v-for="star in emptyStars"
+                                        class="fa-regular fa-star"></i>
+                                    <span class="visually-hidden">Rating: <span>{{rating}}</span> / 5
+                                    </span>
+                                </div>
+                                <!-- Review Date -->
+                                <time class="text-muted fw-bold position-lg-absolute top-0 end-0"
+                                    :data-date="reviewDate">{{reviewDate}}
+                                </time>
+                            </div>
+                            <!-- Review Body -->
+                            <p class="testimonial__body card-text clamp text-center text-lg-start"
+                                itemprop="description">
+                                <slot name="body"></slot>
+                            </p>
+                        </div>
+                    </div>
+                    <!-- card body : END -->
+                </div>
+            </div>
+        </blockquote>
+    </article>
+    <hr v-if="is != 'bordered'"
+        class="d-lg-none"
+        style="background-color: #cacaca" />
+</template>

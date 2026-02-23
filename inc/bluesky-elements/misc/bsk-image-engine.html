@@ -1,0 +1,13 @@
+<template bsk-element="bsk-image-engine">
+    <div @vue:mounted="init($el)">
+        <span v-if="loading">
+            <i class="far fa-spinner fa-spin"></i>
+        </span>
+        <img v-if="!loading"
+            :src="`https://cdn.imagin.studio/getImage?customer=${customer}&capVehicleType=${vehicleType}&capid=${capid}&make=${make}&modelFamily=${model}&modelRange=${model}&modelVariant=${version}&modelYear=${modelYear}&powerTrain=${powerTrain}&transmission=${transmission}&bodySize=${bodySize}&trim=${trim}&paintId=${paintId}&aspectRatio=${aspectRatio}&angle=${angle}&zoomtype=${zoomtype}`"
+            :width="width"
+            :class="classList"
+            :alt="`${make} ${model} ${version}`"
+            loading="lazy" />
+    </div>
+</template>
