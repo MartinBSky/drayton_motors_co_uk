@@ -1,0 +1,21 @@
+{
+    "name": "#sitename#",
+    "short_name": "#sitename#",
+    "icons": [
+        {
+            "src": "/assets/img/favicons/android-chrome-192-192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "/assets/img/favicons/android-chrome-512x512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ],
+    "start_url": "/?homescreen=1",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#2b6fad",
+    "theme_color": "#2b6fad"
+}
