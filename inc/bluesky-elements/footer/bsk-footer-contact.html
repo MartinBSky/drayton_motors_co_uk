@@ -1,0 +1,15 @@
+<template bsk-element="bsk-footer-contact">
+    <div class="flex-c-col align-items-lg-start gap-2">
+        <div v-if="email"
+            class="dealer-email mb-0">
+            <a :href="`mailto:${email}`"
+                class="d-flex fw-normal"><span class="me-1"><i class="fa-solid fa-envelope"></i></span>
+                {{email}}</a>
+        </div>
+        <div v-if="telephone"
+            class="dealer-tel mb-0">
+            <a :href="`tel:${telephone}`"
+                class="d-flex fw-normal"><span class="me-1"><i class="fa-solid fa-phone"></i></span>{{telephone}}</a>
+        </div>
+    </div>
+</template>
