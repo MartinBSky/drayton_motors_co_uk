@@ -1,0 +1,43 @@
+# All files in src except scss dir
+/src/ @MBBluesky/code-review
+/src/scss/
+
+/js @MBBluesky/code-review
+
+ThisSite.config  @MBBluesky/code-review
+
+ThisSite.config-DEV  @MBBluesky/code-review
+
+ThisSite.config-LIVE  @MBBluesky/code-review
+
+/webpack  @MBBluesky/code-review
+
+/.github @MBBluesky/code-review
+
+.gitignore @MBBluesky/code-review
+
+/.husky @MBBluesky/code-review
+
+/.vscode @MBBluesky/code-review
+
+robots-LIVE @MBBluesky/code-review
+
+robots-DEV @MBBluesky/code-review
+
+robots.txt @MBBluesky/code-review
+
+package.json @MBBluesky/code-review
+
+.browserslistrc @MBBluesky/code-review
+
+.eslintrc.json @MBBluesky/code-review
+
+.gitconfig @MBBluesky/code-review
+
+.npmrc @MBBluesky/code-review
+
+.prettierignore @MBBluesky/code-review
+
+.prettierrc @MBBluesky/code-review
+
+.stylelintrc.json @MBBluesky/code-review

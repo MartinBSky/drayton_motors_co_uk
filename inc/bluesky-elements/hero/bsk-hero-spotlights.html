@@ -1,0 +1,89 @@
+<template bsk-element="bsk-hero-spotlights">
+    <style>
+        bsk-hero-spotlights .spotlight {
+            min-height: 250px;
+        }
+
+        bsk-hero-spotlights .spotlight-content {
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+            transition: all 0.5s ease-in-out;
+            color: white;
+            text-align: center;
+            min-width: 60%;
+        }
+
+        bsk-hero-spotlights .side-spotlights {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            height: 100%;
+        }
+
+        @media only screen and (min-width: 768px) and (max-width: 1199px) {
+            bsk-hero-spotlights .side-spotlights {
+                grid-template-rows: 1;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        bsk-hero-spotlights .side-spotlights .spotlight-link {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        bsk-hero-spotlights .overlay::after {
+            content: "";
+            display: block;
+            background: rgba(0, 0, 0, 0.2);
+            position: absolute;
+            inset: 0;
+            transition: all 0.5s ease-in-out;
+        }
+
+        bsk-hero-spotlights .overlay:has(a.spotlight-link:hover)::after {
+            background: rgba(0, 0, 0, 0.7) !important;
+        }
+
+        bsk-hero-spotlights .overlay a.spotlight-link:hover+.spotlight-content {
+            background-color: rgba(0, 0, 0, 0) !important;
+        }
+    </style>
+    <div class="row g-0">
+        <div class="main-spotlight col-12 col-xl-9 p-0">
+            <div class="flex-c position-relative overlay w-100 h-100"
+                :style="`background: url('${mainSpotlightImg}') center center / cover no-repeat;`">
+                <div class="p-5 m-7 spotlight-content">
+                    <div class="h1 mb-0">{{mainSpotlightHeadline}}</div>
+                    <p v-if="mainSpotlightSubheadline"
+                        class="fs-4 mt-2">{{mainSpotlightSubheadline}}</p>
+                    <slot name="main-spotlight-copy"></slot>
+                </div>
+            </div>
+        </div>
+        <div class="side-spotlights col-12 col-xl-3 p-0">
+            <div class="spotlight position-relative flex-c overlay"
+                :style="`background: url('${secondSpotlightImg}') center center / cover no-repeat;`">
+                <a v-if="secondSpotlightUrl"
+                    class="spotlight-link"
+                    :href="secondSpotlightUrl"></a>
+                <div class="spotlight-content my-5 p-4">
+                    <slot name="second-spotlight-copy"></slot>
+                    <p v-if="secondSpotlightUrl"
+                        class="d-xl-none text-decoration-underline fs-6 mt-3 mb-0"><i class="fa-regular fa-circle-chevron-right me-2"></i>Find out more</p>
+                </div>
+            </div>
+            <div class="spotlight position-relative flex-c overlay"
+                :style="`background: url('${thirdSpotlightImg}') center center / cover no-repeat;`">
+                <a v-if="thirdSpotlightUrl"
+                    class="spotlight-link"
+                    :href="thirdSpotlightUrl"></a>
+                <div class="spotlight-content my-5 p-4">
+                    <slot name="third-spotlight-copy"></slot>
+                    <p v-if="thirdSpotlightUrl"
+                        class="d-xl-none text-decoration-underline fs-6 mt-3 mb-0"><i class="fa-regular fa-circle-chevron-right me-2"></i>Find out more</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,21 @@
+@import url("/css/franchises/shared.css");
+
+/* Optional font-family imports from centrally managed resources on Sirv */
+
+@import url('https://bluesky.sirv.com/Global/Assets/Fonts/Peugeot/2024/peugeot.css');
+
+.peugeot {
+
+    /* Optionally set franchise font-family to match that in Sirv @font-face rules  */
+    /* Styles in shared.css will fallback to --bs-body-font-family by default */
+    --franchise-font-family: 'Peugeot';
+
+    /* Set franchise-specifc button colours */
+    --franchise-primary: #0074e8;
+    --franchise-secondary: #787b80;
+    --franchise-primary-button-text: #fff;
+    --franchise-hover-bg:  #000;
+    --franchise-hover-text: #fff;
+
+}
+
