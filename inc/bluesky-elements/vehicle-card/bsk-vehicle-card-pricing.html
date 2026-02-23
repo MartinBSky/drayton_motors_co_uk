@@ -1,0 +1,66 @@
+<template bsk-element="bsk-vehicle-card-pricing">
+
+    <style>
+        bsk-vehicle-card-pricing {
+            width: 100%;
+        }
+
+        bsk-vehicle-card-pricing[is="bordered"] {
+            border-top: 1px solid var(--bs-gray-300);
+            border-bottom: 1px solid var(--bs-gray-300);
+            & p {
+                padding-top: var(--bsk-spacer-3);
+                padding-bottom: var(--bsk-spacer-3);
+            }
+        }
+
+        bsk-vehicle-card-pricing[is="was-now-save"] p {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            grid-template-rows: 1fr auto 1fr;
+            row-gap: .2rem;
+            column-gap: .5rem;
+        }
+
+        bsk-vehicle-card-pricing p.list-view {
+            width: fit-content;
+        }
+
+        bsk-vehicle-card-pricing[is="was-now-save"] span {
+            grid-column: var(--grid-col);
+            grid-row: var(--grid-row);
+        }
+
+        bsk-vehicle-card-pricing[is="was-now-save"] .save {
+            font-weight: 600;
+            color: var(--bs-primary);
+        }
+
+    </style>
+
+    <p v-if="is == 'was-now-save'"
+    class="text-muted text-center justify-content-around mb-0"
+    :class="{'list-view mx-auto gap-1 fs-3' : store.ucr.gridType == 'list'}"
+    >
+        <!--  -->
+        <span class="was text-decoration-line-through" :class="{'fs-6' : store.ucr.gridType == 'list'}" style="--grid-col : 1; --grid-row : 1;">was £{{formatThousands(was)}}</span>
+        <span class="text-dark flex-c gap-1 now fs-5" :class="{'fs-5' : store.ucr.gridType == 'list'}" style="--grid-col : 1; --grid-row : 2;">now
+            <b>£{{formatThousands(price)}}</b></span>
+        <span class="save" :class="{'fs-6' : store.ucr.gridType == 'list'}" style="--grid-col : 1; --grid-row : 3;">save £{{formatThousands(save)}}</span>
+
+        <span class="border-1 border-end" style="--grid-col : 2; --grid-row : 1 / span 3;"></span>
+        <!--  -->
+        <span class="pay-monthly" :class="{'fs-6' : store.ucr.gridType == 'list'}" style="--grid-col : 3; --grid-row : 1;">Pay monthly</span>
+        <span class="text-dark or flex-c gap-1 fs-5" :class="{'fs-5' : store.ucr.gridType == 'list'}" style="--grid-col : 3; --grid-row : 2;">or <b>£{{monthly}}</b></span>
+        <span class="per-month" :class="{'fs-6' : store.ucr.gridType == 'list'}" style="--grid-col : 3; --grid-row : 3;">Per month</span>
+    </p>
+
+
+    <p v-else class="d-flex justify-content-around mb-0" :class="{'list-view mx-auto gap-3 fs-5' : store.ucr.gridType == 'list'}">
+        <span class="tst fw-bold">£{{formatThousands(price)}}</span>
+        <span class="border-1 border-end"></span>
+        <span class="fw-bold">£{{monthly}}pm</span>
+    </p>
+
+
+</template>
