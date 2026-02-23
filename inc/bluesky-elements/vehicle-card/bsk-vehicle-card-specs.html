@@ -1,0 +1,74 @@
+<template bsk-element="bsk-vehicle-card-specs">
+    <style>
+
+        bsk-vehicle-card-specs[is="bordered"] {
+            border-top: 1px solid var(--bs-gray-300);
+            border-bottom: 1px solid var(--bs-gray-300);
+            & p {
+                padding-top: var(--bsk-spacer-3);
+                padding-bottom: var(--bsk-spacer-3);
+            }
+        }
+
+
+        .vehicle-card-specs {
+            container-type: inline-size;
+        }
+
+        bsk-vehicle-card-specs[icons] .vehicle-card-specs__copy.d-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .vehicle-card-specs__copy.list-view {
+            width: fit-content;
+        }
+
+        .vehicle-card-specs__copy .spec-text {
+            font-size: var(--specs-font-size, 0.75rem);
+        }
+
+
+        @media only screen and (max-width: 991px) {
+            .vehicle-card-specs__copy.list-view {
+                display: none !important;
+            }
+        }
+
+
+        @container (max-width: 238px) {
+
+            bsk-vehicle-card-specs[icons] .vehicle-card-specs__copy.d-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+    <div class="vehicle-card-specs p-0">
+        <!-- Specs : START -->
+        <p class="vehicle-card-specs__copy card-text mb-0 gap-2" :class="
+            [
+            specs.split('|').length > 3 ? 'd-grid' : 'd-flex flex-wrap',
+            is == 'pills' ? 'px-xl-1 px-xxl-2 justify-content-around' : 'justify-content-between',
+            is != 'bordered' ? 'p-2 ' : '',
+            is == 'default' && icons == false ? 'border-1 border-top border-bottom' : '',
+            store.ucr.gridType == 'list' ? 'list-view mx-auto' : ''
+            ]">
+
+            <span v-for="spec, index in specs.split('|')" class="py-1" :class="[
+                is == 'pills' ? 'p-1 px-2 px-xl-1 px-xxl-2 bg-light rounded-pill border border-1' : '',
+                icons != false ? 'has-icons' : ''
+                ]">
+
+                <!-- Icon Versions of Specs : START -->
+                <span v-if="icons != false" class="me-1 text-grey" :class="icons.split('|')[index]"></span>
+
+                <!-- Icon Versions of Specs : END -->
+                <span class="spec-text">{{!spec.includes(",") ? spec.replace(/(^.*)([0-9]{3})/, "$1,$2") : spec}}</span>
+            </span>
+
+        </p>
+        <!-- : END -->
+    </div>
+
+</template>
