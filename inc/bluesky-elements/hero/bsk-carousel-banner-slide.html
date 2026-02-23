@@ -1,0 +1,115 @@
+<template bsk-element="bsk-carousel-banner-slide">
+    <style>
+        bsk-carousel-banner-slide .title {
+            font-size: calc(1.525rem + 3.3vw);
+            font-weight: 300;
+            line-height: 1.2;
+        }
+
+        bsk-carousel-banner-slide .yt-wrapper {
+            /* fallback */
+            --yt-aspect-ratio: 16/9;
+            aspect-ratio: var(--yt-aspect-ratio, 16/9);
+            transform: scale(2);
+        }
+
+        @media only screen and (max-width: 767px) {
+            bsk-carousel-banner-slide .yt-wrapper {
+                --yt-aspect-ratio: 480/360;
+            }
+        }
+
+        @media only screen and (min-width: 768px) and (max-width: 1199px) {
+            bsk-carousel-banner-slide .yt-wrapper {
+                --yt-aspect-ratio: 1440/660;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-carousel-banner-slide .yt-wrapper {
+                --yt-aspect-ratio: 1875/780;
+            }
+        }
+
+        bsk-carousel-banner-slide .hero-img {
+            z-index: 2;
+            transition: opacity 1s ease;
+        }
+
+        bsk-carousel-banner-slide .hero-img.fade-out {
+            opacity: 0;
+        }
+    </style>
+    <div class="position-relative" @vue:mounted="init($el)">
+        <!-- Video : START -->
+        <div v-if="youtubeId" class="yt-wrapper w-100 bg-black overflow-hidden">
+            <div
+                class="ytplayer w-100 h-100 d-block"
+                :id="youtubeId"
+                :data-youtube-id="youtubeId"
+                data-youtube-autoplay="true"
+                data-is-hero="true"></div>
+        </div>
+        <!-- Video : END -->
+        <!-- Image : START -->
+        <div
+            v-show="(youtubeId && delayVideoLoad) || !youtubeId"
+            class="w-100 h-100 bg-black"
+            :class="{'position-absolute start-0 end-0 top-0 bottom-0 hero-img': delayVideoLoad && youtubeId, 'fade-out' : fadeOutVideo}">
+            <picture>
+                <!-- small img -  -->
+                <source
+                    v-if="imgSrcSmall"
+                    :srcset="imgSrcSmall"
+                    media="(max-width: 768px)"
+                    width="480"
+                    height="360" />
+                <!-- lg img -->
+                <source
+                    v-if="imgSrcLarge"
+                    :srcset="imgSrcLarge"
+                    media="(min-width: 1200px)"
+                    width="1875"
+                    height="780" />
+                <!-- default img -->
+                <img
+                    :src="imgSrc"
+                    :alt="headline"
+                    class="d-xl-block img-fluid w-100 h-100 mw-100 gtm-track--banner_image"
+                    width="1440"
+                    height="660" />
+            </picture>
+        </div>
+        <!-- Image : END -->
+        <!-- Hero Overlay : START -->
+        <div
+            v-if="overlay"
+            class="flex-c flex-wrap h-100 w-100 position-absolute start-0 top-0"
+            style="z-index: 3"
+            :href="linkUrl"
+            :title="headline">
+            <div class="flex-c-col flex-wrap text-white">
+                <div class="title text-center text-uppercase">{{headline}}</div>
+                <p v-if="synopsis" class="text-center fs-4 fw-500">
+                    {{synopsis}}
+                </p>
+                <a
+                    v-if="buttonText && linkUrl"
+                    :href="linkUrl"
+                    class="btn btn-primary gtm-track--banner_btn">
+                    {{buttonText}}
+                </a>
+            </div>
+        </div>
+        <!-- Hero Overlay : END -->
+        <!-- No Hero Overlay : START -->
+        <div v-else>
+            <a
+                v-if="linkUrl"
+                :href="linkUrl"
+                class="stretched-link"
+                :class="headline ? `gtm-track--banner_${headline.toLowerCase().replace(/\s/g, '-')}` : ''"></a>
+        </div>
+        <!-- No Hero Overlay : START -->
+    </div>
+</template>

@@ -1,0 +1,35 @@
+<template bsk-element="bsk-spotlight">
+    <div class="" :class="{'franchises' : isFranchise}">
+        <article
+            class="new-car-spot position-relative h-fit-content p-lg-5 pe-lg-7 ps-lg-0 mb-8 mb-lg-0 overflow-hidden">
+            <div
+                class="new-car-spot__card hover-show position-absolute bottom-0 col-6 col-lg-12 text-white p-lg-5 pe-lg-7 ps-lg-0 cursor-pointer">
+                <div class="new-car-spot__card-body position-relative py-lg-3 py-xl-0 px-6 bg-transparent">
+                    <div
+                        class="new-car-spot__icons-and-img gap-2 justify-content-center justify-content-lg-start z-index-2">
+                        <div class="new-car-spot__img-wrap flex-c-col inline-minw inline-ratio rounded-top-2 z-index-2">
+                            <img :src="logoImg" :alt="logoImgAlt" class="w-100 p-2 p-sm-4 inline-ratio img-contain">
+                        </div>
+                        <div data-mh="new-car-spot"
+                            class="new-car-spot__icons-wrap flex-c-col flex-lg-row flex-lg-nowrap gap-2 gap-sm-3 gap-lg-2 justify-content-lg-end ms-lg-auto">
+                            <p
+                                class="new-car-spot__synopsis d-none d-lg-flex z-index-2 me-4 h-100 flex-c justify-content-start mb-0">
+                                {{synopsis}}
+                            </p>
+                            <span class="d-none new-car-spot__badge badge bg-grey z-index-2 mb-0 fs-lg-7">
+                                {{badgeText}}
+                            </span>
+                        </div>
+                    </div>
+                    <div
+                        class="new-car-spot__opaque-bg position-absolute bottom-0 start-0 w-100 h-100 text-white p-6 bg-dark opacity-50 z-index-1">
+                    </div>
+                </div>
+            </div>
+            <a :href="linkUrl" class="d-block overflow-hidden">
+                <img :src="mainImg" :data-src="mainImg" :alt="mainImgAlt"
+                    class="lazyload new-car-spot__main-img w-100 inline-ratio" style="--aspect-ratio: 4/3;">
+            </a>
+        </article>
+    </div>
+</template>

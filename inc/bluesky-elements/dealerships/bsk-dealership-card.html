@@ -1,0 +1,41 @@
+<template bsk-element="bsk-dealership-card">
+    <style>
+        [slot="distance"] {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 1;
+            background-color: var(--bs-dark);
+            color: var(--bs-white);
+            padding: var(--bsk-spacer-3) var(--bsk-spacer-2);
+            margin-bottom: var(--bsk-spacer-3);
+            display: block;
+            text-align: center;
+            border-radius: var(--bsk-border-radius);
+        }
+    </style>
+    <div class="card col px-0">
+        <div>
+            <a :href="dealershipUrl">
+                <img :src="imgSrc" class="card-img-top" :alt="title">
+                <slot name="distance"></slot>
+            </a>
+            <div class="card-body text-start flex-c-col align-items-start gap-3 py-4">
+                <h5 class="mb-0" data-mh="dealership-title">{{title}}</h5>
+                <span class="text-start fs-6 mb-0">
+                    <slot name="address"></slot>
+                </span>
+
+                <a v-if="is == 'btn-link'" :href="dealershipUrl"
+                    class="btn btn-blank text-decoration-underline fw-bold p-0 align-self-center text-primary"
+                    :class="dealershipId ? `gtm-track--loc_${dealershipId}` : ''"
+                    >{{buttonText || 'View Location'}}
+                </a>
+
+                <a v-else :href="dealershipUrl" class="stretched-link gtm-track--loc"
+                :class="dealershipId ? `gtm-track--loc_${dealershipId}` : ''"
+                ></a>
+            </div>
+        </div>
+    </div>
+</template>

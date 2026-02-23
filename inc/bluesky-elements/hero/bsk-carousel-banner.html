@@ -1,0 +1,36 @@
+<template bsk-element="bsk-carousel-banner">
+    <style>
+        bsk-carousel-banner[dots="true"] .slick-dots {
+            display: flex !important;
+            position: absolute;
+            bottom: 1rem;
+        }
+
+        bsk-carousel-banner:not([dots="true"]) .slick-dots {
+            display: none !important;
+        }
+
+        @media only screen and (max-width: 767px) {
+            bsk-carousel-banner[dots="true"] .slick-dots {
+                bottom: 0.25rem;
+                margin: 0;
+                left: 0;
+                justify-content: flex-end;
+                padding-right: 0.5rem;
+            }
+        }
+
+        .banner-slider .slick-slide {
+            margin: 0 0;
+        }
+    </style>
+    <div v-wrap class="banner-slider w-100 container-fluid px-0" @vue:mounted="init($el)">
+        <div class="row">
+            <div class="col-12 position-relative overflow-hidden px-0">
+                <!-- START: slider -->
+                <div class="slider"></div>
+                <!-- END: slider -->
+            </div>
+        </div>
+    </div>
+</template>
