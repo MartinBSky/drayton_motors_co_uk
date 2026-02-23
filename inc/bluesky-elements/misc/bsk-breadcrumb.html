@@ -1,0 +1,22 @@
+<template bsk-element="bsk-breadcrumb">
+  <style>
+    .breadcrumb-item a {
+      transition: 300ms;
+      color: var(--bs-secondary);
+    }
+    .breadcrumb-item a:hover {
+      color: var(--bs-dark);
+    }
+  </style>
+  <nav class="p-3 bg-light border-1 border-bottom border-top" :style="`--bs-breadcrumb-divider: '${divider}';`" aria-label="breadcrumb" @vue:mounted="init($el)">
+    <ol class="breadcrumb mb-0">
+      <li v-for="(item,index) in items" class="breadcrumb-item" :class="index != 0 ? 'px-2' : 'pe-2'">
+        <a :href="item.url" class="text-decoration-none" :class="index + 1 != items.length ? '' : 'text-dark'" :aria-current="isLastItem($el, index)">
+            <i v-if="item.url == items[0].url" i class="fs-5 fa-light fa-house"></i>
+            <span v-else class="text-capitalize">{{item.text}}</span>
+          </a>
+      </li>
+    </ol>
+  </nav>
+</template>
+
