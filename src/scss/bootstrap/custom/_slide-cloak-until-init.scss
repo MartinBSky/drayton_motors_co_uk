@@ -1,0 +1,6 @@
+.slider:not(.slick-initialized) {
+
+    .slick-track>*:not(:first-of-type) {
+        display: none !important;
+    }
+}

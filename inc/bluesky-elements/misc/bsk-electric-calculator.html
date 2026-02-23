@@ -1,0 +1,411 @@
+<template bsk-element="bsk-electric-calculator">
+    <style>
+        bsk-electric-calculator .form-control,
+        bsk-electric-calculator .form-select {
+            max-width: 500px;
+        }
+
+        bsk-electric-calculator .electric-calculator {
+            border: 1px solid var(--bs-gray-500);
+        }
+
+        bsk-electric-calculator .electric-calculator .electric-calculator__step {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+            position: relative;
+        }
+
+        bsk-electric-calculator .electric-calculator_progress .electric-calculator_steps {
+            display: flex;
+            position: relative;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        bsk-electric-calculator .electric-calculator_progress .electric-calculator_steps li {
+            flex: 1;
+            flex-grow: 1;
+            list-style: none;
+        }
+
+        bsk-electric-calculator .electric-calculator_progress .electric-calculator_steps li button {
+            padding: .5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            border-width: 4px;
+            line-height: 1rem;
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <div class="electric-calculator p-3 p-lg-5">
+            <div v-show="!resultsStep">
+                <slot name="general"></slot>
+            </div>
+            <div v-show="!isBusy">
+                <div class="electric-calculator_progress position-relative my-5"
+                    v-show="!resultsStep">
+                    <ul class="electric-calculator_steps"
+                        style="z-index: 2;">
+                        <li>
+                            <button @click.prevent="updateStep('step1')"
+                                class="btn btn-primary opacity-100">
+                                <span class="visually-hidden">Step </span>1
+                            </button>
+                        </li>
+                        <li>
+                            <button :disabled="commonMileage < 1 || commonFrequency < 1"
+                                @click.prevent="updateStep('step2')"
+                                class="btn opacity-100"
+                                :class="commonMileage < 1 || commonFrequency < 1 ? 'btn-outline-primary bg-white' : 'btn-primary'">
+                                <span class="visually-hidden">Step </span>2
+                            </button>
+                        </li>
+                        <li>
+                            <button :disabled="longestMileage < 1 || longestFrequency < 1"
+                                @click.prevent="updateStep('step3')"
+                                class="btn opacity-100"
+                                :class="longestMileage < 1 || longestFrequency < 1 ? 'btn-outline-primary bg-white' : 'btn-primary'">
+                                <span class="visually-hidden">Step </span>3
+                            </button>
+                        </li>
+                        <li>
+                            <button :disabled="longestMileage < 1 || longestFrequency < 1"
+                                @click.prevent="updateStep('step4')"
+                                class="btn btn-outline-primary bg-white opacity-100">
+                                <span class="visually-hidden">Step </span>4
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="progress position-absolute top-50 start-50 translate-middle w-100"
+                        style="height: 4px; z-index: 1;">
+                        <div class="progress-bar"
+                            role="progressbar"
+                            :style="`width: ${progress}%`"
+                            :aria-valuenow="progress"
+                            aria-valuemin="0"
+                            aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="alert alert-danger"
+                    v-show="annualMileage < totalMileage">
+                    <h3>
+                        Your total mileage ({{totalMileage}}) is higher than your inserted annual
+                        mileage ({{annualMileage}})
+                    </h3>
+                    <p>
+                        Annual mileage must be lower than total mileage, please go
+                        back and insert a higher value
+                    </p>
+                </div>
+                <div v-show="step1"
+                    class="electric-calculator__step">
+                    <slot name="step1"></slot>
+                    <div>
+                        <label for="annualMileage"
+                            class="form-label">What's your annual mileage?</label>
+                        <input id="annualMileage"
+                            type="number"
+                            class="form-control"
+                            :value="annualMileage"
+                            @input="handleMileageInput">
+                    </div>
+                    <div class="d-flex gap-3 justify-content-between">
+                        <button @click.prevent="nextStep2()"
+                            class="btn btn-primary ms-auto"
+                            :disabled="annualMileage < 1">
+                            Next
+                        </button>
+                    </div>
+                </div>
+                <div v-show="step2"
+                    class="electric-calculator__step">
+                    <slot name="step2"></slot>
+                    <div class="alert alert-danger"
+                        v-if="annualMileage < totalMileage">
+                        <p>
+                            Annual mileage must be lower than common mileage, please go back and insert a higher value.
+                        </p>
+                    </div>
+                    <div>
+                        <label for="commonMileage"
+                            class="form-label">How long is your most common journey?</label>
+                        <input type="number"
+                            class="form-control"
+                            :value="commonMileage"
+                            @input="handleCommonMileageInput">
+                        <p class="small mb-0 mt-1 text-muted">For example, your commute to work or regular school run. If you return on the same day without being able to charge between journeys, please enter the total return distance.</p>
+                    </div>
+                    <div>
+                        <label for="commonFrequency"
+                            class="form-label">How often do you make your most commonly occurring journey?</label>
+                        <select id="commonFrequency"
+                            placeholder="Please Select"
+                            class="form-select"
+                            @input="handleCommonFrequencyInput">
+                            <option value="">Please Select</option>
+                            <option value="4">Quarterly</option>
+                            <option value="12">About once a month</option>
+                            <option value="24">Fortnightly</option>
+                            <option value="52">Weekly</option>
+                            <option value="104">Twice Weekly</option>
+                            <option value="260">Monday to Friday</option>
+                            <option value="365">Everyday</option>
+                            <option value="1.5">Occasionally</option>
+                        </select>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 justify-content-between">
+                        <button @click.prevent="updateStep('step1')"
+                            class="btn btn-outline-primary">
+                            Previous
+                        </button>
+                        <button @click.prevent="nextStep3()"
+                            class="btn btn-primary"
+                            :disabled="commonMileage < 1 || commonFrequency < 1">
+                            Next
+                        </button>
+                    </div>
+                </div>
+                <div v-show="step3"
+                    class="electric-calculator__step">
+                    <slot name="step3"></slot>
+                    <div>
+                        <label for="longestMileage"
+                            class="form-label">What's the longest journey you would make in a year?</label>
+                        <input id="longestMileage"
+                            type="number"
+                            class="form-control"
+                            :value="longestMileage"
+                            @input="handleLongestMileageInput">
+                        <p class="small mb-0 mt-1 text-muted">Exclude your most common journey that you entered in step two.</p>
+                    </div>
+                    <div>
+                        <label for="longestFrequency"
+                            class="form-label">How often do you make your most commonly occurring journey?</label>
+                        <select for="longestFrequency"
+                            placeholder="Please Select"
+                            class="form-select"
+                            @input="handleLongestFrequencyInput">
+                            <option value="">Please Select</option>
+                            <option value="4">Quarterly</option>
+                            <option value="12">About once a month</option>
+                            <option value="24">Fortnightly</option>
+                            <option value="52">Weekly</option>
+                            <option value="104">Twice Weekly</option>
+                            <option value="260">Monday to Friday</option>
+                            <option value="365">Everyday</option>
+                            <option value="1.5">Occasionally</option>
+                        </select>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 justify-content-between">
+                        <button @click.prevent="updateStep('step2')"
+                            class="btn btn-outline-primary">
+                            Previous
+                        </button>
+                        <button @click.prevent="nextStep4()"
+                            class="btn btn-primary"
+                            :disabled="longestMileage < 1 || longestFrequency < 1">
+                            Next
+                        </button>
+                    </div>
+                </div>
+                <div v-show="step4"
+                    class="electric-calculator__step">
+                    <slot name="step4"></slot>
+                    <div style="max-width: 600px;">
+                        <label for="sliderRange"
+                            class="form-label">Add the range of the electric vehicle you are considering.</label>
+                        <input class="form-range"
+                            type="range"
+                            min="0"
+                            max="400"
+                            step="10"
+                            :value="sliderRange"
+                            @input="handleSliderInput">
+                        <p class="small mb-5 mt-1 text-muted">Don't know the range? We've defaulted this to 180 miles, the average range of the latest electric vehicles</p>
+                        <p class="fs-5">Selected Range: <strong>{{sliderRange}}</strong> miles</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 justify-content-between">
+                        <button @click.prevent="updateStep('step3')"
+                            class="btn btn-outline-primary">
+                            Previous
+                        </button>
+                        <button @click.prevent="nextStepEnd()"
+                            class="btn btn-primary">
+                            Done
+                        </button>
+                    </div>
+                </div>
+                <div v-show="resultsStep"
+                    class="electric-calculator__step">
+                    <button @click.prevent="updateStep('step1')"
+                        class="btn btn-blank">
+                        <svg width="1em"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 448 512">
+                            <path d="M231.5 475.5l7.1-7.1c4.7-4.7 4.7-12.3 0-17L60.1 273H436c6.6 0 12-5.4 12-12v-10c0-6.6-5.4-12-12-12H60.1L238.6 60.5c4.7-4.7 4.7-12.3 0-17l-7.1-7.1c-4.7-4.7-12.3-4.7-17 0L3.5 247.5c-4.7 4.7-4.7 12.3 0 17l211.1 211.1c4.7 4.7 12.3 4.7 17 0z" />
+                        </svg>
+                        Go Back
+                    </button>
+                    <div v-show="resultAnswer === 'YY'">
+                        <!--YY-->
+                        <div class="d-flex flex-column gap-3 align-items-center justify-content-center ">
+                            <div class="d-flex align-items-center gap-3 text-center">
+                                <svg width="2.5rem"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512">
+                                    <path d="M104 224H24c-13.3 0-24 10.7-24 24v240c0 13.3 10.7 24 24 24h80c13.3 0 24-10.7 24-24V248c0-13.3-10.7-24-24-24zM64 472c-13.3 0-24-10.7-24-24s10.7-24 24-24 24 10.7 24 24-10.7 24-24 24zM384 81.5c0 42.4-26 66.2-33.3 94.5h101.7c33.4 0 59.4 27.7 59.6 58.1 .1 17.9-7.5 37.2-19.4 49.2l-.1 .1c9.8 23.3 8.2 56-9.3 79.5 8.7 25.9-.1 57.7-16.4 74.8 4.3 17.6 2.2 32.6-6.1 44.6C440.2 511.6 389.6 512 346.8 512l-2.8 0c-48.3 0-87.8-17.6-119.6-31.7-16-7.1-36.8-15.9-52.7-16.2-6.5-.1-11.8-5.5-11.8-12v-213.8c0-3.2 1.3-6.3 3.6-8.5 39.6-39.1 56.6-80.6 89.1-113.1 14.8-14.8 20.2-37.2 25.4-58.9C282.5 39.3 291.8 0 312 0c24 0 72 8 72 81.5z" />
+                                </svg>
+                                <h2 class="mb-0">Amazing</h2>
+                            </div>
+                            <h4 class="my-4 text-center">An electric vehicle would be the ideal choice for you!</h4>
+                            <div class="d-flex gap-2"
+                                v-if="isCarPage">
+                                <a :href="hybridEnquiry"
+                                    class="btn btn-primary">Book a Test Drive</a>
+                            </div>
+                            <div v-else
+                                class="d-flex gap-2">
+                                <a :href="generalEnquiry"
+                                    class="btn btn-primary">General Enquiry</a>
+                                <a :href="electricUrl"
+                                    class="btn btn-secondary">Shop Electric</a>
+                            </div>
+                            <!--#include file="/inc/partials/electric-calculator/electric-info.aspx" -->
+                            <!--#include file="/inc/partials/electric-calculator/completed.aspx" -->
+                        </div>
+                    </div>
+                    <div v-show="resultAnswer === 'YN'">
+                        <div v-if="score > 13"
+                            class="d-flex flex-column gap-3 align-items-center justify-content-center">
+                            <h2 class="text-center">Congratulations!</h2>
+                            <h4 class="mb-4 text-center">
+                                An electric car will suit most of your driving needs, but you may need to plan ahead for longer journeys.
+                            </h4>
+                            <div class="d-flex gap-2"
+                                v-if="isCarPage">
+                                <a :href="hybridEnquiry"
+                                    class="btn btn-primary">Book a Test Drive</a>
+                            </div>
+                            <div class="d-flex gap-2"
+                                v-else>
+                                <a :href="electricEnquiry"
+                                    class="btn btn-primary">Speak to an Expert</a>
+                                <a :href="electricUrl"
+                                    class="btn btn-secondary">Shop Electric
+                                </a>
+                            </div>
+                            <!--#include file="/inc/partials/electric-calculator/electric-info.aspx" -->
+                            <!--#include file="/inc/partials/electric-calculator/completed.aspx" -->
+                        </div>
+                        <div v-if="score >= 7 && score <= 13"
+                            class="d-flex flex-column gap-3 align-items-center justify-content-center">
+                            <h2 class="text-center">An electric car is generally suitable.</h2>
+                            <h4 class="mb-4 text-center">
+                                You may need an alternative car for journeys outside charge range, or to plan your trips carefully.
+                            </h4>
+                            <div class="d-flex gap-2"
+                                v-if="isCarPage">
+                                <a :href="hybridEnquiry"
+                                    class="btn btn-primary">Book a Test Drive</a>
+                            </div>
+                            <div class="d-flex gap-2"
+                                v-else>
+                                <a :href="electricEnquiry"
+                                    class="btn btn-primary">Speak to an Expert</a>
+                                <a :href="electricUrl"
+                                    class="btn btn-secondary">Shop Electric
+                                </a>
+                            </div>
+                            <!--#include file="/inc/partials/electric-calculator/electric-info.aspx" -->
+                            <!--#include file="/inc/partials/electric-calculator/completed.aspx" -->
+                        </div>
+                        <div v-if="score >= 6 && score <= 6"
+                            class="d-flex flex-column gap-3 align-items-center justify-content-center">
+                            <h2 class="text-center">An electric car would be an ideal second vehicle</h2>
+                            <h4 class="mb-4 text-center">
+                                Or have you considered a hybrid?
+                            </h4>
+                            <div class="d-flex gap-2"
+                                v-if="isCarPage">
+                                <a :href="hybridEnquiry"
+                                    class="btn btn-primary">Book a Test Drive</a>
+                                <a :href="hybridUrl"
+                                    class="btn btn-secondary">Shop Hybrid</a>
+                            </div>
+                            <div class="d-flex gap-2"
+                                v-else>
+                                <a :href="generalEnquiry"
+                                    class="btn btn-primary">General Enquiry</a>
+                                <a :href="hybridUrl"
+                                    class="btn btn-secondary">Shop Hybrid
+                                </a>
+                            </div>
+                            <!--#include file="/inc/partials/electric-calculator/second-vehicle.aspx" -->
+                        </div>
+                    </div>
+                    <div v-show="resultAnswer === 'NY'">
+                        <!--NY-->
+                        <div class="d-flex flex-column gap-3 align-items-center justify-content-center">
+                            <h2 class="text-center">An electric car would be an ideal second vehicle</h2>
+                            <h4 class="mb-4 text-center">
+                                Or have you considered a hybrid?
+                            </h4>
+                            <div class="d-flex gap-2"
+                                v-if="isCarPage">
+                                <a :href="hybridEnquiry"
+                                    class="btn btn-primary">Book a Test Drive</a>
+                            </div>
+                            <div class="d-flex gap-2"
+                                v-else>
+                                <a :href="electricEnquiry"
+                                    class="btn btn-primary">Speak to an Expert</a>
+                                <a :href="hybridUrl"
+                                    class="btn btn-secondary">Shop Hybrid
+                                </a>
+                            </div>
+                            <!--#include file="/inc/partials/electric-calculator/second-vehicle.aspx" -->
+                        </div>
+                    </div>
+                    <div v-show="resultAnswer === 'NN'">
+                        <!--NN-->
+                        <div class="d-flex flex-column gap-3 align-items-center justify-content-center">
+                            <h2 class="text-center">Electric vehicle not recommended</h2>
+                            <h4 class="text-center">
+                                Based on the provided information an electric vehicle wouldn't suit your
+                                needs.
+                            </h4>
+                            <hr class="w-100 bg-dark">
+                            <h4 class="my-4 text-center">Have you considered a hybrid instead?</h4>
+                            <div class="d-flex gap-2">
+                                <a :href="electricEnquiry"
+                                    class="btn btn-primary">Speak to an Expert</a>
+                                <a :href="hybridUrl"
+                                    class="btn btn-secondary">Shop Hybrid</a>
+                            </div>
+                            <!--#include file="/inc/partials/electric-calculator/carbg.aspx" -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div v-show="isBusy"
+                class="electric-calculator__step">
+                <div class="d-flex flex-column align-items-center justify-content-center gap-2 pt-3">
+                    <svg width="2.3rem"
+                        fill="var(--bs-primary)"
+                        class="fa-pulse"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 512 512">
+                        <path d="M304 48c0 26.5-21.5 48-48 48s-48-21.5-48-48 21.5-48 48-48 48 21.5 48 48zm-48 368c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48-21.5-48-48-48zm208-208c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48-21.5-48-48-48zM96 256c0-26.5-21.5-48-48-48S0 229.5 0 256s21.5 48 48 48 48-21.5 48-48zm12.9 99.1c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48c0-26.5-21.5-48-48-48zm294.2 0c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48c0-26.5-21.5-48-48-48zM108.9 60.9c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48-21.5-48-48-48z" />
+                    </svg>
+                    <p class="fs-5 mb-0">Loading</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,56 @@
+<template bsk-element="bsk-page-hero">
+    <style v-if="is == 'image'">
+        @media only screen and (max-width: 991px) {
+            .page-hero__img {
+                max-width: 40vw;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            .page-hero__img {
+                transform: translateX(calc(var(--bs-gutter-x) * 0.5));
+            }
+        }
+    </style>
+    <!-- Image right version : START  -->
+    <section v-if="is == 'image'"
+        class="mb-0 py-5">
+        <div class="page-hero container-xxl">
+            <div class="row">
+                <div class="col-12 col-lg-4 col-xxl-3 order-lg-1 mb-4 mb-lg-0">
+                    <img class="page-hero__img img-fluid mx-auto flex-c justify-content-lg-end"
+                        :src="imgSrc"
+                        :alt="altText" />
+                </div>
+                <div class="col-12 col-lg-8 col-xxl-9">
+                    <div class="text-center text-lg-start h-100 flex-c-col align-items-lg-start px-sm-5 px-lg-0">
+                        <div class="h1 fw-semi lh-sm mb-2">{{title}}</div>
+                        <p style="max-width: 720px">
+                            <slot name="body-copy-one"></slot>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Image right version : END  -->
+    <!-- Default version : START  -->
+    <section v-else
+        class="mb-0 py-5 mb-5"
+        :class="bgClass">
+        <div class="container-xxl">
+            <div class="row">
+                <div class="col-12 col-lg-8 col-xxl-9">
+                    <div class="text-center text-md-start">
+                        <div class="display-5 fw-semi lh-sm mb-2">
+                            {{title}}
+                        </div>
+                        <slot name="body-copy-one"></slot>
+                        <slot name="body-copy-two"></slot>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Default version : END  -->
+</template>

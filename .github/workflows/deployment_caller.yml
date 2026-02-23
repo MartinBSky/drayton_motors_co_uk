@@ -1,0 +1,25 @@
+name: 📢 Deployment Caller
+'on':
+  workflow_dispatch: null
+  # release:
+  #   types:
+  #     - published
+  push:
+    branches:
+      - dev
+      - uat
+jobs:
+  call_deploy:
+    uses: MBBluesky/shared-workflows/.github/workflows/deploy-main.yml@v1.0
+    secrets: inherit
+    with:
+      dev_server: DEV1
+      dev_server_dir: /boilerplate_dev_cogplatform_co_uk/
+      uat_server: WEB1
+      uat_server_dir: /COGBoilerplate_uat/
+      live_server: WEB1
+      live_server_dir: /TOSET/
+      uses_hypersearch: false
+      uses_bsk: true
+      optimise_bsk: true
+      optimise_perf: true

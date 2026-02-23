@@ -1,0 +1,122 @@
+<template bsk-element="bsk-thumbnail">
+    <style>
+        /* shared by variations */
+        .bsk-thumbnail__synopsis {
+            display: -webkit-box;
+            -webkit-line-clamp: var(--line-clamp);
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* default only */
+        bsk-thumbnail:not([is="hover"]) .bsk-thumbnail__img {
+            object-fit: cover;
+        }
+
+        /* Hover variant only */
+        bsk-thumbnail[is="hover"] .bsk-thumbnail__img {
+            opacity: 0.5;
+            transition: 0.5s;
+        }
+
+        bsk-thumbnail[is="hover"] .bsk-thumbnail:hover .bsk-thumbnail__img {
+            filter: blur(5px);
+        }
+
+        bsk-thumbnail[is="hover"] .bsk-thumbnail__content {
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        bsk-thumbnail[is="hover"] .bsk-thumbnail:hover .bsk-thumbnail__content {
+            bottom: 0;
+            pointer-events: all;
+        }
+
+        bsk-thumbnail[is="hover"] .bsk-thumbnail__synopsis {
+            max-height: 0;
+            transition: 1s;
+        }
+
+        bsk-thumbnail[is="hover"] .bsk-thumbnail:hover .bsk-thumbnail__synopsis {
+            max-height: 180px;
+            overflow: hidden;
+        }
+
+        @media only screen and (max-width: 575px) {
+            bsk-thumbnail[is="hover"] .bsk-thumbnail__content {
+                height: 180px;
+            }
+        }
+
+        @media only screen and (min-width: 576px) and (max-width: 767.98px) {
+            bsk-thumbnail[is="hover"] .bsk-thumbnail__content {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            bsk-thumbnail[is="hover"] .bsk-thumbnail__content {
+                bottom: 0;
+                height: 180px;
+                max-height: 180px !important;
+                pointer-events: all;
+            }
+
+            bsk-thumbnail[is="hover"] .bsk-thumbnail__synopsis {
+                bottom: 2rem;
+                left: 1rem;
+                max-height: 180px !important;
+                pointer-events: all;
+                position: absolute;
+                overflow: hidden;
+            }
+        }
+    </style>
+    <!-- start: list item -->
+    <article class="bsk-thumbnail card overlay bg-black border-0 rounded-0 overflow-hidden position-relative"
+        :style="{ '--line-clamp': lineClampLength }">
+        <a :href="linkUrl"
+            class="gtm-track--repeater_image text-white"
+            tabindex="0">
+            <picture>
+                <source v-if="imgSrcLarge"
+                    :srcset="`${imgSrcLarge}?imgeng=/w_400/h_300/m_cropbox/`"
+                    media="(min-width: 1200px)"
+                    width="1110" />
+                <source v-if="imgSrcMedium"
+                    :srcset="`${imgSrcMedium}?imgeng=/w_400/h_300/m_cropbox/`"
+                    media="(min-width: 992px)"
+                    width="1110" />
+                <img :src="`${imgSrc}?imgeng=/w_400/h_300/m_cropbox/`"
+                    :alt="title"
+                    class="bsk-thumbnail__img w-100 h-auto lazyloaded"
+                    loading="lazy"
+                    width="282"
+                    height="211" />
+            </picture>
+            <!-- start: content -->
+            <div class="bsk-thumbnail__content card-body bottom-0 position-absolute w-100"
+                :class="is != 'hover' ? 'flex-c justify-content-between' : ''">
+                <!-- start: title -->
+                <div class="bsk-thumbnail__title card-title"
+                    :class="is != 'hover' ? 'h4 mt-0 mb-1 p-0' : 'h2 mt-0 mb-1 py-3 px-0 w-100 text-uppercase border-bottom'">
+                    {{title}}
+                </div>
+                <!-- end: title -->
+                <!-- start: synopsis -->
+                <p v-if="is == 'hover'"
+                    class="bsk-thumbnail__synopsis card-text text-white mb-2 overflow-hidden text-uppercase">
+
+                    {{body}}
+                </p>
+                <i v-else
+                    class="fa-light fa-circle-chevron-right fs-3"></i>
+                <!-- end: synopsis -->
+            </div>
+            <!-- end: content -->
+        </a>
+    </article>
+    <!-- end: list item -->
+    <slot name="logo-links"></slot>
+</template>
