@@ -1,0 +1,113 @@
+.news-article {
+    .w-fit-content {
+        width: fit-content;
+    }
+
+    &.v1 {
+        img {
+            object-fit: cover;
+            height: 200px;
+        }
+
+        &.featured {
+          margin-bottom: 0px!important;
+            img {
+                object-fit: cover;
+                height: 100%;
+            }
+
+            @include media-breakpoint-up(lg) {
+                img {
+                    height: 440px;
+                }
+            }
+
+            @include media-breakpoint-up(xl) {
+                img {
+                    height: 540px;
+                }
+            }
+        }
+
+        .card {
+            height: 100%;
+
+            .card-content {
+                height: 100%;
+
+                .card-body {
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+
+                    .card-text {
+                        height: 3 * 1.5em;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 3;
+                        -webkit-box-orient: vertical;
+                    }
+
+                    .btn {
+                        width: fit-content;
+                        margin-top: auto;
+                    }
+                }
+            }
+        }
+    }
+
+    &.v3 {
+        &.featured {
+            .card {
+                height: 100%;
+
+                @include media-breakpoint-up(lg) {
+                    height: 605px;
+                }
+            }
+        }
+    }
+}
+
+.news.page {
+    .pagination {
+        justify-content: center;
+    }
+
+    .slick-slider .slick-slide {
+        margin: 0;
+    }
+}
+
+.news-details {
+    .section {
+        padding: 80px 0;
+
+        .related-articles {
+            max-width: map-get($map: $container-max-widths, $key: xl);
+        }
+    }
+
+    .related-articles-carousel {
+        .slick-list {
+            display: flex;
+        }
+        .slick-track {
+            display: flex;
+
+            .slick-slide {
+                height: 100%;
+
+                > div {
+                    height: 100%;
+
+                    article {
+                        height: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

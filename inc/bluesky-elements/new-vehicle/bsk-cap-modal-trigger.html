@@ -1,0 +1,16 @@
+<template bsk-element="bsk-cap-modal-trigger">
+    <button type="button" 
+    class="btn btn-primary" 
+    data-bs-toggle="modal" 
+    data-bs-target="#CAPInfo" 
+    :data-bs-make="make"
+    :data-bs-model="model"
+    :data-bs-version="version" 
+    :data-bs-price="price"
+    :data-bs-img="img"
+    :data-bs-spec="spec"
+    :data-bs-contact="contact"
+    @click="sendData">
+        View Details
+    </button>
+</template>
