@@ -1,0 +1,430 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="https://www.w3.org/1999/xhtml">
+  <head runat="server">
+    <title></title>
+  </head>
+  <body style="font-family: Arial, Helvetica, sans-serif; font-size: 14px">
+    <p>
+      <img
+        src="{website_url}/assets/img/email/header.jpg"
+        alt="{website_url}"
+      />
+    </p>
+    <p>
+      <font face="Arial, Helvetica, sans-serif" size="2" color="#000000"
+        >Hi,</font
+      >
+    </p>
+    <p>
+      <font face="Arial, Helvetica, sans-serif" size="2" color="#000000"
+        >Thank you for your recent visit to {website_name}</font
+      >
+    </p>
+    <p>
+      <font face="Arial, Helvetica, sans-serif" size="3" color="#003399"
+        ><strong>Please Check Your Car Details:</strong></font
+      >
+    </p>
+    <table
+      width="580"
+      border="1"
+      cellspacing="0"
+      cellpadding="4"
+      style="border-collapse: collapse; border: 1px solid #e5e5e5"
+    >
+      <tr>
+        <td width="190" valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Registration number:</font
+          >
+        </td>
+        <td width="382" valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{RegPlate}</font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Make:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="CarDetails">{Make}</span></font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Model:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span1">{Model}</span></font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Version:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span2">{Version}</span></font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Fuel:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span3">{Fuel}</span></font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Year:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span4">{Year}</span></font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Engine size:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span5">{Engine}</span></font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Doors:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span6">{Doors}</span></font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Colour:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span7">{Colour}</span></font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Transmission:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            ><span id="Span8">{Transmission}</span></font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >MOT:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{MOT}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Mileage:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{Mileage}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >No. of Owners:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{Owners}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >ServiceHistory:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{ServiceHistory}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Outstanding Finance:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{finance}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Options:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{options}</font
+          >
+        </td>
+      </tr>
+
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Level of Damage:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{Condition}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Damage:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{Damage}</font
+          >
+        </td>
+      </tr>
+    </table>
+
+    <p>
+      <font face="Arial, Helvetica, sans-serif" size="3" color="#003399"
+        ><strong>Please Check Your Details:</strong></font
+      >
+    </p>
+    <table
+      width="580"
+      border="1"
+      cellspacing="0"
+      cellpadding="4"
+      style="border-collapse: collapse; border: 1px solid #e5e5e5"
+    >
+      <tr>
+        <td width="190" valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Title:</font
+          >
+        </td>
+        <td width="382" valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{title}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >First name:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{firstname}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Last name:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{lastname}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Email address:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{email}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Primary number:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{Daytime}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000">
+            Secondary number:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{Evening}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Contact via Letter?:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{OptInPost}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Contact via SMS?:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{OptInText}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Contact via Phone?:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{OptInPhone}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Contact via Email?:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{OptInEmail}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Postcode:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{postcode}</font
+          >
+        </td>
+      </tr>
+      <tr>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >Vehicle Interested In:</font
+          >
+        </td>
+        <td valign="top">
+          <font face="Arial, Helvetica, sans-serif" size="3" color="#000000"
+            >{PreviousPage}</font
+          >
+        </td>
+      </tr>
+    </table>
+    <p>
+      <font face="Arial, Helvetica, sans-serif" size="3" color="#003399"
+        ><strong>Please Check Your Image Details:</strong></font
+      >
+    </p>
+    <p>
+      <font face="Arial, Helvetica, sans-serif" size="2" color="#000000"
+        >You also attached {Images} images.</font
+      >
+    </p>
+  </body>
+</html>

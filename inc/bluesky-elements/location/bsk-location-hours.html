@@ -1,0 +1,102 @@
+<template bsk-element="bsk-location-hours">
+    <style>
+        bsk-location-hours[is="simple"] tr td {
+            padding-bottom: var(--bsk-spacer-2);
+        }
+
+        bsk-locations[is="tabs"] .table td:nth-of-type(2) {
+            text-align: end;
+        }
+
+        bsk-location-hours[is="simple"] tr td:nth-of-type(1) {
+            padding-right: var(--bsk-spacer-6);
+        }
+
+        @media only screen and (min-width: 576px) and (max-width: 767px) {
+            bsk-location-hours[is="simple"] tr td:nth-of-type(1) {
+                padding-right: var(--bsk-spacer-5);
+            }
+        }
+
+        @media only screen and (min-width: 992px) and (max-width: 1199px) {
+            bsk-location-hours[is="simple"] tr td:nth-of-type(1) {
+                padding-right: var(--bsk-spacer-3);
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-location-hours[is="simple"] tr td:nth-of-type(1) {
+                padding-right: var(--bsk-spacer-5);
+            }
+        }
+
+        @media only screen and (min-width: 1600px) {
+            bsk-location-hours[is="simple"] tr td:nth-of-type(1) {
+                padding-right: var(--bsk-spacer-6);
+            }
+        }
+
+        bsk-location-hours tr td:nth-of-type(1) {
+            padding-right: var(--bsk-spacer-6);
+        }
+
+        @media only screen and (min-width: 576px) and (max-width: 767px) {
+            bsk-location-hours tr td:nth-of-type(1) {
+                padding-right: var(--bsk-spacer-5);
+            }
+        }
+    </style>
+    <table v-if="is === 'simple'"
+        border=" 0"
+        slot="content">
+        <tbody>
+            <tr>
+                <td class="fw-semi">Monday - Friday</td>
+                <td>{{weekdays}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Saturday</td>
+                <td>{{saturday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Sunday</td>
+                <td>{{sunday}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <table v-else
+        border="0"
+        slot="content"
+        :class="{'table text-white' : is === 'locations'}">
+        <tbody>
+            <tr>
+                <td class="fw-semi">Monday</td>
+                <td>{{monday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Tuesday</td>
+                <td>{{tuesday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Wednesday</td>
+                <td>{{wednesday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Thursday</td>
+                <td>{{thursday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Friday</td>
+                <td>{{friday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Saturday</td>
+                <td>{{saturday}}</td>
+            </tr>
+            <tr>
+                <td class="fw-semi">Sunday</td>
+                <td>{{sunday}}</td>
+            </tr>
+        </tbody>
+    </table>
+</template>

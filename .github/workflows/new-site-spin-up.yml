@@ -1,0 +1,211 @@
+name: Spin Up New Site
+on:
+    workflow_dispatch:
+        inputs:
+            repo_name:
+                description: "Name of the new repository"
+                required: true
+            #
+            dev_site_url:
+                description: "DEV site URL https://boilerplate.dev.cogplatform.co.uk/"
+                required: true
+            uat_site_url:
+                description: "UAT site URL https://uat-boilerplate.dev.cogplatform.co.uk/"
+                required: true
+            live_site_url:
+                description: "LIVE site URL https://live-boilerplate.dev.cogplatform.co.uk/"
+                required: true
+            #
+            dev_server:
+                description: "DEV server eg DEV1"
+                required: true
+            dev_server_dir:
+                description: "DEV server directory eg /cog_boilerplate/"
+                required: true
+            uat_server:
+                description: "UAT server eg WEB1"
+                required: true
+            uat_server_dir:
+                description: "UAT server directory eg /cog_boilerplate_uat/"
+                required: true
+            live_server:
+                description: "LIVE server eg WEB1"
+                required: true
+            live_server_dir:
+                description: "LIVE server directory eg /cog_boilerplate_live/"
+                required: true
+
+jobs:
+    check-inputs:
+        runs-on: ubuntu-latest
+        steps:
+            - name: validate server inputs
+              run: |
+                  validate_server_input() {
+
+                      if [[ "$1" != "DEV1" && "$1" != "WEB1" && "$1" != "WEB2" && "$1" != "WEB3" && "$1" != "WEB4" ]]; then
+
+                        echo "Server inputs are not valid!. Servers must be one of: DEV1,WEB1,WEB2,WEB3,WEB4"
+                        exit 1
+
+                      fi
+
+                  }
+
+                  validate_server_input ${{ github.event.inputs.dev_server }}
+                  validate_server_input ${{ github.event.inputs.uat_server }}
+                  validate_server_input ${{ github.event.inputs.live_server }}
+            # END
+            - name: validate server directories
+              run: |
+                  validate_server_dir_input() {
+
+                      if [[ "$1" != /* || "$1" != */ ]]; then
+
+                        echo "Server directory input $1 is not valid!."
+                        echo "Server directories must start and end with backslashes eg: /dev_server_folder/"
+                        exit 1
+
+                      fi
+
+                  }
+
+                  validate_server_dir_input ${{ github.event.inputs.dev_server_dir }}
+                  validate_server_dir_input ${{ github.event.inputs.uat_server_dir }}
+                  validate_server_dir_input ${{ github.event.inputs.live_server_dir }}
+            # END
+    create-site:
+        runs-on: ubuntu-latest
+        needs: check-inputs
+        steps:
+            - name: Create New Repository
+              run: |
+                  gh repo create MBBluesky/${{ github.event.inputs.repo_name }} --private --template MBBluesky/cog_boilerplate
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }} # PAT with repo scope
+            - name: Update Repo Description
+              run: |
+                  gh repo edit MBBluesky/${{ github.event.inputs.repo_name }} --description "⚠️ BUILD ${{ github.event.inputs.dev_site_url }}"
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }}
+            - name: Update Repo Topic
+              run: |
+                  gh repo edit MBBluesky/${{ github.event.inputs.repo_name }} --add-topic "build"
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }}
+
+    clone-and-amend:
+        runs-on: ubuntu-latest
+        needs: [check-inputs, create-site]
+        steps:
+            - name: check repo existance and clone
+              run: |
+                  check_repo_existence_and_clone() {
+
+                      local attempt=${1:-1}
+                      local max_attempts=6
+
+                      repo_name=$(gh repo view MBBluesky/${{ github.event.inputs.repo_name }} --json name -q ".name" 2>/dev/null)
+
+                      if [ -z "$repo_name" ]; then
+
+                          echo "No repo found with name MBBluesky/${{ github.event.inputs.repo_name }} (Attempt $attempt/$max_attempts)"
+
+                          if [ "$attempt" -ge "$max_attempts" ]; then
+                              echo "Failed to find repo after $max_attempts attempts, exiting"
+                              exit 1
+                          fi
+
+                          sleep 10
+                          check_repo_existence_and_clone $((attempt + 1))
+
+                      else
+
+                        gh repo clone MBBluesky/${{ github.event.inputs.repo_name }}
+
+                      fi
+                  }
+
+                  check_repo_existence_and_clone
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }}
+            # END
+            - name: update readme
+              run: |
+                  export dev_url="${{ github.event.inputs.dev_site_url }}"
+                  export uat_url="${{ github.event.inputs.uat_site_url }}"
+                  export main_url="${{ github.event.inputs.live_site_url }}"
+
+                  perl -i -pe "s/(\\|.*?dev.*?\\|)(.*?\\|)/\$1 \$ENV{dev_url} |/; s/(\\|.*?uat.*?\\|)(.*?\\|)/\$1 \$ENV{uat_url} |/; s/(\\|.*?main.*?\\|)(.*?\\|)/\$1 \$ENV{main_url} |/" ./${{ github.event.inputs.repo_name }}/README.md
+
+            # END
+            - name: update deployment_caller
+              run: |
+                  export dev_server="${{ github.event.inputs.dev_server }}"
+                  export uat_server="${{ github.event.inputs.uat_server }}"
+                  export live_server="${{ github.event.inputs.live_server }}"
+                  export dev_server_dir="${{ github.event.inputs.dev_server_dir }}"
+                  export uat_server_dir="${{ github.event.inputs.uat_server_dir }}"
+                  export live_server_dir="${{ github.event.inputs.live_server_dir }}"
+                  export repo_name="${{ github.event.inputs.repo_name }}"
+
+                  perl -i -pe "s/(dev_server:)(.*)/\$1 \$ENV{dev_server}/; s/(uat_server:)(.*)/\$1 \$ENV{uat_server}/; s/(live_server:)(.*)/\$1 \$ENV{live_server}/; s/(dev_server_dir:)(.*)/\$1 \$ENV{dev_server_dir}/; s/(uat_server_dir:)(.*)/\$1 \$ENV{uat_server_dir}/; s/(live_server_dir:)(.*)/\$1 \$ENV{live_server_dir}/;" ./${{ github.event.inputs.repo_name }}/.github/workflows/deployment_caller.yml
+
+            # END
+            - name: update Github Details in ThisSite.config
+              run: |
+                  perl -i -pe 's#(https://github.com/MBBluesky/)cog_boilerplate#$1${{ github.event.inputs.repo_name }}#' ./${{ github.event.inputs.repo_name }}/ThisSite.config
+
+            - name: update robots-DEV
+              run: |
+                  sed -i '1i# dev and uat site robots.txt content' ./${{ github.event.inputs.repo_name }}/robots-DEV
+            # END
+
+            # END
+            - name: remove spin up workflow
+              run: |
+                  file_path="./${{ github.event.inputs.repo_name }}/.github/workflows/new-site-spin-up.yml"
+
+                  if [ -f "$file_path" ]; then
+
+                    rm "$file_path"
+
+                  fi
+
+            # END
+            - name: commit changes
+              run: |
+                  git config --global url.https://${{ secrets.BSK_REPO_ACCESS }}@github.com/.insteadOf https://github.com/
+                  git config --global user.email "front-end@Blueskyinteractive.co.uk"
+                  git config --global user.name "front-end-bsk"
+
+                  cd ./${{ github.event.inputs.repo_name }} || exit 1
+                  git add .
+                  git commit -m "auto updates from workflow"
+                  git push origin main
+
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }}
+            # END
+            - name: Amend Branch Protection Rules
+              run: |
+                  gh api --method PUT "repos/MBBluesky/${{ github.event.inputs.repo_name }}/branches/main/protection" --input - <<EOF
+                  {
+                      "enforce_admins": true,
+                      "required_status_checks": null,
+                      "restrictions": null,
+                      "required_pull_request_reviews": {
+                      "require_code_owner_reviews": true,
+                      "dismiss_stale_reviews": false,
+                      "required_approving_review_count": 0
+                      }
+                  }
+                  EOF
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }}
+            # END
+            - name: Add Collaborators & Teams
+              run: |
+                  gh api --method PUT orgs/MBBluesky/teams/code-review/repos/MBBluesky/${{ github.event.inputs.repo_name }} -f permission=push
+              env:
+                  GH_TOKEN: ${{ secrets.BSK_REPO_ACCESS }}

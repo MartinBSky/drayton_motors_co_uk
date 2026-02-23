@@ -1,0 +1,52 @@
+.slick-slide {
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.slider {
+  // occupy space of arrow icon
+
+  .carousel-control-prev,
+  .slick-prev,
+  .slider-prev,
+  .carousel-control-next,
+  .slick-next,
+  .slider-next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+}
+
+.slick-slider {
+
+  .slick-slide {
+      margin: 0 19px;
+  }
+
+  .slick-dots {
+    position: relative;
+    margin: 25px auto 1em;
+
+    li {
+
+      button {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background-color: $text-muted;
+        opacity: 1;
+      }
+
+      &.slick-active {
+
+        button {
+          background-color: $primary;
+        }
+      }
+    }
+  }
+}
