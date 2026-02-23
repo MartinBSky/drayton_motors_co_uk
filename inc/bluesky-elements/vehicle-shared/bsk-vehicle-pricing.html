@@ -1,0 +1,56 @@
+<template bsk-element="bsk-vehicle-pricing">
+    <style>
+        bsk-vehicle-pricing {
+            width: 100%;
+            padding-inline: 12px;
+        }
+
+        bsk-vehicle-pricing p {
+            flex: 1 0 0;
+        }
+
+        @media (max-width: 767px) {
+
+            bsk-vehicle-pricing .was-save-monthly,
+            bsk-vehicle-pricing .was-save {
+                flex: 0 0 auto;
+                width: 100%;
+                margin-top: var(--bsk-spacer-3);
+                padding-top: var(--bsk-spacer-3) !important;
+                border-left: none !important;
+                border-top: 1px solid #dee2e6;
+                order: 1;
+            }
+        }
+
+        @media (min-width: 992px) and (max-width: 1399px) {
+            bsk-vehicle-pricing .was-save-monthly {
+                flex: 0 0 auto;
+                width: 100%;
+                margin-top: var(--bsk-spacer-3);
+                padding-top: var(--bsk-spacer-3) !important;
+                border-left: none !important;
+                border-top: 1px solid #dee2e6;
+                order: 1;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)"
+        class="d-flex justify-content-around flex-wrap my-3 fs-6">
+        <p class="flex-c-col mb-0 p-2 gap-1">
+            <span>Price</span>
+            <span class="fw-bolder fs-5">£{{price}} <span>{{vat}}</span></span>
+        </p>
+        <p v-if="was"
+            class="flex-c-col mb-0 p-2 gap-1 border-start"
+            :class="monthly ? 'was-save-monthly' : 'was-save' ">
+            <span>Was / Save</span>
+            <span class="fw-bolder fs-5"><span class="text-decoration-line-through">£{{was}}</span> / <span class="text-danger">£{{save}}</span></span>
+        </p>
+        <p v-if="monthly"
+            class="flex-c-col mb-0 p-2 gap-1 border-start">
+            <span>Monthly</span>
+            <span class="fw-bolder fs-5">£{{monthly}}</span>
+        </p>
+    </div>
+</template>
