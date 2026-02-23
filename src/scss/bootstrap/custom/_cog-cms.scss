@@ -1,0 +1,200 @@
+@use "sass:map";
+
+._vm_btn {
+    @extend .btn;
+
+    &--link {
+        @extend .btn-link;
+    }
+
+    @each $color, $value in $theme-colors {
+        &--#{$color} {
+            @extend .btn-#{$color};
+        }
+        &--outline--#{$color} {
+            @extend .btn-outline-#{$color};
+        }
+    }
+}
+
+.tl-grid-call-to-action-box {
+	@extend .p-5;
+	@extend .mb-4;
+	@extend .bg-light;
+	@extend .rounded-3;
+
+	h2 {
+		@extend .display-5;
+		@extend .fw-bold;
+	}
+
+    p {
+        @extend .fs-6;
+        @extend .mb-0;
+        line-height: 180%;
+        @media only screen and (min-width: 992px) {
+            width: 75%;
+        }
+    }
+
+	button {
+		@extend .btn-lg;
+	}
+}
+
+/* Content panel */
+.content-panel {
+    &__img-left,
+    &__img-right {
+        @extend .card;
+
+        h2 {
+            @extend .h3;
+        }
+
+        p {
+            line-height: 180%;
+        }
+
+        @include media-breakpoint-up(md) {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        img {
+            max-width: 100%;
+            @extend .img-fluid;
+            @extend .rounded-start;
+        }
+    }
+}
+
+.tl-grid {
+    &-img {
+        height: 100% !important;
+        object-fit: cover;
+
+        &-block-aside,
+        &-block {
+            -ms-flex: 0 0 100%;
+            flex: 0 0 100%;
+            max-width: 100%;
+
+            @media (min-width: 992px) {
+                -ms-flex: 0 0 50%;
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+
+        &-block-aside {
+            justify-content: center;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 1.5rem;
+            @media only screen and (min-width: 576px) and (max-width: 991px) {
+                padding: 2rem 3rem;
+            }
+            @media only screen and (min-width: 992px) {
+                padding: 2.5rem 5rem;
+            }
+        }
+
+        &-block-aside {
+            @extend .card-body;
+
+            p {
+                @extend .card-text;
+            }
+        }
+    }
+}
+
+.full-image {
+	@extend .img-fluid;
+}
+
+.advanced__textarea{
+	table {
+		@extend .table;
+	}
+}
+
+
+
+// Inline image wrap
+
+.col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 1.5rem;
+}
+
+.col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video) .inline-block {
+    width: 100%;
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 1rem;
+    div {
+        height: 100%;
+    }
+
+    img {
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video) > :not(.inline-block) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video)
+    > :not(.inline-block):nth-child(2) {
+    grid-row: 2;
+}
+
+.col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video)
+    > :not(.inline-block):nth-child(3) {
+    grid-row: 3;
+}
+
+@media only screen and (min-width: 768px) {
+    .col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video) {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto auto;
+    }
+
+    .col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video) .inline-block {
+        grid-row: 1 / all;
+    }
+
+    .col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video) > :not(.inline-block) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video)
+        > :not(.inline-block):nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .col-md-12 :is(.wrapped-inline-image, .wrapped-inline-video)
+        > :not(.inline-block):nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+// image tweaks
+.column:not(.col-md-12) .image-with-accreditation-wrapper img {
+    height: 100% !important;
+    object-fit: cover;
+}
+

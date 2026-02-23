@@ -1,0 +1,14 @@
+<template bsk-element="bsk-read-more">
+    <style>
+        read-more {
+            cursor: pointer;
+        }
+        read-more .showing svg {
+          transform: rotate(180deg);
+        }
+      </style>
+    <div @click="triggerToggle" class="flex-c d-lg-none" :class="[{'showing' : showFullText}, extraClass ]">
+        <u>Read more</u>
+        <i class="ms-3 fa-regular fa-angle-down"></i>
+    </div>
+</template>

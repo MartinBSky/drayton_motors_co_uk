@@ -1,0 +1,9 @@
+<template bsk-element="bsk-header-top-socials">
+    <ul class="nav" @vue:mounted="init($el)">
+        <li v-for="(social, i) in socials" class="nav-item">
+            <a class="nav-link p-2" :class="i < 1 ?  'ps-0' : ''" :href="social.link" target="_blank">
+                <i class="fa-brands text-dark" :class="`fa-${social.name}`"></i>
+            </a>
+        </li>
+    </ul>
+</template>
