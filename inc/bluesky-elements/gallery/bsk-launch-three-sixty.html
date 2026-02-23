@@ -1,0 +1,14 @@
+<template bsk-element="bsk-launch-three-sixty">
+    <a class="btn"
+        :class="is =='buttons' ? 'btn-primary' : 'btn-blank p-0'"
+        id="360_button"
+        href="#container360"
+        data-fancybox
+        :style="{unsetStylesWhenIconsOnly}"
+        @vue:mounted="init($el)">
+        <i class="fa-regular fa-rotate"
+            :class="{'p-0 me-0 me-lg-1' : is == 'buttons'}"></i>
+        <span v-if="is =='buttons'"
+            class="d-none d-lg-inline-block">{{btnText}}</span>
+    </a>
+</template>

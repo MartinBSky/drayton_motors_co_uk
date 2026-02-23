@@ -1,0 +1,46 @@
+<template bsk-element="bsk-cap-card-modal">
+    <div @vue:mounted="init($el)"
+        class="modal fade"
+        :id="modalId"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false"
+        tabindex="-1"
+        :aria-labelledby="`${modalId}Label`"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"
+                        :id="`${modalId}Label`">
+                        {{ store.capModal.version }} Specification
+                    </h5>
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-start text-center">
+                    <h4>
+                        {{ store.capModal.make}} {{ store.capModal.model }} {{
+            store.capModal.version }}
+                    </h4>
+                    <h5>From £{{ store.capModal.price }}</h5>
+                    <slot name="spec"></slot>
+                    <!-- Conditional Rendering Of Either A Spec List Or CMS Body -->
+                    <div v-show="store.capModal.body"
+                        v-html="store.capModal.body"
+                        class="container"></div>
+                </div>
+                <div class="modal-footer">
+                    <a v-if="store.capModal.config != null"
+                        target="_blank"
+                        :href="`${ store.capModal.config }`"
+                        class="btn btn-secondary">Configure</a>
+                    <a v-if="store.capModal.contact != null"
+                        :href="`${ store.capModal.contact }`"
+                        class="btn btn-primary">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,267 @@
+// set the spacings for each section (1-col, 2-col, 3-col, 4-col, etc) added in cms-grid
+// this is only section spacing, not component spacing
+
+.grid-section > div:not([class*="bg-"]) {
+  margin: var(--bsk-section-spacer-3) auto;
+
+  @media only screen and (width >= 768px) {
+    padding: var(--bsk-spacer-0) var(--bsk-spacer-3);
+  }
+}
+
+// style the first section within the cms grid so that it doesn't have a margin-top
+// and the 2nd item when the first is the parent of a link-group
+
+.grid-section > div:first-of-type:not([class*="bg-"]),
+.grid-section > div:first-of-type.anchor-link-group ~ div:nth-of-type(2):not([class*="bg-"]) {
+  margin-top: var(--bsk-section-spacer-2);
+}
+
+// style the first section within the cms grid where its contains a link-group
+// so that it doesn't have a margin-top or margin-bottom
+
+.grid-section > div:first-of-type:has(.link-group):not([class*="bg-"]) {
+  margin: var(--bsk-section-spacer-0) auto;
+}
+
+.grid-section > div:last-of-type:not([class*="bg-"]) {
+  margin-bottom: var(--bsk-section-spacer-2);
+}
+
+// style 1 cols with only a hr dividing the sections above and below
+// brings down the margins and padding
+
+.grid-section > div:has(.container > .row > .column > div > .hr) {
+  margin: 0rem auto;
+  padding: var(--bsk-spacer-0);
+
+  // padding: var(--bsk-spacer-2) 0rem;
+
+  .hr {
+    margin: 0rem;
+  }
+}
+
+// removes the margin-bottom from last p tag.
+// in the last div of any grid section that contains an advanced textarea as the last child
+
+.grid-section > div:last-of-type .advanced__textarea:last-child p:last-of-type {
+  margin-bottom: 0rem;
+
+  // margin-bottom: var(--bsk-spacer-5);
+}
+
+.col-lg-12 .advanced__textarea:not(:last-child) p:last-of-type {
+  // margin-bottom: 0rem;
+  margin-bottom: var(--bsk-spacer-5);
+}
+
+// padding for textarea within a 2-col layout
+
+.col-lg-6:has(.advanced__textarea) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+  > div:has(> .advanced__textarea):not(div:has(> .image-with-accreditation-wrapper)) {
+    height: auto;
+
+    > :is(h2, h3, h4, h5, h6) {
+      transform: translateY(var(--bsk-spacer-3));
+    }
+
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    row-gap: var(--bsk-spacer-3);
+    padding: var(--bsk-spacer-0) var(--bsk-spacer-3);
+
+    @media only screen and (width >= 992px) {
+      padding: var(--bsk-spacer-3) var(--bsk-spacer-3);
+    }
+
+    .advanced__textarea {
+      margin-bottom: var(--bsk-spacer-4);
+
+      @media only screen and (width <= 991px) {
+        margin-bottom: var(--bsk-spacer-0);
+
+        p {
+          margin-bottom: var(--bsk-spacer-0);
+        }
+      }
+    }
+
+    ._vm_btn {
+      width: fit-content;
+    }
+  }
+}
+
+@media only screen and (width >= 992px) {
+
+  .col-lg-6 {
+
+    .image-with-accreditation-wrapper {
+      margin-bottom: 0rem;
+    }
+
+    :is(div:has(> .image-with-accreditation-wrapper), .image-with-accreditation-wrapper, div:has(> .advanced__textarea)) {
+      height: 100%;
+    }
+  }
+}
+
+// spacings for lists in textareas
+
+div:has(> .advanced__textarea) {
+
+  ul {
+    margin-top: var(--bsk-spacer-3);
+    margin-bottom: 0rem;
+
+    li {
+      margin-bottom: var(--bsk-spacer-2);
+    }
+
+    li:last-of-type {
+      margin-bottom: 0rem;
+    }
+  }
+}
+
+//3 + 4 col spotlight spacings
+
+:is(.col-lg-4, .col-lg-3):has(.image-with-accreditation-wrapper
+    ~ :is(.advanced__textarea, h2, h3, h4, h5, h6)
+    ~ ._vm_btn) {
+  text-align: center;
+
+  @media only screen and (width <= 991px) {
+    margin-bottom: var(--bsk-spacer-4);
+  }
+
+  .advanced__textarea {
+    padding: 0rem var(--bsk-spacer-3);
+    margin-bottom: var(--bsk-spacer-3);
+  }
+
+  h3 {
+    margin-bottom: var(--bsk-spacer-2);
+  }
+
+  a.tl-grid-button._vm_btn._vm_btn--primary {
+    margin-bottom: var(--bsk-spacer-3);
+  }
+}
+
+.lead-copy .col-lg-12 .advanced__textarea p:last-child {
+  margin-bottom: 0rem;
+}
+
+//
+
+.spotlight {
+  height: auto !important;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-row-gap: 1rem;
+  text-align: center;
+}
+
+.spotlight .image-with-accreditation-wrapper,
+.spotlight .image-with-accreditation-wrapper img {
+  height: auto !important;
+}
+
+.spotlight .c:empty {
+  display: none;
+}
+
+.spotlight ._vm_btn {
+  width: fit-content;
+  margin: auto;
+}
+
+div:not(.reorder) > .container {
+
+  :is(.col-lg-6, .col-lg-4, .col-lg-3):not(div:last-of-type) {
+
+    @media only screen and (width <= 991px) {
+      margin-bottom: var(--bsk-section-spacer-2) !important;
+    }
+  }
+}
+
+div.reorder > .container {
+
+  :is(.col-lg-6, .col-lg-4, .col-lg-3):not(div:first-of-type) {
+
+    @media only screen and (width <= 991px) {
+      margin-bottom: var(--bsk-section-spacer-2) !important;
+    }
+  }
+}
+
+// Spacing on images : START
+
+.image-with-accreditation-wrapper {
+  margin-bottom: var(--bsk-spacer-3);
+}
+
+// full width image with accreditation
+
+.col-lg-12 > div {
+
+  .image-with-accreditation-wrapper:has(.full-image) {
+    margin-bottom: var(--bsk-spacer-0);
+  }
+}
+
+// spacing on images within mult-col grid layouts
+
+.col-lg-6 {
+
+  .image-with-accreditation-wrapper {
+
+    img {
+      height: 100% !important;
+      object-fit: cover;
+    }
+  }
+
+  div:last-of-type > .image-with-accreditation-wrapper {
+    margin-bottom: var(--bsk-section-spacer-0);
+  }
+}
+
+:is(.col-lg-3, .col-lg-4) {
+
+  .image-with-accreditation-wrapper {
+
+    @media only screen and (width <= 991px) {
+      margin-bottom: var(--bsk-spacer-5);
+    }
+  }
+}
+
+// Spacing on images : END
+
+//
+
+.tl-grid-img-block:has(+ .tl-grid-img-block-aside + .c),
+.tl-grid-img-block-aside:has(+ .tl-grid-img-block + .c) {
+  margin-bottom: 2rem;
+}
+
+
+// Spacings for containers with bg colours
+
+.grid-section > div:is([class*="bg-"]) {
+  margin: var(--bsk-section-spacer-0) auto;
+  padding: var(--bsk-section-spacer-3) var(--bsk-spacer-1);
+
+  @media only screen and (width >= 768px) {
+    padding: var(--bsk-section-spacer-3) var(--bsk-spacer-3);
+  }
+}
