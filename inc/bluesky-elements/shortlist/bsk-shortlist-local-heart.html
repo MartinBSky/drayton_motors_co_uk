@@ -1,0 +1,34 @@
+<template bsk-element="bsk-shortlist-local-heart">
+    <style>
+        bsk-shortlist-local-heart path {
+            fill: var(--bs-primary);
+        }
+        .local-heart[data-select-msg]:after {
+            font-size: 1rem;
+        }
+
+        .local-heart[data-select-msg="select"]:after {
+            content: "please select me";
+        }
+
+        .local-heart[data-select-msg="selected"]:after {
+            content: "you have selected me!";
+        }
+    </style>
+    <span
+        v-cloak
+        ref="props.data.url"
+        style="cursor: pointer"
+        class="local-heart"
+        :class="[childClass, addedToList === false ? 'gtm-track--garage_add' : 'gtm-track--garage_remove']"
+        :data-select-msg="addedToList === false ? 'select' : 'selected'"
+        @vue:mounted="init($el)"
+        @click.prevent="toggleShortlist($el)">
+        <span v-if="!addedToList">
+            <i class="fa-regular fa-heart"></i>
+        </span>
+        <span v-else>
+            <i class="fa-solid fa-heart"></i>
+        </span>
+    </span>
+</template>

@@ -1,0 +1,86 @@
+<template bsk-element="bsk-shortlist-vehicles">
+    <style>
+        bsk-shortlist-vehicles [id*="car_"] {
+            transition: var(--rm-delay-time);
+        }
+    </style>
+    <!-- Short List Cars : START -->
+      <div v-if="store.sl.count !== 0" v-cloak class="row" :style="`--rm-delay-time: ${rmDelayTime}ms;`"  @vue:mounted="init($el)">
+        <div v-for="(car, index) in store.sl.cars" class="col-12 col-md-6 col-xl-4 list-col-12 mb-5 grid-item" :id="`car_${car.stockID}`">
+          <article class="card text-center">
+            <a :href="car.url" class="gtm-track--repeater_image card-head"
+              title="~ Audi A3 (kw13zhc) | £6,500"
+              :data-vehicle_regyear="car.reg"
+              :data-vehicle_manufacturer="car.manufacturer"
+              :data-vehicle_model="car.model"
+              :data-vehicle_version="car.version"
+              :data-vehicle_price="car.price"
+              :data-vehicle_stockid="car.stockId"
+              :data-item_index="index"
+              data-link_identifier="list image"
+              data-item_description="Car Thumbnail">
+              <img :src="car.image" width="300" :alt="`${car.manufacturer} ${car.model} ${car.version}`" class="card-img-top ls-is-cached lazyloaded">
+            </a>
+            <div class="card-body">
+              <h3 class="card-title fs-6">
+                <a :href="car.url" class="text-muted text-decoration-none gtm-track--repeater_heading">
+                  <span class="small fw-bold d-block">{{car.manufacturer}}</span>
+                  <span>{{car.model}}</span>
+                  <span>version</span>
+                </a>
+              </h3>
+
+              <span @click.prevent="hideThenRemoveFromList($el, car)">
+                <i class="fa-sharp fa-regular fa-trash"></i>
+              </span>
+
+              <table class="d-flex mb-5">
+                <tbody class="w-100">
+                  <tr class="d-flex justify-content-between">
+                    <th>Price</th>
+                    <td>{{car.price}}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="d-flex mb-2">
+                <tbody class="w-100">
+                  <tr class="d-flex justify-content-between">
+                    <th>Color</th>
+                    <td>{{car.colour}}</td>
+                  </tr>
+                  <tr class="d-flex justify-content-between">
+                    <th>Mileage</th>
+                    <td>{{car.mileage}} miles</td>
+                  </tr>
+                  <tr class="d-flex justify-content-between">
+                    <th>Fuel</th>
+                    <td>{{car.fuelType}}</td>
+                  </tr>
+                  <tr class="d-flex justify-content-between">
+                  </tr>
+                  <tr class="d-flex justify-content-between">
+                    <th>Transmission</th>
+                    <td>{{car.transmission}}</td>
+                  </tr>
+                  <tr class="d-flex justify-content-between">
+                    <th>Reg Year</th>
+                    <td>{{car.reg}}</td>
+                  </tr>
+                  <tr class="d-flex justify-content-between">
+                    <th>Location</th>
+                    <td>
+                      <a href="/find-us/boilerplate/8685/DealershipDetails.aspx">Boilerplate</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <a :href="car.url"
+                class="d-flex justify-content-center btn btn-outline-primary btn-block gtm-track--repeater_button">
+                View car details
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    <!-- Short List Cars : END -->
+</template>

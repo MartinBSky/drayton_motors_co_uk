@@ -1,0 +1,14 @@
+<template bsk-element="bsk-shortlist-no-vehicles">
+    <style>
+        bsk-shortlist-vehicles [id*="car_"] {
+            transition: var(--rm-delay-time);
+        }
+    </style>
+
+    <!-- Short List Cars : START -->
+      <!-- No Items -->
+      <div v-if="store.sl.count === 0">
+        <p class="lead pt-5">Add some items to your shortlist</p>
+      </div>
+
+</template>
