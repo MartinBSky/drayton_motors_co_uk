@@ -1,0 +1,11 @@
+<template bsk-element="bsk-enquiry-cta">
+    <style>
+    </style>
+    <a :href="href"
+        :class="cssClass"
+        :data-page-tags="pageTags"
+        :data-page-interest="pageInterest"
+        @vue:mounted="init($el)">
+        {{btnText}}
+    </a>
+</template>

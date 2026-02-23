@@ -1,0 +1,211 @@
+// Define variables for panel width and background colors
+$panel-width: 33.33vw;
+$panel-one-bg: var(--bs-white);
+$panel-two-bg: var(--bs-gray-200);
+$panel-three-bg: var(--bs-gray-400);
+
+// Main navigation container and its internal elements
+
+#main-navigation {
+    // Scroll behavior for the navigation panel
+    overflow: scroll;
+    width: 100%;
+    border: none;
+
+    // Styles for dropdowns inside the navigation
+
+    .dropdown-menu > li:hover > .dropdown-submenu {
+        display: block;
+    } 
+
+    // Close button adjustments for small screens
+
+    .btn-close {
+        position: absolute;
+        width: 1rem;
+        height: 1rem;
+        opacity: 1;
+        left: auto;
+        top: 2.55rem !important;
+        right: 1.75rem !important;
+    }
+
+    // Styles for nav links, including dropdown behavior
+
+    .nav-link, .dropdown-item {
+        position: relative;
+        text-transform: uppercase;
+        padding: var(--bsk-spacer-2) var(--bsk-spacer-3);
+        transition: 500ms;
+        font-weight: 600;
+
+        // Dropdown toggle arrow when the dropdown is not open
+
+        &.dropdown-toggle::after{
+            content: "";
+            display: block;
+            position: absolute;
+            right: 1rem;
+            top: .5rem;
+            width: 1rem;
+            height: 1rem;
+            border: none;
+            border-top: 2px solid #000;
+            border-right: 2px solid #000;
+            transition: 500ms;
+            transform: rotate(135deg);
+            margin: 0;;
+        }
+
+        // Dropdown toggle arrow when the dropdown is open
+
+        &.dropdown-toggle.show::after {
+            transform: rotate(45deg);
+        }
+    }
+
+    // Dropdown item styling (includes active states and hover behavior)
+
+    .dropdown-item, .dropdown-item.dropdown-toggle {
+        position: relative;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        color: #000;
+        white-space: normal;
+
+        // Active state for dropdown item
+
+        &.show {
+            background-color: $panel-three-bg;
+        }
+    }
+
+    // Hover state for nav links and dropdown items
+
+    .nav-link:hover, .dropdown-item:hover {
+        background: var(--bs-primary);
+        color: #fff;
+    }    
+
+    // Active state for dropdown menu when toggled
+
+    .nav-link.dropdown-toggle.show,  .nav-link.dropdown-toggle.show:hover, .dropdown-item.dropdown-toggle.show:hover {
+        background: $panel-two-bg;
+        color: #000;
+    }
+
+    // Main dropdown menu container (static position and no border)
+
+    .dropdown-menu {
+        position: fixed !important;
+        transform: none !important;
+        border: none;
+        border-radius: 0;
+        top: 0;
+        padding: 1rem;
+        display: block;
+        height: 100vh;
+        width: 100%;
+        left: -100vw;        
+        background: $panel-two-bg;
+
+        .dropdown-menu.show {
+            background: $panel-three-bg;
+
+            li {
+                padding-left: 0;
+            }
+        }       
+    }
+
+    // Style for the last child dropdown menu (overflow handling)
+
+    .nav-item:last-child .dropdown-menu.show {
+        overflow: auto;
+    }
+}
+
+// Styles for larger screens (XL and up)
+
+@include media-breakpoint-up(xl) {
+    // Adjust styles for main navigation when screen is large
+
+    #main-navigation {
+        overflow: inherit;        
+        width: $panel-width;
+
+        // Adjust dropdown menu positioning and appearance for large screens
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 0;
+            left: -$panel-width !important;
+            height: 100vh;
+            width: $panel-width;
+
+            // Adjust styles when dropdown menu is shown
+
+            &.show {
+                left: $panel-width !important;
+            }
+
+            // Style for when the dropdown is open and showing
+
+            .dropdown-menu.show {
+                left: calc(#{$panel-width} * 2) !important;
+                display: block;
+            }
+        }
+    }
+}
+
+// Styles for smaller screens (SM and down)
+
+@include media-breakpoint-down(sm) {
+    // Adjust styles for navigation when screen is small
+
+    #main-navigation {
+        max-height: 100vh;
+        overflow: auto;
+
+        // Navbar link and dropdown styles for small screens
+
+        .navbar-nav {
+            padding-bottom: 4rem;
+        }
+    }
+}
+
+// Styles for slide in from right
+
+@include media-breakpoint-up(xl) {
+
+    #main-navigation.offcanvas-end {
+
+        .dropdown-menu {
+            left: auto!important;
+            right: -$panel-width !important;
+
+            &.show {
+                left: auto!important;
+                right: $panel-width !important;
+            }
+
+            .dropdown-menu.show {
+                left: auto!important;
+                right: calc(#{$panel-width} * 2)!important;
+            }
+        }
+
+        .nav-link, .dropdown-item {
+
+            &.dropdown-toggle::after{
+                transform: rotate(225deg);
+            }
+
+            &.dropdown-toggle.show::after{
+                right: 3rem;
+            }
+        }
+    }
+}
