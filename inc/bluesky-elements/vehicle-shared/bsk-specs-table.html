@@ -1,0 +1,29 @@
+<template bsk-element="bsk-specs-table">
+  <style>
+    bsk-specs-table tr {
+      display: flex;
+      text-align: left;
+    }
+    bsk-specs-table th {
+      width: 80%;
+    }
+
+    bsk-specs-table td {
+      width: 20%;
+      min-width: fit-content;
+    }
+  </style>
+  <table
+    class="table"
+    :class="tableClass"
+    @vue:mounted="init($el)">
+    <tbody
+      class="row row-cols-1"
+      :class="rowCols">
+      <tr v-for="(value, key) in specsObj">
+        <th scope="row">{{key.trim()}}</th>
+        <td class="text-end">{{value.trim()}}</td>
+      </tr>
+    </tbody>
+  </table>
+</template>

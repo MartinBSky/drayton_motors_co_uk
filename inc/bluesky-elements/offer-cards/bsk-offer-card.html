@@ -1,0 +1,45 @@
+<template bsk-element="bsk-offer-card">
+  <div class="card col px-0">
+    <a
+      v-if="is != 'btn-link'"
+      :href="offerUrl"
+      class="text-decoration-none text-dark">
+      <img
+        :src="imgSrc"
+        class="card-img-top"
+        :alt="title" />
+      <div class="card-body text-center flex-c-col gap-3">
+        <h5 class="mb-0">{{title}}</h5>
+        <p
+          class="card-text mx-auto mb-0"
+          style="width: fit-content; max-width: 32ch">
+          {{offerText}}
+        </p>
+        <p class="mb-0">Starting at <b>{{offerPrice}}</b></p>
+      </div>
+    </a>
+
+    <div v-else>
+      <a :href="offerUrl">
+        <img
+          :src="imgSrc"
+          class="card-img-top"
+          :alt="title" />
+      </a>
+      <div class="card-body text-center flex-c-col gap-3">
+        <h5 class="mb-0">{{title}}</h5>
+        <p
+          class="card-text mx-auto mb-0"
+          style="width: fit-content; max-width: 32ch">
+          {{offerText}}
+        </p>
+        <p class="mb-0">Starting at <b>{{offerPrice}}</b></p>
+        <a
+          :href="offerUrl"
+          class="btn btn-blank text-decoration-underline fw-bold p-0"
+          >{{buttonText || 'View Details'}}</a
+        >
+      </div>
+    </div>
+  </div>
+</template>

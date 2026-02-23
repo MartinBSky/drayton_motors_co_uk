@@ -1,0 +1,14 @@
+name: Manage robots.txt deployment
+
+on:
+    workflow_dispatch:
+    # push:
+    #     branches:
+    #         - dev
+    #         - uat
+    #         - main
+
+jobs:
+    call_reusable:
+        uses: MBBluesky/shared-workflows/.github/workflows/robots-main.yml@main
+        secrets: inherit
