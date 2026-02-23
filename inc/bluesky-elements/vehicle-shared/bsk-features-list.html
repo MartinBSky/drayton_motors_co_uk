@@ -1,0 +1,16 @@
+<template bsk-element="bsk-features-list">
+  <ul
+    class="list-unstyled row"
+    :class="rowCols"
+    @vue:mounted="init($el)">
+    <li
+      v-for="feature in features.split(',')"
+      class="mb-1">
+      <span v-show="feature != ''">
+        <i
+          class="text-primary me-1"
+          :class="faIcon"></i> </span
+      >{{feature.trim()}}
+    </li>
+  </ul>
+</template>

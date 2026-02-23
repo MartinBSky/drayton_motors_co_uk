@@ -1,0 +1,277 @@
+body {
+    margin: 0;
+    padding: 0;
+    font: normal 15px/28px Arial, Helvetica, sans-serif;
+    color: #000;
+}
+
+#qrcode {
+    float: right;
+}
+
+a {
+    color: #1d91f7;
+}
+
+hr {
+    height: 2px;
+    margin: 0 0 10px 0;
+    background: #88807d;
+    display: block;
+    border: none;
+    overflow: hidden;
+}
+
+img {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+p {
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+.clear {
+    clear: both;
+    visibility: hidden;
+}
+
+#header {
+    margin-bottom: 10px;
+
+    .telephone-top {
+        float: right;
+        padding: 15px 15px 0 0;
+        font: bold 24px/24px Arial, Helvetica, sans-serif !important;
+
+        a {
+            text-decoration: none;
+        }
+    }
+
+    .logo {
+        padding: 20px 0 0 0;
+        display: inline-block;
+
+        img {
+            max-width: 400px;
+            height: auto;
+        }
+    }
+}
+
+#printable-content {
+    background: #fff;
+    margin: 0 50px;
+    padding: 0;
+}
+
+#main {
+    width: 100%;
+    float: left;
+    margin: 0;
+    padding: 0;
+
+    .title {
+        margin: 0;
+        padding: 0;
+        color: #060504;
+        font-size: 28px;
+        line-height: 32px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .sub-title {
+        margin: 0;
+        padding: 0;
+        color: #060504;
+        font-size: 24px;
+        line-height: 22px;
+        text-transform: uppercase;
+    }
+
+    .small-print {
+        color: #999;
+        font-size: 11px;
+        line-height: 16px;
+        margin-top: 15px;
+    }
+
+    .notes {
+        margin: 15px 0 0 0;
+    }
+}
+
+.vehicle-image {
+    margin: 0;
+    width: 694px;
+    float: left;
+    clear: both;
+
+    img,
+    .vehicle-thumbs img {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 5px;
+    }
+}
+
+.vehicle-thumbs {
+    float: right;
+    width: 229px;
+    height: auto;
+    display: block;
+
+    img {
+        border-left: 3px solid #fff !important;
+        border-top: 3px solid #fff !important;
+
+        &#Images_2 {
+            border-top: none !important;
+        }
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0px;
+    font-size: 13px;
+    line-height: 13px;
+
+    td,
+    th {
+        list-style-type: none;
+        padding: 13px 15px;
+        border: none;
+        text-align: left;
+        width: 30%;
+        margin: 0;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    th {
+        width: 20%;
+        font-weight: normal;
+    }
+
+    tr {
+        border-bottom: 1px solid #c9c9c9;
+
+        &:last-of-type {
+            border: none;
+        }
+    }
+}
+
+.key-info {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+
+    td {
+        text-align: center;
+        padding: 0;
+        margin: 0;
+        color: #060504;
+        font-weight: bold;
+        font-size: 25px;
+        line-height: 25px;
+        -webkit-print-color-adjust: exact;
+        width: 33.3333%;
+    }
+}
+
+.key-spec {
+    margin: 30px 0 0 0;
+    padding: 0 0 0 10px;
+
+    li {
+        width: 25%;
+        float: left;
+        list-style: none;
+        margin-bottom: 30px;
+
+        img {
+            float: left;
+            margin-right: 20px;
+        }
+
+        p {
+            color: #333;
+            margin-bottom: 5px;
+            display: inline;
+        }
+
+        h6 {
+            margin-bottom: 0px;
+            line-height: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline;
+        }
+    }
+}
+
+.full-spec {
+    margin: 30px 0;
+    padding-left: 20px;
+
+    li {
+        list-style-type: square;
+        margin: 0;
+        padding: 0 15px 0 5px;
+        float: left;
+        width: 33.3333%;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+}
+
+.widget {
+    border: 1px solid #333;
+    margin: 0;
+    font-weight: 600;
+
+    &.filled-in {
+        background-color: #f6f4f3;
+        border-color: #fbfaf9;
+        color: #060504;
+        padding: 15px 20px;
+        border-radius: 5px;
+    }
+}
+
+@mixin margin-vertical($value) {
+    margin-top: $value !important;
+    margin-bottom: $value !important;
+}
+
+.margin-top-10 {
+    margin-top: 10px !important;
+}
+
+.margin-bottom-10 {
+    @include margin-vertical(10px);
+}
+
+.margin-top-20 {
+    margin-top: 20px !important;
+}
+
+.margin-bottom-20 {
+    @include margin-vertical(20px);
+}
+
+.margin-top-30 {
+    margin-top: 30px !important;
+}
+
+.margin-bottom-30 {
+    @include margin-vertical(30px);
+}

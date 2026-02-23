@@ -1,0 +1,1576 @@
+<template bsk-element="bsk-shortlist2" > 
+
+    <style>
+
+        :root {
+            --sl-primary: var(--shortlist-primary);
+            --sl-secondary: var(--shortlist-secondary);
+        }
+        bsk-shortlist2 .btn-link {
+            color: var(--shortlist-primary);
+        }
+        bsk-shortlist2 .btn-primary {
+            background-color: var(--sl-primary);
+            border-color: var(--sl-primary);
+        }
+        bsk-shortlist2 .btn-outline-primary {
+            color: var(--sl-primary);
+            border-color: var(--sl-primary);
+        }
+        bsk-shortlist2 .btn-outline-primary:hover {
+            background-color: var(--sl-primary);
+            border-color: var(--sl-primary);
+        }
+
+        bsk-shortlist2 .btn-secondary {
+            background-color: var(--sl-secondary);
+            border-color: var(--sl-secondary);
+        }
+        bsk-shortlist2 .btn-outline-secondary {
+            color: var(--sl-secondary);
+            border-color: var(--sl-secondary);
+        }
+        bsk-shortlist2 .btn-outline-secondary:hover {
+            background-color: var(--sl-secondary);
+            border-color: var(--sl-secondary);
+        }
+
+        bsk-shortlist2 .btn-outline-primary svg, bsk-shortlist2 .btn-outline-secondary svg {
+            fill: var(--sl-primary);
+        }
+        bsk-shortlist2 .btn-outline-primary:hover svg, bsk-shortlist2 .btn-outline-secondary:hover svg {
+            fill: #fff;
+        }
+
+        bsk-shortlist2 a:not(.btn) {
+            color: var(--sl-primary);
+            text-decoration: none;
+        }
+        bsk-shortlist2 a:not(.btn):hover {
+            text-decoration: underline;
+        }        
+
+
+        bsk-shortlist2 .bsktooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        bsk-shortlist2 .bsktooltip .bsktooltiptext {
+            visibility: hidden;
+            width: clamp(100px, 50vw, 150px);
+            background-color: #ccc;
+            color: #222;
+            text-align: center;
+            font-size: 14px;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            user-select: none;
+        }
+
+        bsk-shortlist2 .bsktooltip .bsktooltiptext::after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent #ccc transparent;
+            
+        }
+
+        bsk-shortlist2 .bsktooltip:hover .bsktooltiptext {
+            visibility: visible;
+            pointer-events: all;
+        }
+
+        bsk-shortlist2 .shortlist-table .shortlist-heading .sort-button_container {
+            display: grid;
+            grid-template-columns: auto auto;
+            place-content: start;
+            place-items: center;
+            gap: 10px;
+        }
+
+        
+        bsk-shortlist2 .shortlist-table .shortlist-heading .sort-button {
+            display: flex;
+            flex-direction: column;
+        }
+
+        bsk-shortlist2 .shortlist-table .shortlist-heading .sort-button button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-heading .sort-button button svg {
+            fill: var(--sl-primary);
+        }
+
+        bsk-shortlist2 .shortlist-table {
+            display: table;
+            overflow-x: auto;
+            width: 100%;
+            background-color: #fff;
+            margin-bottom: 2rem;
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-heading, bsk-shortlist2 .shortlist-table .shortlist-content {
+            display: table-row;
+        }
+
+        bsk-shortlist2 .shortlist-table .shortlist-heading .shortlist-heading__item, bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item {
+            display: table-cell;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #ccc;
+            vertical-align: middle;
+            max-width: 150px; 
+            white-space: nowrap;        
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-heading .shortlist-heading__item {
+            font-size: 0.8rem;
+            padding: 1rem;
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item {
+            color: #888;  
+            border-right: 1px solid #ccc;
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item:has(.clamp) {
+            white-space: normal;
+        }
+
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item.grab {
+            cursor: grab;
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item.grab .shortlist-content_item-grab {
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item.grab img {
+            pointer-events: none;
+            max-width: 200px;
+        }
+
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item:last-child {
+           border-right: none; 
+        }
+        bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item strong {
+            color: #222;
+        }
+
+        bsk-shortlist2 .dragging {
+            opacity: 0.5;
+            background-color: lightblue;
+        }
+   
+        bsk-shortlist2 .dragover {
+            opacity: 0.5;
+            background-color: rgb(242, 125, 0);
+        }
+
+        bsk-shortlist2 .clamp {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        bsk-shortlist2 .over-top {
+            -webkit-box-shadow: inset 0px 15px 10px -5px rgba(0,48,204,0.5);
+            -moz-box-shadow: inset 0px 15px 10px -5px rgba(0,48,204,0.5);
+            box-shadow: inset 0px 15px 10px -5px rgba(0,48,204,0.5);
+        }
+        bsk-shortlist2 .over-bottom {
+            -webkit-box-shadow: inset 0px -15px 10px -5px rgba(0,48,204,0.5);
+            -moz-box-shadow: inset 0px -15px 10px -5px rgba(0,48,204,0.5);
+            box-shadow: inset 0px -15px 10px -5px rgba(0,48,204,0.5);
+        }
+
+        bsk-shortlist2 .preview svg {
+            fill: var(--bs-dark);
+        }
+        bsk-shortlist2 .remove svg {
+            fill: var(--bs-danger);
+        }
+        /* Shortlist Dialog General - Start */
+        bsk-shortlist2 dialog {
+            background-color: transparent;
+            border: none;
+            overflow-y: auto;
+        }
+        bsk-shortlist2 dialog .dialog-close {
+            appearance: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+        }
+        bsk-shortlist2 dialog .dialog-close span {
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            height: 1px;
+            overflow: hidden;
+            position: absolute;
+            white-space: nowrap;
+            width: 1px;
+        }
+
+        bsk-shortlist2 dialog .dialog-container {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            width: min(80vw, 60rem);
+        }
+        bsk-shortlist2 dialog::backdrop {
+            background: rgba(0, 0, 0, 0.25);
+        }
+        bsk-shortlist2 dialog .dialog-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row;
+            gap: 1rem;
+            padding-top: 1rem;
+        }
+        bsk-shortlist2 dialog .dialog-nav__count {
+            color: #fff;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            user-select: none;
+        }
+        bsk-shortlist2 dialog .dialog-nav__button {
+            appearance: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background-color: var(--sl-primary);
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        bsk-shortlist2 dialog .dialog-nav__button:disabled {
+            opacity: 0.5;
+        }
+        /* Shortlist Dialog General - End */
+        /* Shortlist Preview - Start */
+
+        bsk-shortlist2 dialog .preview-image {
+            grid-area: PImage;
+        }
+        bsk-shortlist2 dialog .preview-content {
+            grid-area: PContent;
+            padding: 1rem;
+        }
+        bsk-shortlist2 dialog .preview-close {
+            grid-area: PClose;
+            position: absolute;
+            right: 0;
+            padding: 0.5rem 0.75rem;
+        }
+
+        bsk-shortlist2 dialog .preview {
+            position: relative;
+            display: grid;
+            gap: 1rem;
+            row-gap: 0;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr;
+            grid-template-areas: "PClose" "PImage" "PContent";
+        }
+
+        @media (min-width: 768px) {
+            bsk-shortlist2 dialog .preview {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto 1fr;
+                grid-template-areas: "PImage PClose" "PImage PContent";
+            }
+            bsk-shortlist2 dialog .preview-close {
+                position: relative;
+            }
+            bsk-shortlist2 dialog .preview-content {
+                padding: 0;
+            }
+        }
+
+        bsk-shortlist2 dialog .preview .sm-txt {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        bsk-shortlist2 dialog .preview .preview-content .preview-content__price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        bsk-shortlist2 dialog .preview .preview-content .preview-content__spec {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        bsk-shortlist2 dialog .preview .preview-content .preview-content__spec > div {
+            position: relative;
+            vertical-align: middle;
+        }
+        bsk-shortlist2 dialog .preview .preview-content .preview-content__spec > div:not(:last-child) {
+            border-right: 1px solid;
+            padding-right: 0.5rem;
+        }
+
+        bsk-shortlist2 dialog .preview .preview-content .preview-content__button {
+            background-color: var(--sl-primary);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            display: inline-block;
+            user-select: none;
+        }
+
+        /* Shortlist Preview - End */
+
+        bsk-shortlist2 dialog .share {
+            padding: 1rem;
+        }
+
+        bsk-shortlist2 .shortlist-podium {
+            background-color: #fff;
+            padding-block: 3rem;
+            margin-block: 3rem;
+        }
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: start;
+            padding-block: 1rem;
+            background-color: #fff;
+            flex-wrap: wrap;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: center;
+            background-color: #efefef;
+            flex-basis: 20rem;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body {
+            padding: 0rem 1rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__title-sub-title {
+            margin-bottom: 0;
+            color: #666;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__spec {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__spec div {
+            position: relative;
+            color: #666;
+            padding-right: 1rem;
+        }
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__spec div:after {
+            background-color: #666;
+            content: '';
+            display: block;
+            height: 1rem;
+            width: 1px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 0;
+        }
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__spec div:last-child::after {
+            display: none;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__price {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-body .shortlist-podium_item-body__price .shortlist-podium_item-body__price__item {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (min-width: 1100px) {
+            bsk-shortlist2 .shortlist-podium .shortlist-podium_item.gold {
+                order: 2;
+            }
+            bsk-shortlist2 .shortlist-podium .shortlist-podium_item.silver {
+                order: 1;
+                margin-top: 4rem;
+            }
+            bsk-shortlist2 .shortlist-podium .shortlist-podium_item.bronze {
+                order: 3;
+                margin-top: 4rem;
+            }
+        }   
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-badge {
+            margin-top: -3rem;
+            margin-inline: auto;
+            border-radius: 50%;
+            padding: 0.5rem;
+            width: 4rem;
+            height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        @media (min-width: 576px) {
+            bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-badge {
+                width: 5rem;
+                height: 5rem;
+            }
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-badge svg {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+
+        @media (min-width: 576px) {
+            bsk-shortlist2 .shortlist-podium .shortlist-podium_item .shortlist-podium_item-badge svg {
+                width: 3rem;
+                height: 3rem;
+            } 
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item.gold .shortlist-podium_item-badge svg, 
+        bsk-shortlist2 .podium-toggle .podium-toggle__label.gold svg,
+        bsk-shortlist2 .podium-toggle .podium-toggle__button.gold svg {
+            fill: #F8C660;
+        }
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item.silver .shortlist-podium_item-badge svg, 
+        bsk-shortlist2 .podium-toggle .podium-toggle__label.silver svg,
+        bsk-shortlist2 .podium-toggle .podium-toggle__button.silver svg {
+            fill: #A0A0A0;
+        }
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item.bronze .shortlist-podium_item-badge svg, 
+        bsk-shortlist2 .podium-toggle .podium-toggle__label.bronze svg,
+        bsk-shortlist2 .podium-toggle .podium-toggle__button.bronze svg {
+            fill: #c28719;
+        }
+
+        bsk-shortlist2 .podium-toggle {
+            position: relative;
+        }
+
+        bsk-shortlist2 .podium-toggle .podium-toggle__label {
+            cursor: pointer;
+        }
+
+        /* Table Styles - Start */
+
+            /* Grid View Styles - Start */
+            bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item.image-cell {
+                min-width: 275px; 
+            }
+            bsk-shortlist2 .shortlist-table .shortlist-content .shortlist-content_item.makemodel-cell {
+                min-width: 250px;
+            }
+
+            /* mobile */
+            
+            bsk-shortlist2 .shortlist-table.shortlist-table__mobile {
+                display: inline;
+            }
+            bsk-shortlist2 .shortlist-table.shortlist-table__mobile .shortlist-table__mobile-header {
+                position: sticky; 
+                left: 0; 
+                padding: 1rem;
+            }
+            bsk-shortlist2 .shortlist-table.shortlist-table__mobile .shortlist-table__mobile-cell {
+                min-width: 275px;
+                padding: 1rem;
+                border-right: 1px solid #ccc;
+                background-color: #fff;
+            }
+            
+            /* Grid View Styles - End */
+
+            /* List View Styles - Start */
+            bsk-shortlist2 .shortlist-table.list-view .shortlist-content .shortlist-content_item.image-cell {
+                min-width: 150px;
+            }
+            bsk-shortlist2 .shortlist-table.list-view .shortlist-content .shortlist-content_item.grab img {
+                max-width: 100px;
+            }
+            /* List View Styles - End */
+        
+
+        
+        
+        /* Table Styles - End */
+
+
+        bsk-shortlist2 .podium-toggle .dropdown-menu:after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 0px solid transparent;
+            border-bottom: 10px solid var(--bs-dark);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+        }
+
+
+        bsk-shortlist2 .action-cta:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        bsk-shortlist2 .shortlist-podium .shortlist-podium_item.gold .shortlist-podium_item-badge svg {
+            animation: jump 2s ease;
+            animation-delay: 0.5s;
+        }
+
+        bsk-shortlist2 .table-actions {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+        }
+        bsk-shortlist2 .table-actions__btn {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        bsk-shortlist2 .table-actions  .table-actions__toggle {
+            display: flex;
+            align-items: center;
+            color: #6C757D;
+            box-shadow: none;
+            opacity: 0.5;
+        }
+        bsk-shortlist2 .table-actions  .table-actions__toggle.active {
+            border: 1px solid #CED4DA;
+            background-color: #F8F8F9;
+            box-shadow: none;
+            opacity: 1;
+        }
+
+        @keyframes jump {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            45% {
+                transform: translateY(-25px) rotate(-15deg) scale(1.1);
+            }
+            50% {
+                transform: translateY(-30px) rotate(15deg) scale(1.1);
+            }
+            55% {
+                transform: translateY(-25px) rotate(-15deg) scale(1.1);
+            }
+            60% {
+                transform: translateY(-30px) rotate(15deg) scale(1.1);
+            }
+            65% {
+                transform: translateY(-25px) rotate(-15deg) scale(1.1);
+            }
+            70% {
+                transform: translateY(-30px);
+            }
+        }
+
+        bsk-shortlist2 .sidefilter {
+            height: 100dvh;
+            width: 400px; 
+            position: fixed; 
+            z-index: 1; 
+            top: 0;
+            left: 0;
+            background-color: #fff;
+            overflow-x: hidden; 
+            padding: 1rem; 
+            transform: translateX(-400px);
+            transition: all 0.5s; 
+        }
+
+        bsk-shortlist2 .sidefilter.open {
+            transform: translateX(0);
+        }
+
+        body.filter-open {
+            overflow: hidden;
+        }
+
+        bsk-shortlist2 .backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100dvw;
+            height: 100dvh;
+            background-color: rgba(0, 0, 0, 0.25);
+            z-index: 0;
+            display: none;
+            
+        }
+        body.filter-open bsk-shortlist2 .backdrop {
+            display: block;
+        }
+
+
+    </style>
+
+    <div v-if="podium" class="shortlist-podium">
+        <div :class="containerClass">
+            <div v-if="podiumData.filter(item => item.podiumPlace != '').length > 0" class="shortlist-podium_row">
+                <div 
+                    v-for="(item, index) in podiumData.filter(item => item.podiumPlace != '').slice(0, 3)" 
+                    :key="index" 
+                    class="shortlist-podium_item"
+                    :class="item.podiumPlace"
+                >
+                    <img 
+                        :src="item.image" 
+                        :alt="`${item.manufacturer} ${item.model} ${item.version}`" 
+                        width="350" 
+                        style="max-width: 100%;"
+                    >
+                    <div class="shortlist-podium_item-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M176 0L400 0c26.5 0 48.1 21.8 47.1 48.2c-.2 5.3-.4 10.6-.7 15.8L552 64c13.3 0 24 10.7 24 24c0 92.6-33.5 157-78.5 200.7c-44.3 43.1-98.3 64.8-138.2 75.8c-23.4 6.5-39.4 26-39.4 45.6c0 20.9 17 37.9 37.9 37.9l26.1 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l26.1 0c20.9 0 37.9-17 37.9-37.9c0-19.6-15.9-39.2-39.4-45.6c-39.9-11-93.9-32.7-138.1-75.8C33.5 245 0 180.6 0 88C0 74.7 10.7 64 24 64l105.6 0c-.3-5.2-.5-10.4-.7-15.8C127.9 21.8 149.5 0 176 0zM133.2 112l-84.4 0c5.1 66.3 31.1 111.2 63 142.3c22.4 21.8 48.3 37.3 73.2 48.3c-22.7-40.3-42.8-100.5-51.9-190.6zM390.8 302.6c24.9-11 50.8-26.5 73.2-48.3c32-31.1 58-76 63-142.3l-84.4 0c-9.1 90.1-29.2 150.3-51.9 190.6zM295.2 86.5c-2.9-5.9-11.4-5.9-14.3 0l-19.2 38.9c-1.2 2.4-3.4 4-6 4.4L212.7 136c-6.6 1-9.2 9-4.4 13.6l31 30.2c1.9 1.8 2.7 4.5 2.3 7.1l-7.3 42.7c-1.1 6.5 5.7 11.5 11.6 8.4L284.3 218c2.3-1.2 5.1-1.2 7.4 0l38.4 20.2c5.9 3.1 12.7-1.9 11.6-8.4L334.4 187c-.4-2.6 .4-5.2 2.3-7.1l31-30.2c4.7-4.6 2.1-12.7-4.4-13.6l-42.9-6.2c-2.6-.4-4.9-2-6-4.4L295.2 86.5z"/></svg>
+                    </div>
+                    <div class="shortlist-podium_item-body">
+                        <div class="shortlist-podium_item-body__title">
+                            <h5 class="shortlist-podium_item-body__title-title">
+                                {{ item.manufacturer }} {{ item.model }}
+                            </h5>
+                            <p class="shortlist-podium_item-body__title-sub-title">
+                                <small class="clamp">{{ item.version }}</small>
+                            </p>
+                        </div>
+                        <div class="shortlist-podium_item-body__spec">
+                            <div>{{ item.fuelType }}</div>
+                            <div>{{ item.mileage }} mi</div>
+                            <div>{{ item.year }}</div>
+                        </div>
+                        <div class="shortlist-podium_item-body__price">
+                            <div class="shortlist-podium_item-body__price__item">
+                                <small>Cash Price</small>
+                                <div>
+                                    <strong>&pound;{{ item.price }}</strong>
+                                    <span v-if="item.discount != '~' && item.discount > item.price">
+                                        <div class="bsktooltip">
+                                            <svg width="20" height="20" fill="green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+                                            <span class="bsktooltiptext">
+                                                <strong>{{ discountPrice(item.price, item.discount) }}%</strong> 
+                                                <span>price decreased</span>
+                                            </span>
+                                        </div>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-column gap-1">
+                                <small>Monthly Price</small>
+                                <div>
+                                    <strong>&pound;#####</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-row justify-content-center">
+                            <a 
+                            :href="item.url" 
+                            class="btn btn-sm btn-dark fw-bold">
+                                View details
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div v-else>
+                <div class="fs-5 d-flex align-items-center gap-2">
+                    <span>Add up to '3' vehicles to your podium using the</span> 
+                    <svg width="1.2rem" height="1.2rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z"/></svg>
+                </div>
+            </div>
+
+            <div v-if="podiumData.filter(item => item.podiumPlace != '').length > 0" class="d-flex justify-content-center mt-3">
+                <button type="button" class="btn btn-link p-0 d-flex flex-row gap-2 align-items-center" @click.prevent="clearPodiumPlace()">
+                    <svg width="1.2rem" height="1.2rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z"/></svg>
+                    <span>Clear Podium</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div :class="containerClass">
+        <div class="table-actions bg-white border-bottom" v-show="shortlistCount > 0">
+            <div class="d-flex flex-row gap-2 align-items-center">
+                <button 
+                type="button" 
+                class="btn btn-sm btn-outline-primary fw-bold table-actions__btn" 
+                @click.prevent="filterToggle()"
+                title="Filter Shortlist vehicles">
+                    <svg width="0.9rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 0H32C3.6 0-10.7 34.5 9.4 54.6L192 237.3V424a32 32 0 0 0 10.9 24.1l64 56c20.4 17.9 53.1 3.7 53.1-24.1V237.3L502.6 54.6C522.7 34.5 508.5 0 480 0zM288 224v256l-64-56V224L32 32h448L288 224z"/></svg>
+                    <span>Filter</span>
+                </button>
+                <!--<button 
+                type="button" 
+                class="btn btn-sm btn-outline-primary fw-bold table-actions__btn" 
+                @click.prevent="share()"
+                title="Share Shortlist vehicles">
+                    <svg width="1rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M564.9 196.4L388.9 12.4C364.2-13.5 320 3.7 320 40v88.2C154.5 130.2 0 160.1 0 331.2c0 95 55.8 150.2 89.1 174.6 24.2 17.7 58-5 49.7-34.5C100.9 336.9 165.6 322 320 320.2V408c0 36.2 44.2 53.5 68.9 27.7l176-184c14.8-15.5 14.8-39.8 0-55.3zm-23.1 33.2l-176 184c-4.9 5.2-13.8 1.7-13.8-5.5V288c-171.4 0-295.3 9.7-244 191.7C72 453.4 32 405.6 32 331.2 32 171.2 194.9 160 352 160V40c0-7.3 8.9-10.7 13.8-5.5l176 184a8 8 0 0 1 0 11.1z"/></svg>
+                    <span>Share</span>
+                </button>-->
+            </div>
+            <div class="d-none d-md-flex flex-row gap-2 align-items-center">
+                <button 
+                type="button" 
+                @click="tableOption = false" 
+                class="btn btn-sm table-actions__toggle"
+                :class="{active: !tableOption}" 
+                title="List View">
+                    <svg width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M40 48C26.7 48 16 58.7 16 72l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24L40 48zM184 72c-13.3 0-24 10.7-24 24s10.7 24 24 24l304 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L184 72zm0 160c-13.3 0-24 10.7-24 24s10.7 24 24 24l304 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-304 0zm0 160c-13.3 0-24 10.7-24 24s10.7 24 24 24l304 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-304 0zM16 232l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0z"/></svg>
+                    <span class="sr-only">list view</span>
+                </button>
+                <button 
+                type="button" 
+                @click="tableOption = true" 
+                class="btn btn-sm table-actions__toggle"
+                :class="{active: tableOption}" 
+                title="Grid View">
+                    <svg width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M192 80l0 88 272 0 0-72c0-8.8-7.2-16-16-16L192 80zm-48 0L64 80c-8.8 0-16 7.2-16 16l0 72 96 0 0-88zM48 216l0 80 96 0 0-80-96 0zm0 128l0 72c0 8.8 7.2 16 16 16l80 0 0-88-96 0zm144 88l256 0c8.8 0 16-7.2 16-16l0-72-272 0 0 88zM464 296l0-80-272 0 0 80 272 0zM0 96C0 60.7 28.7 32 64 32l384 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96z"/></svg>
+                    <span class="sr-only">grid view</span>
+                </button>
+            </div>
+            <div class="d-flex d-md-none flex-row gap-2 align-items-center">
+                <button 
+                type="button" 
+                v-if="tableOption"
+                @click="tableOption = false" 
+                class="btn btn-sm btn-outline-primary fw-bold table-actions__btn"
+                :class="{active: !tableOption}" 
+                title="List View">
+                    <svg width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M240 119c0 22.6-18.3 41-41 41l-47 0 0 200c0 39.8 32.2 72 72 72s72-32.2 72-72l0-208c0-66.3 53.7-120 120-120s120 53.7 120 120l0 200 47 0c22.6 0 41 18.3 41 41c0 10.9-4.3 21.3-12 29l-83 83c-4.5 4.5-10.6 7-17 7s-12.5-2.5-17-7l-83-83c-7.7-7.7-12-18.1-12-29c0-22.6 18.3-41 41-41l47 0 0-200c0-39.8-32.2-72-72-72s-72 32.2-72 72l0 208c0 66.3-53.7 120-120 120s-120-53.7-120-120l0-200-47 0c-22.6 0-41-18.3-41-41c0-10.9 4.3-21.3 12-29L111 7c4.5-4.5 10.6-7 17-7s12.5 2.5 17 7l83 83c7.7 7.7 12 18.1 12 29zM73.9 112l108.1 0L128 57.9 73.9 112zm384 288L512 454.1 566.1 400l-108.1 0z"/></svg>
+                    <span>Reorder</span>
+                </button>
+                <button 
+                type="button" 
+                v-if="!tableOption"
+                @click="tableOption = true" 
+                class="btn btn-sm btn-outline-primary fw-bold table-actions__btn"
+                :class="{active: tableOption}" 
+                title="Grid View">
+
+                    <svg width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M192 80l0 88 272 0 0-72c0-8.8-7.2-16-16-16L192 80zm-48 0L64 80c-8.8 0-16 7.2-16 16l0 72 96 0 0-88zM48 216l0 80 96 0 0-80-96 0zm0 128l0 72c0 8.8 7.2 16 16 16l80 0 0-88-96 0zm144 88l256 0c8.8 0 16-7.2 16-16l0-72-272 0 0 88zM464 296l0-80-272 0 0 80 272 0zM0 96C0 60.7 28.7 32 64 32l384 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96z"/></svg>
+                    <span>Table</span>
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive" v-show="shortlistCount > 0">
+            <div class="shortlist-table d-none d-md-table" :class="tableOption ? 'grid-view' : 'list-view'">
+                <div class="shortlist-heading">
+                    <div class="shortlist-heading__item image-cell">
+                    </div>
+                    <div class="shortlist-heading__item makemodel-cell">
+                        <div class="sort-button_container">      
+                            <div class="sort-button">
+                                <button 
+                                type="button" 
+                                @click="toggleSortOrderMakeModelVersion('makeModelVersion')" 
+                                :title="`Sort by Make/Model/Version (${sortOrder.makeModelVersion})`">
+                                    <span>Make / Model / Version</span>
+                                    <svg width="10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                                        <path v-if="sortOrder.makeModelVersion === 'asc'" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/>
+
+                                        <path v-else-if="sortOrder.makeModelVersion === 'desc'" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/>   
+                                        
+                                        <path v-else d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z"/>                                        
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shortlist-heading__item">
+                        <div class="sort-button_container">
+                            <div class="sort-button">
+                                <button 
+                                type="button" 
+                                @click="toggleSortNumber('price')" 
+                                :title="`Sort by Cash Price (${sortOrder.price})`">
+                                    <span>Price(Cash)</span>
+                                    <svg width="10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                                        <path v-if="sortOrder.price === 'asc'" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/>
+
+                                        <path v-else-if="sortOrder.price === 'desc'" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/>   
+                                        
+                                        <path v-else d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z"/>                                        
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shortlist-heading__item">
+                        Price(PM)
+                    </div>
+                    <div class="shortlist-heading__item">
+                        <div class="sort-button_container">
+                            <div class="sort-button">
+                                <button 
+                                type="button" 
+                                @click="toggleSortNumber('year')" 
+                                :title="`Sort by Year (${sortOrder.year})`">
+                                    <span>Year</span>
+                                    <svg width="10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                                        <path v-if="sortOrder.year === 'asc'" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/>
+
+                                        <path v-else-if="sortOrder.year === 'desc'" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/>   
+                                        
+                                        <path v-else d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z"/>                                        
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shortlist-heading__item">
+                        <div class="sort-button_container">
+                            <div class="sort-button">
+                                <button 
+                                type="button" 
+                                @click="toggleSortString('fuelType')" 
+                                :title="`Sort by Fuel Type (${sortOrder.fuelType})`">
+                                    <span>Fuel Type</span>
+                                    <svg width="10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                                        <path v-if="sortOrder.fuelType === 'asc'" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/>
+
+                                        <path v-else-if="sortOrder.fuelType === 'desc'" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/>   
+                                        
+                                        <path v-else d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z"/>                                        
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shortlist-heading__item">
+                        <div class="sort-button_container">
+                            <div class="sort-button">
+                                <button 
+                                type="button" 
+                                @click="toggleSortNumber('mileage')" 
+                                :title="`Sort by Mileage (${sortOrder.mileage})`">
+                                    <span>Mileage</span>
+                                    <svg width="10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                                        <path v-if="sortOrder.mileage === 'asc'" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/>
+
+                                        <path v-else-if="sortOrder.mileage === 'desc'" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/>   
+                                        
+                                        <path v-else d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z"/>                                        
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shortlist-heading__item">
+                        <div class="sort-button_container">
+                            <div class="sort-button">
+                                <button 
+                                type="button" 
+                                @click="toggleSortString('transmission')" 
+                                :title="`Sort by Transmission (${sortOrder.transmission})`">
+                                    <span>Transmission</span>
+                                    <svg width="10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                                        <path v-if="sortOrder.transmission === 'asc'" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/>
+
+                                        <path v-else-if="sortOrder.transmission === 'desc'" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/>   
+                                        
+                                        <path v-else d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z"/>                                        
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shortlist-heading__item"></div>
+                </div>
+                <div 
+                v-for="(item, index) in filteredData.filter(item => item.show)" 
+                class="shortlist-content draggable"
+                draggable="true" 
+                :data-stockid="item.stockId"
+                >
+     
+                    <div class="shortlist-content_item image-cell p-0 grab">
+                        <div class="shortlist-content_item-grab">
+                            <div class="d-flex align-items-center gap-2 mx-auto justify-content-center flex-grow-1 px-2" style="max-width: 75px;">
+                                <svg width="14" fill="#888888" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M64 96A16 16 0 1 0 32 96a16 16 0 1 0 32 0zM0 96a48 48 0 1 1 96 0A48 48 0 1 1 0 96zM64 256a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zM0 256a48 48 0 1 1 96 0A48 48 0 1 1 0 256zM48 432a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-64a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM224 96a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-64 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm48 176a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-64a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm16 208a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-64 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                                <span>{{ index + 1 }}</span>
+                            </div>
+                            
+                            <img :src="item.image" :alt="`${item.manufacturer} ${item.model} ${item.version}`" width="200">
+                        </div>
+                    </div>
+                    <div class="shortlist-content_item makemodel-cell">
+                        <strong>{{ item.manufacturer }} {{ item.model }}</strong><br/>
+                        <small class="clamp">{{ item.version }}</small>
+                    </div>
+                    <div class="shortlist-content_item">
+                        &pound;{{ item.price }}
+                        <span v-if="item.discount != '~' && item.discount > item.price">
+                            <div class="bsktooltip">
+                                <svg width="20" height="20" fill="green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+                                <span class="bsktooltiptext">
+                                    <strong>{{ discountPrice(item.price, item.discount) }}%</strong> 
+                                    <span>price decreased</span>
+                                </span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="shortlist-content_item">
+                        &pound;###.##
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.year }}
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.fuelType }}
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.mileage }} miles
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.transmission }}
+                    </div>
+                    <div class="shortlist-content_item">
+                        <div class="d-flex flex-row gap-3">
+
+                            <div v-if="podium" class="podium-toggle">
+                                <button 
+                                :title="`Change podium rank for ${item.manufacturer} ${item.model} ${item.version}`"
+                                type="button" 
+                                class="btn p-0 m-0 action-cta podium-toggle__button" 
+                                :class="item.podiumPlace"
+                                data-bs-toggle="dropdown" 
+                                aria-expanded="false">
+                                    <svg
+                                    width="1.2rem" 
+                                    height="1.2rem" 
+                                    xmlns="http://www.w3.org/2000/svg" 
+                                    viewBox="0 0 576 512">
+                                    <path 
+                                    :d="item.podiumPlace ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"/></svg>
+                                    <span class="sr-only">Change podium rank</span>
+                                </button>
+
+                                <div class="dropdown-menu dropdown-menu-end shadow-sm bg-dark border-0 rounded-0 mt-2 p-3">
+                                    <div class="d-flex flex-row justify-content-around align-items-center gap-3">
+                                        <label 
+                                        class="podium-toggle__label gold"
+                                        :for="`podiumGold-${item.stockId}`">
+                                            <svg 
+                                            width="1.2rem" 
+                                            height="1.2rem" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 576 512">
+                                            <path 
+                                            :d="item.podiumPlace === 'gold' ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"
+                                            /></svg>
+                                            <input 
+                                                :id="`podiumGold-${item.stockId}`"
+                                                type="checkbox" 
+                                                name="gold" 
+                                                :value="item.stockId" 
+                                                :checked="item.podiumPlace === 'gold'"
+                                                @change="setPodiumPlace(item, 'gold')"
+                                                hidden
+                                            />
+                                        </label>
+                                        <label 
+                                        class="podium-toggle__label silver" 
+                                        :for="`podiumSilver-${item.stockId}`"
+                                        :class="podiumData.length < 2 ? 'pe-none opacity-25' : ''">
+                                            <svg 
+                                            width="1.2rem" 
+                                            height="1.2rem" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 576 512">
+                                            <path 
+                                            :d="item.podiumPlace === 'silver' ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"
+                                            /></svg>
+                                            <input 
+                                                :id="`podiumSilver-${item.stockId}`"
+                                                type="checkbox" 
+                                                name="silver" 
+                                                :value="item.stockId" 
+                                                :checked="item.podiumPlace === 'silver'"
+                                                @change="setPodiumPlace(item, 'silver')"
+                                                hidden
+                                            />
+                                        </label>
+                                        <label 
+                                        class="podium-toggle__label bronze"
+                                        :for="`podiumBronze-${item.stockId}`"
+                                        :class="podiumData.length < 3 ? 'pe-none opacity-25' : ''">
+                                            <svg 
+                                            width="1.2rem" 
+                                            height="1.2rem" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 576 512">
+                                            <path 
+                                            :d="item.podiumPlace === 'bronze' ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"
+                                            /></svg>
+                                            <input 
+                                                :id="`podiumBronze-${item.stockId}`"
+                                                type="checkbox" 
+                                                name="bronze" 
+                                                :value="item.stockId" 
+                                                :checked="item.podiumPlace === 'bronze'"
+                                                @change="setPodiumPlace(item, 'bronze')"
+                                                hidden
+                                            />
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn p-0 m-0 action-cta preview" :title="`View vehicle details for ${item.manufacturer} ${item.model} ${item.version}`" @click.prevent="preview(item)">
+                                <svg width="1.2rem" height="1.2rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M208 32a176 176 0 1 1 0 352 176 176 0 1 1 0-352zm0 384c51.7 0 99-18.8 135.3-50L484.7 507.3c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6L366 343.3c31.2-36.4 50-83.7 50-135.3C416 93.1 322.9 0 208 0S0 93.1 0 208S93.1 416 208 416zM192 304c0 8.8 7.2 16 16 16s16-7.2 16-16l0-80 80 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-80 0 0-80c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 80-80 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l80 0 0 80z"/></svg>
+                            </button>
+
+                            <button class="btn p-0 m-0 action-cta remove" :title="`Remove vehicle ${item.manufacturer} ${item.model} ${item.version}`" @click.prevent="rmFromShortlist(item, $el)">
+                                <svg width="1.2rem" height="1.2rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M164.2 39.5L148.9 64l150.3 0L283.8 39.5c-2.9-4.7-8.1-7.5-13.6-7.5l-92.5 0c-5.5 0-10.6 2.8-13.6 7.5zM311 22.6L336.9 64 384 64l32 0 16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0 0 336c0 44.2-35.8 80-80 80l-224 0c-44.2 0-80-35.8-80-80L32 96 16 96C7.2 96 0 88.8 0 80s7.2-16 16-16l16 0 32 0 47.1 0L137 22.6C145.8 8.5 161.2 0 177.7 0l92.5 0c16.6 0 31.9 8.5 40.7 22.6zM64 96l0 336c0 26.5 21.5 48 48 48l224 0c26.5 0 48-21.5 48-48l0-336L64 96zm84.7 116.7c6.2-6.2 16.4-6.2 22.6 0L224 265.4l52.7-52.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L246.6 288l52.7 52.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L224 310.6l-52.7 52.7c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L201.4 288l-52.7-52.7c-6.2-6.2-6.2-16.4 0-22.6z"/></svg>
+                            </button>      
+
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+            <div class="shortlist-table shortlist-table__mobile d-inline d-md-none" v-if="tableOption">
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell p-0 border-0"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item image-cell p-0">
+                            <div class="d-flex flex-row">
+                                <div class="d-flex align-items-center gap-2 mx-auto justify-content-center flex-grow-1 px-2" style="width: 35px;">
+                                    <span>{{ index + 1 }}</span>
+                                </div>
+                                
+                                <img :src="item.image" :alt="`${item.manufacturer} ${item.model} ${item.version}`" width="200">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="shortlist-table__mobile-header">
+                    Make/Model/Version
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item makemodel-cell" style="width: 240px;">
+                            <strong>{{ item.manufacturer }} {{ item.model }}</strong><br/>
+                            <small class="clamp">{{ item.version }}</small>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="shortlist-table__mobile-header">
+                    Cash Price
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item">
+                            &pound;{{ item.price }}
+                            <span v-if="item.discount != '~' && item.discount > item.price">
+                                <div class="bsktooltip">
+                                    <svg width="20" height="20" fill="green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+                                    <span class="bsktooltiptext">
+                                        <strong>{{ discountPrice(item.price, item.discount) }}%</strong> 
+                                        <span>price decreased</span>
+                                    </span>
+                                </div>
+                            </span>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="shortlist-table__mobile-header">
+                    Monthly Price
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item">
+                            &pound;###
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="shortlist-table__mobile-header">
+                    Year
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item">
+                            {{item.year}}
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="shortlist-table__mobile-header">
+                    Fuel Type
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item">
+                            {{item.fuelType}}
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="shortlist-table__mobile-header">
+                    Transmission
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item">
+                            {{item.transmission}}
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="shortlist-table__mobile-header">
+                    Mileage
+                </div>
+                <div class="d-flex flex-row">
+                    <div 
+                    v-for="(item, index) in filteredData.filter(item => item.show)" 
+                    class="shortlist-table__mobile-cell"
+                    :data-stockid="item.stockId"
+                    >
+        
+                        <div class="shortlist-content_item">
+                            {{item.mileage}} mi
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="shortlist-table shortlist-table__mobile d-table d-md-none" v-if="!tableOption">
+                <div 
+                v-for="(item, index) in filteredData.filter(item => item.show)" 
+                class="shortlist-content draggable"
+                draggable="true"
+                @touchstart="onTouchStart($event)"
+                @touchmove="onTouchEnter($event)"
+                @touchend="onTouchEnd($event)"
+                :data-stockid="item.stockId"
+                >
+     
+                    <div class="shortlist-content_item image-cell p-0 grab" style="min-width: 175px;">
+                        <div class="shortlist-content_item-grab">
+                            <div class="d-flex align-items-center gap-2 mx-auto justify-content-center flex-grow-1 px-1" style="max-width: 75px;">
+                                <svg width="12" fill="#888888" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M64 96A16 16 0 1 0 32 96a16 16 0 1 0 32 0zM0 96a48 48 0 1 1 96 0A48 48 0 1 1 0 96zM64 256a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zM0 256a48 48 0 1 1 96 0A48 48 0 1 1 0 256zM48 432a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-64a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM224 96a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-64 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm48 176a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm0-64a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm16 208a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm-64 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                                <span>{{ index + 1 }}</span>
+                            </div>
+                            
+                            <img :src="item.image" :alt="`${item.manufacturer} ${item.model} ${item.version}`" width="100">
+                        </div>
+                    </div>
+                    <div class="shortlist-content_item">
+                        <div class="d-flex flex-row gap-2">
+
+                            <div v-if="podium" class="podium-toggle">
+                                <button 
+                                :title="`Change podium rank for ${item.manufacturer} ${item.model} ${item.version}`"
+                                type="button" 
+                                class="btn p-0 m-0 action-cta podium-toggle__button" 
+                                :class="item.podiumPlace"
+                                data-bs-toggle="dropdown" 
+                                aria-expanded="false">
+                                    <svg
+                                    width="1.2rem" 
+                                    height="1.2rem" 
+                                    xmlns="http://www.w3.org/2000/svg" 
+                                    viewBox="0 0 576 512">
+                                    <path 
+                                    :d="item.podiumPlace ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"/></svg>
+                                    <span class="sr-only">Change podium rank</span>
+                                </button>
+
+                                <div class="dropdown-menu dropdown-menu-end shadow-sm bg-dark border-0 rounded-0 mt-2 p-3">
+                                    <div class="d-flex flex-row justify-content-around align-items-center gap-3">
+                                        <label 
+                                        class="podium-toggle__label gold"
+                                        :for="`podiumGold-${item.stockId}`">
+                                            <svg 
+                                            width="1.2rem" 
+                                            height="1.2rem" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 576 512">
+                                            <path 
+                                            :d="item.podiumPlace === 'gold' ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"
+                                            /></svg>
+                                            <input 
+                                                :id="`podiumGold-${item.stockId}`"
+                                                type="checkbox" 
+                                                name="gold" 
+                                                :value="item.stockId" 
+                                                :checked="item.podiumPlace === 'gold'"
+                                                @change="setPodiumPlace(item, 'gold')"
+                                                hidden
+                                            />
+                                        </label>
+                                        <label 
+                                        class="podium-toggle__label silver" 
+                                        :for="`podiumSilver-${item.stockId}`"
+                                        :class="podiumData.length < 2 ? 'pe-none opacity-25' : ''">
+                                            <svg 
+                                            width="1.2rem" 
+                                            height="1.2rem" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 576 512">
+                                            <path 
+                                            :d="item.podiumPlace === 'silver' ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"
+                                            /></svg>
+                                            <input 
+                                                :id="`podiumSilver-${item.stockId}`"
+                                                type="checkbox" 
+                                                name="silver" 
+                                                :value="item.stockId" 
+                                                :checked="item.podiumPlace === 'silver'"
+                                                @change="setPodiumPlace(item, 'silver')"
+                                                hidden
+                                            />
+                                        </label>
+                                        <label 
+                                        class="podium-toggle__label bronze"
+                                        :for="`podiumBronze-${item.stockId}`"
+                                        :class="podiumData.length < 3 ? 'pe-none opacity-25' : ''">
+                                            <svg 
+                                            width="1.2rem" 
+                                            height="1.2rem" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 576 512">
+                                            <path 
+                                            :d="item.podiumPlace === 'bronze' ? `M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z` : `M226.5 168.8L287.9 42.3l61.4 126.5c4.6 9.5 13.6 16.1 24.1 17.7l137.4 20.3-99.8 98.8c-7.4 7.3-10.8 17.8-9 28.1l23.5 139.5L303 407.7c-9.4-5-20.7-5-30.2 0L150.2 473.2l23.5-139.5c1.7-10.3-1.6-20.7-9-28.1L65 206.8l137.4-20.3c10.5-1.5 19.5-8.2 24.1-17.7zM424.9 509.1c8.1 4.3 17.9 3.7 25.3-1.7s11.2-14.5 9.7-23.5L433.6 328.4 544.8 218.2c6.5-6.4 8.7-15.9 5.9-24.5s-10.3-14.9-19.3-16.3L378.1 154.8 309.5 13.5C305.5 5.2 297.1 0 287.9 0s-17.6 5.2-21.6 13.5L197.7 154.8 44.5 177.5c-9 1.3-16.5 7.6-19.3 16.3s-.5 18.1 5.9 24.5L142.2 328.4 116 483.9c-1.5 9 2.2 18.1 9.7 23.5s17.3 6 25.3 1.7l137-73.2 137 73.2z`"
+                                            /></svg>
+                                            <input 
+                                                :id="`podiumBronze-${item.stockId}`"
+                                                type="checkbox" 
+                                                name="bronze" 
+                                                :value="item.stockId" 
+                                                :checked="item.podiumPlace === 'bronze'"
+                                                @change="setPodiumPlace(item, 'bronze')"
+                                                hidden
+                                            />
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn p-0 m-0 action-cta preview" :title="`View vehicle details for ${item.manufacturer} ${item.model} ${item.version}`" @click.prevent="preview(item)">
+                                <svg width="1.2rem" height="1.2rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M208 32a176 176 0 1 1 0 352 176 176 0 1 1 0-352zm0 384c51.7 0 99-18.8 135.3-50L484.7 507.3c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6L366 343.3c31.2-36.4 50-83.7 50-135.3C416 93.1 322.9 0 208 0S0 93.1 0 208S93.1 416 208 416zM192 304c0 8.8 7.2 16 16 16s16-7.2 16-16l0-80 80 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-80 0 0-80c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 80-80 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l80 0 0 80z"/></svg>
+                            </button>
+
+                            <button class="btn p-0 m-0 action-cta remove" :title="`Remove vehicle ${item.manufacturer} ${item.model} ${item.version}`" @click.prevent="rmFromShortlist(item, $el)">
+                                <svg width="1.2rem" height="1.2rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M164.2 39.5L148.9 64l150.3 0L283.8 39.5c-2.9-4.7-8.1-7.5-13.6-7.5l-92.5 0c-5.5 0-10.6 2.8-13.6 7.5zM311 22.6L336.9 64 384 64l32 0 16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0 0 336c0 44.2-35.8 80-80 80l-224 0c-44.2 0-80-35.8-80-80L32 96 16 96C7.2 96 0 88.8 0 80s7.2-16 16-16l16 0 32 0 47.1 0L137 22.6C145.8 8.5 161.2 0 177.7 0l92.5 0c16.6 0 31.9 8.5 40.7 22.6zM64 96l0 336c0 26.5 21.5 48 48 48l224 0c26.5 0 48-21.5 48-48l0-336L64 96zm84.7 116.7c6.2-6.2 16.4-6.2 22.6 0L224 265.4l52.7-52.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L246.6 288l52.7 52.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L224 310.6l-52.7 52.7c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L201.4 288l-52.7-52.7c-6.2-6.2-6.2-16.4 0-22.6z"/></svg>
+                            </button>      
+
+                        </div>
+                    </div>
+                    <div class="shortlist-content_item makemodel-cell">
+                        <strong>{{ item.manufacturer }} {{ item.model }}</strong><br/>
+                        <small class="clamp">{{ item.version }}</small>
+                    </div>
+                    <div class="shortlist-content_item">
+                        &pound;{{ item.price }}
+                        <span v-if="item.discount != '~' && item.discount > item.price">
+                            <div class="bsktooltip">
+                                <svg width="20" height="20" fill="green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+                                <span class="bsktooltiptext">
+                                    <strong>{{ discountPrice(item.price, item.discount) }}%</strong> 
+                                    <span>price decreased</span>
+                                </span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="shortlist-content_item">
+                        &pound;###.##
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.year }}
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.fuelType }}
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.mileage }} miles
+                    </div>
+                    <div class="shortlist-content_item">
+                        {{ item.transmission }}
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+        <div v-show="shortlistCount == 0">
+            <p>You have no saved vehicles. Check out our stock <a :href="`${stockUrl}`">here</a></p>
+        </div>
+    </div>
+
+    <dialog id="preview">
+        <div class="dialog-container">
+            <div class="preview">
+                <div class="preview-close">
+                    <button class="dialog-close" @click.prevent="closePreview()">
+                        <svg width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M324.5 411.1c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6L214.6 256 347.1 123.5c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L192 233.4 59.6 100.9c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L169.4 256 36.9 388.5c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0L192 278.6 324.5 411.1z"/></svg>
+                        <span class="sr-only">Close preview</span>
+                    </button>
+                </div>
+                <div class="preview-image">
+                    <img :src="replaceData(previewData.image, 'w_300', 'w_600')" :alt="`${previewData.manufacturer} ${previewData.model} ${previewData.version}`" width="600" style="max-width: 100%;">    
+                </div>
+                <div class="preview-content">
+                    <h5 class="clamp">{{ previewData.manufacturer }} {{ previewData.model }}</h5>
+                    <p class="sm-txt clamp">{{ previewData.version }}</p>
+
+                    <div class="preview-content__price">
+                        <span>&pound;{{ previewData.price }}</span>
+                        <span v-if="previewData.discount != '~' && previewData.discount > previewData.price">
+                            <div class="bsktooltip">
+                                <svg width="20" height="20" fill="green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+                                <span class="bsktooltiptext">
+                                    <strong>{{ discountPrice(previewData.price, previewData.discount) }}%</strong> 
+                                    <span>price decreased</span>
+                                </span>
+                            </div>
+                        </span>
+                    </div>
+
+                    <div class="preview-content__spec">
+                        <div>{{ previewData.year }}</div>
+                        <div>{{ previewData.fuelType }}</div>
+                        <div>{{ previewData.mileage }} miles</div>
+                        <div>{{ previewData.transmission }}</div>
+                    </div>
+
+                    <a :href="`${previewData.url}`" class="preview-content__button">View full details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dialog-nav">
+            <button class="dialog-nav__button" @click.prevent="prevPreview()" :disabled="currentIndex == 0">
+                <svg width="20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M229.9 473.9l19.8-19.8c4.7-4.7 4.7-12.3 0-17L94.6 282H436c6.6 0 12-5.4 12-12v-28c0-6.6-5.4-12-12-12H94.6l155.1-155.1c4.7-4.7 4.7-12.3 0-17L229.9 38.1c-4.7-4.7-12.3-4.7-17 0L3.5 247.5c-4.7 4.7-4.7 12.3 0 17L212.9 473.9c4.7 4.7 12.3 4.7 17 0z"/></svg>
+            </button>
+
+            <div class="dialog-nav__count">
+                {{currentIndex + 1}} / {{filteredData.length}}
+            </div>
+
+            <button class="dialog-nav__button" @click.prevent="nextPreview()" :disabled="currentIndex == filteredData.length - 1">
+                <svg width="20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M218.1 38.1L198.3 57.9c-4.7 4.7-4.7 12.3 0 17L353.4 230H12c-6.6 0-12 5.4-12 12v28c0 6.6 5.4 12 12 12h341.4l-155.1 155.1c-4.7 4.7-4.7 12.3 0 17l19.8 19.8c4.7 4.7 12.3 4.7 17 0l209.4-209.4c4.7-4.7 4.7-12.3 0-17L235.1 38.1c-4.7-4.7-12.3-4.7-17 0z"/></svg>
+            </button>
+        </div>
+    </dialog>
+
+    <!--<dialog id="share">
+        <div class="dialog-container">
+            <div class="share">
+                <button class="dialog-close" @click.prevent="closeShare()">
+                    <svg width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M324.5 411.1c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6L214.6 256 347.1 123.5c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L192 233.4 59.6 100.9c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L169.4 256 36.9 388.5c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0L192 278.6 324.5 411.1z"/></svg>
+                    <span class="sr-only">Close share</span>
+                </button>
+                <h4>Share list</h4>
+                <p>If you'd like your shortlist emailed to you, fill in your email address below.</p>
+                {{sortedPodiumData()}} - top 3 stock ids (gold,silver,bronze)
+
+                <br><br>
+        
+                {{filteredData.map(item => item.stockId).join(', ')}} - all stock ids
+            </div>
+        </div>
+    </dialog>-->
+
+    <div id="filter" class="sidefilter" :class="filterSearch ? 'open' : ''">
+
+        <div class="d-flex flex-column gap-3">
+            <button class="closebtn btn btn-link p-0 ms-auto d-flex" @click.prevent="filterToggle()">
+                <svg width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M324.5 411.1c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6L214.6 256 347.1 123.5c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L192 233.4 59.6 100.9c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L169.4 256 36.9 388.5c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0L192 278.6 324.5 411.1z"/></svg>
+                <span class="sr-only">Close filter</span>
+            </button>
+
+            <h4>Filter your results</h4>
+
+            <div class="d-flex flex-column gap-1">
+                <label 
+                class="form-label" 
+                for="manufacturer">
+                    Make
+                </label>
+                <select 
+                name="manufacturer" 
+                id="manufacturer" 
+                class="form-select filter-dropdown w-100"
+                @change="filterSelect('manufacturer', $event.target.value)"
+                >
+                    <option value="-1">All Makes</option>
+                    <template v-for="(item, index) in getDataPoint('manufacturer')" >
+                        <option :value="item" :selected="isSelected('manufacturer', item)">{{ item }}</option>    
+                    </template>
+                </select>
+            </div>
+
+            <div class="d-flex flex-column gap-1">
+                <label 
+                class="form-label" 
+                for="model">
+                    Model
+                </label>
+                <select 
+                name="model" 
+                id="model" 
+                class="form-select filter-dropdown w-100"
+                @change="filterSelect('model', $event.target.value)"
+                >
+                    <option value="-1">All Makes</option>
+                    <template v-for="(item, index) in getDataPoint('model')" >
+                        <option :value="item" :selected="isSelected('model', item)">{{ item }}</option>    
+                    </template>
+                </select>
+            </div>
+
+            <div class="d-flex flex-column gap-1">
+                <label 
+                class="form-label" 
+                for="fuelType">
+                    Fuel Type
+                </label>
+                <select 
+                name="fuelType" 
+                id="fuelType" 
+                class="form-select filter-dropdown w-100"
+                @change="filterSelect('fuelType', $event.target.value)"
+                >
+                    <option value="-1">All Fuel Types</option>
+                    <template v-for="(item, index) in getDataPoint('fuelType')" >
+                        <option :value="item" :selected="isSelected('fuelType', item)">{{ item }}</option>    
+                    </template>
+                </select>
+            </div>
+
+            <div class="d-flex flex-column gap-1">
+                <label 
+                class="form-label" 
+                for="transmission">
+                    Transmission
+                </label>
+                <select 
+                name="transmission" 
+                id="transmission" 
+                class="form-select filter-dropdown w-100"
+                @change="filterSelect('transmission', $event.target.value)"
+                >
+                    <option value="-1">All Transmissions</option>
+                    <template v-for="(item, index) in getDataPoint('transmission')" >
+                        <option :value="item" :selected="isSelected('transmission', item)">{{ item }}</option>    
+                    </template>
+                </select>
+            </div>
+
+
+            <div class="d-flex flex-column gap-3">
+                <button class="btn btn-primary btn-block" @click.prevent="filterToggle()">Filter Shortlist</button>
+                <button class="btn btn-light btn-block" @click.prevent="filterClear()">Clear Filter</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="backdrop" @click.prevent="filterToggle()"></div>
+
+</template>
+
+

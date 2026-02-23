@@ -1,0 +1,32 @@
+<template bsk-element="bsk-repo-home-card">
+  <style>
+    bsk-repo-home-card .card {
+      transition: 350ms;
+    }
+  </style>
+  <div class="col">
+    <div
+      class="card"
+      :class="urlHover ? 'border-primary' : ''">
+      <a
+        :href="url"
+        class="text-decoration-none text-dark"
+        @mouseover="urlHover = ! urlHover"
+        @mouseout="urlHover = ! urlHover">
+        <div class="card-body">
+          <h5 class="h3 card-title">{{title}}</h5>
+        </div>
+      </a>
+      <a
+        :href="docsUrl"
+        class="text-decoration-none">
+        <div class="card-footer">
+          <span class="h5 text-dark">
+            <i class="fas fa-book pe-2 text-primary"></i>
+            Docs
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</template>

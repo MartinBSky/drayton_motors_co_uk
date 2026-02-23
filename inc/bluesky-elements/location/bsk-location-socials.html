@@ -1,0 +1,18 @@
+<template bsk-element="bsk-location-socials">
+  <ul
+    @vue:mounted="init($el)"
+    class="social-icons d-flex justify-content-center justify-content-lg-start mb-0 gap-3"
+    :class="is != 'wide' ? 'gap-lg-2' : ''">
+    <li
+      v-for="(social, i) in socials"
+      class="me-2 mb-0">
+      <a
+        :href="social.link"
+        target="_blank">
+        <i
+          class="fa-brands"
+          :class="`fa-${social.name}`"></i>
+      </a>
+    </li>
+  </ul>
+</template>

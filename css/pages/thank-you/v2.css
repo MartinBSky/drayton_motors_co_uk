@@ -1,0 +1,16 @@
+.thank-you-v2 {
+    h1 {
+        text-wrap: balance;
+        width: min(70vw, 600px);
+        margin: auto;
+    }
+    .grid-section {
+        & > div {
+            margin: 0rem !important;
+        }
+
+        .advanced__textarea p {
+            margin-bottom: var(--bsk-spacer-5);
+        }
+    }
+}
