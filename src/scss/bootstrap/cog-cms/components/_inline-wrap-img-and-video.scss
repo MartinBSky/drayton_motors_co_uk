@@ -1,0 +1,53 @@
+// Inline image wrap and video
+// Styles below work in tandem with script that wraps non-image / non-iframe html in the
+// .wrapped-inline-image, .wrapped-inline-video in a wrapping div.
+// So that we can apply consistent layout styles.
+
+.col-lg-12 :is(.wrapped-inline-image, .wrapped-inline-video) {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  row-gap: var(--bsk-spacer-3);
+
+  .inline-block {
+    width: 100%;
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 1rem;
+    div {
+      height: 100%;
+    }
+
+    img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  > :not(.inline-block) {
+    grid-column: 1;
+    grid-row: initial;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .col-lg-12 :is(.wrapped-inline-image, .wrapped-inline-video) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    column-gap: var(--bsk-spacer-4);
+    row-gap: var(--bsk-spacer-0);
+    .inline-block {
+      grid-row: 1 / span 1;
+    }
+    > :not(.inline-block) {
+      grid-column: 2;
+    }
+  }
+}
+
+// mimic section spacing between components when not the only one in the section
+.col-lg-12 :is(.wrapped-inline-image, .wrapped-inline-video):not(:last-child) {
+  margin-bottom: var(--bsk-section-spacer-3);
+}

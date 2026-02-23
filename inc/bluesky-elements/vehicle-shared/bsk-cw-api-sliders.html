@@ -1,0 +1,189 @@
+<template bsk-element="bsk-cw-api-sliders">
+  <style>
+    /* component layout styles */
+    bsk-cw-api-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(5, auto);
+      width: 100%;
+    }
+
+    bsk-cw-api-sliders #finance-details {
+      grid-row: 1;
+      grid-column: 1/-1;
+    }
+
+    bsk-cw-api-sliders #CWPanel {
+      grid-row: 2;
+      grid-column: 2 / span 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    bsk-cw-api-sliders #CWPanel > *:not(#financeType) {
+      display: none;
+    }
+
+    bsk-cw-api-sliders #range-sliders {
+      grid-row: 3;
+      grid-column: 1/-1;
+    }
+
+    bsk-cw-api-sliders #quote-action-buttons {
+      grid-row: 4;
+      grid-column: 1/-1;
+    }
+
+    bsk-cw-api-sliders .rep-example-modal-trigger {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    bsk-cw-api-sliders .rep-example-modal-trigger svg {
+      transform: translateY(1.5px);
+    }
+
+    bsk-cw-api-sliders:has(#financeType input[value="HP"]:checked)
+      .range:has(.range-slider[data-range-type="annualMileage"]) {
+      display: none;
+    }
+
+    /* individual range slider styles */
+    bsk-cw-api-sliders .range-slider .noUi-connects {
+      background: var(--bs-gray-100);
+    }
+
+    bsk-cw-api-sliders .range-slider .noUi-connect {
+      background: var(--bs-primary);
+    }
+
+    bsk-cw-api-sliders .range-slider .noUi-handle {
+      width: 30px;
+      height: 30px;
+      top: -10px;
+      right: -17px;
+      border-radius: 50rem;
+      cursor: pointer;
+      background-color: var(--bs-gray-200);
+    }
+
+    bsk-cw-api-sliders .range-slider .noUi-handle::before,
+    bsk-cw-api-sliders .range-slider .noUi-handle::after {
+      display: none;
+    }
+
+    bsk-cw-api-sliders .range-slider.small .noUi-handle {
+      width: 26px;
+      height: 26px;
+      top: -8px;
+    }
+
+    bsk-cw-api-sliders .range-slider.large .noUi-handle {
+      width: 40px;
+      height: 40px;
+      top: -15px;
+    }
+
+    bsk-cw-api-sliders .range-slider.noUi-target,
+    bsk-cw-api-sliders .noUi-connects {
+      border-radius: 0.875rem;
+      height: 0.75rem;
+    }
+
+    bsk-cw-api-sliders:not([is="dev-mode"]) [slot="cw-api-controls"] {
+      display: none !important;
+    }
+
+    bsk-cw-api-sliders[is="dev-mode"] > *:not([slot="cw-api-controls"]) {
+      display: none !important;
+    }
+
+    /* animation */
+    bsk-cw-api-sliders .pulsate {
+      animation: pulsate 1s ease-out;
+      animation-iteration-count: infinite;
+      opacity: 1;
+    }
+
+    @keyframes pulsate {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <div id="finance-details">
+    <h2>Finance Details</h2>
+    <span class="d-block">
+      Monthly Payment:
+      <span
+        class="text-primary"
+        :class="{'pulsate' : pulse}">
+        £{{financeData.litRegularPayment}}
+      </span>
+    </span>
+  </div>
+
+  <div
+    id="range-sliders"
+    ref="range-sliders"
+    class="range-sliders w-100"
+    @vue:mounted="init($el)">
+    <div class="range w-100 my-4">
+      <div class="d-flex justify-content-between fw-bold mb-3 text-uppercase">
+        <span class="range-label">Deposit</span>
+        <span class="range-handle"
+          >{{new Intl.NumberFormat("en-GB", {style: 'currency',currency:
+          'GBP'}).format(depositHandle)}}</span
+        >
+      </div>
+      <div
+        class="range-slider w-100"
+        ref="deposit"
+        data-range-type="deposit"
+        :class="handleSize"></div>
+    </div>
+    <div class="range w-100 my-4">
+      <div class="d-flex justify-content-between fw-bold mb-3 text-uppercase">
+        <span class="range-label">Mileage</span>
+        <span class="range-handle">{{annualMileageHandle}} Miles</span>
+      </div>
+      <div
+        class="range-slider w-100"
+        ref="annualMileage"
+        data-range-type="annualMileage"
+        :class="handleSize"></div>
+    </div>
+    <div class="range w-100 my-4">
+      <div class="d-flex justify-content-between fw-bold mb-3 text-uppercase">
+        <span class="range-label">Term</span>
+        <span class="range-handle">{{termHandle}} Months</span>
+      </div>
+      <div
+        class="range-slider w-100"
+        ref="term"
+        data-range-type="term"
+        :class="handleSize"></div>
+    </div>
+  </div>
+
+  <div id="modal-table">
+    <table
+      v-show="financeData.length !== 0"
+      class="table d-none">
+      <tr v-for="(literal, key) in financeData">
+        <td>{{key}} :</td>
+        <td>{{literal}}</td>
+      </tr>
+    </table>
+  </div>
+</template>

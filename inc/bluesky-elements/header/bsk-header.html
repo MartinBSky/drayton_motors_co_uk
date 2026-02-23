@@ -1,0 +1,119 @@
+<template bsk-element="bsk-header">
+    <style>
+        bsk-header:is([is*="centre"]) [slot="nav"] {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        bsk-header:not([is*="centre"]) [class*="container"] {
+            justify-content: flex-start;
+        }
+
+        bsk-header:not([is*="centre"]) .navbar-toggler {
+            margin-left: auto;
+        }
+
+        @media only screen and (max-width: 1199px) {
+            bsk-header:is([is*="centre"]) [slot="left-nav"] {
+                display: none;
+            }
+
+            bsk-header:is([is="centre-with-burger"]) [slot="nav"] {
+                display: none;
+            }
+
+            bsk-header:is([is*="centre"]) [slot="nav"] {
+                flex-direction: column;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-header:is([is*="centre"]) .navbar-collapse {
+                flex-grow: 0;
+            }
+
+            bsk-header:is([is*="centre"]) .navbar-collapse {
+                display: flex;
+                flex-basis: initial;
+            }
+
+            bsk-header:is([is="centre-with-burger"])
+                div[class*="container"]
+                > * {
+                width: 33%;
+                display: flex;
+            }
+        }
+    </style>
+    <div
+        class="navbar navbar-light bg-white navbar--header-main py-lg-3"
+        :class="expand ? `${expand}` : ''">
+        <div
+            class="container-xxl"
+            :class="{'gap-4' : is == 'mega-menu', 'flex-nowrap' : is == 'centre-with-burger'}">
+            <span
+                v-if="is == 'centre-with-burger'"
+                class="flex-c justify-content-start">
+                <button
+                    v-if="offcanvas"
+                    class="hamburger ps-0"
+                    style="transform: translateY(3px)"
+                    :class="hamburger ? `hamburger--${hamburger}` : ''"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    :data-bs-target="`#${offcanvas}`"
+                    :aria-controls="offcanvas"
+                    aria-label="Toggle Header Navigation">
+                    <span class="hamburger-box">
+                        <span class="hamburger-inner"></span>
+                    </span>
+                </button>
+                <slot name="left-nav"></slot>
+            </span>
+            <slot
+                v-if="is == 'centre'"
+                name="left-nav"></slot>
+
+            <a
+                class="navbar-brand"
+                :class="{'justify-content-center' : is == 'centre-with-burger'}"
+                href="/"
+                aria-label="Boilerplate">
+                <img
+                    :src="imgSrc"
+                    :width="imgWidth"
+                    :height="imgHeight"
+                    alt="logo" />
+            </a>
+            <slot
+                v-if="is == 'mega-menu'"
+                name="left-nav"></slot>
+            <slot
+                v-if="is != 'centre-with-burger'"
+                name="shortlist"></slot>
+
+            <button
+                v-if="is != 'centre-with-burger'"
+                class="hamburger navbar-toggler"
+                :class="hamburger ? `hamburger--${hamburger}` : ''"
+                type="button"
+                :data-bs-toggle="offcanvas ? 'offcanvas' : 'collapse'"
+                :data-bs-target="offcanvas ? `#${offcanvas}` : '#navBar'"
+                :aria-controls="offcanvas ? offcanvas : navBar"
+                :aria-expanded="!offcanvas ? 'false' : ''"
+                :aria-label="offcanvas ? 'Toggle Header Navigation' : 'Toggle Navigation'">
+                <span class="hamburger-box">
+                    <span class="hamburger-inner"></span>
+                </span>
+            </button>
+
+            <nav
+                class="collapse navbar-collapse"
+                :class="{'justify-content-end d-flex' : is == 'centre-with-burger'}"
+                id="navBar">
+                <slot name="nav"></slot>
+            </nav>
+        </div>
+    </div>
+</template>
