@@ -1,0 +1,90 @@
+@use "sass:map";
+
+/* Content panel */
+
+.content-panel {
+
+  &__img-left,
+  &__img-right {
+
+    @extend .card;
+
+    border: initial;
+
+    h2 {
+      font-size: var(--bsk-h3-font-size);
+    }
+
+    p {
+      line-height: 180%;
+    }
+
+    @include media-breakpoint-up(md) {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    img {
+      max-width: 100%;
+
+      @extend .img-fluid;
+
+      // @extend .rounded-start;
+    }
+  }
+}
+
+.tl-grid {
+
+  &-img {
+    height: 100% !important;
+    object-fit: cover;
+
+    &-block-aside,
+    &-block {
+      flex: 0 0 100%;
+      max-width: 100%;
+
+      @media (width >= 992px) {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+    }
+
+    &-block-aside {
+      justify-content: center;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      padding: var(--bsk-spacer-0);
+
+      @media only screen and (width >= 992px) {
+        padding: var(--bsk-spacer-5);
+      }
+    }
+
+    &-block-aside--left {
+
+      @media only screen and (width >= 992px) {
+        padding-left: var(--bsk-spacer-0);
+      }
+    }
+
+    &-block-aside--right {
+
+      @media only screen and (width >= 992px) {
+        padding-right: var(--bsk-spacer-0);
+      }
+    }
+
+    &-block-aside {
+
+      @extend .card-body;
+
+      p {
+
+        @extend .card-text;
+      }
+    }
+  }
+}

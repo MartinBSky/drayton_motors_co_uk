@@ -1,0 +1,97 @@
+p {
+  line-height: 1.75em;
+}
+
+/* COGCMS - Blockquote */
+
+blockquote {
+  background-color: #f7f7f7;
+  padding: var(--bsk-spacer-5);
+  text-align: center;
+  position: relative;
+
+  p {
+    font-size: var(--bsk-h5-font-size);
+    margin-bottom: var(--bsk-spacer-3);
+  }
+
+  &::before {
+    content: '';
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Free%20v5.15.4%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%2Ffree%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M464%20256h-80v-64c0-35.3%2028.7-64%2064-64h8c13.3%200%2024-10.7%2024-24V56c0-13.3-10.7-24-24-24h-8c-88.4%200-160%2071.6-160%20160v240c0%2026.5%2021.5%2048%2048%2048h128c26.5%200%2048-21.5%2048-48V304c0-26.5-21.5-48-48-48zm-288%200H96v-64c0-35.3%2028.7-64%2064-64h8c13.3%200%2024-10.7%2024-24V56c0-13.3-10.7-24-24-24h-8C71.6%2032%200%20103.6%200%20192v240c0%2026.5%2021.5%2048%2048%2048h128c26.5%200%2048-21.5%2048-48V304c0-26.5-21.5-48-48-48z%22%2F%3E%3C%2Fsvg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 2rem;
+    height: 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 1.5rem;
+    opacity: 0.2;  
+  }
+
+  &::after {
+    content: '';
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Free%20v5.15.4%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%2Ffree%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M464%2032H336c-26.5%200-48%2021.5-48%2048v128c0%2026.5%2021.5%2048%2048%2048h80v64c0%2035.3-28.7%2064-64%2064h-8c-13.3%200-24%2010.7-24%2024v48c0%2013.3%2010.7%2024%2024%2024h8c88.4%200%20160-71.6%20160-160V80c0-26.5-21.5-48-48-48zm-288%200H48C21.5%2032%200%2053.5%200%2080v128c0%2026.5%2021.5%2048%2048%2048h80v64c0%2035.3-28.7%2064-64%2064h-8c-13.3%200-24%2010.7-24%2024v48c0%2013.3%2010.7%2024%2024%2024h8c88.4%200%20160-71.6%20160-160V80c0-26.5-21.5-48-48-48z%22%2F%3E%3C%2Fsvg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 2rem;
+    height: 2rem;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin: 1.5rem;
+    opacity: 0.2;  
+  }
+
+}
+
+.text-align-center {
+
+  @extend .text-center;
+}
+
+.text-align-left {
+
+  @extend .text-start;
+}
+
+.text-align-right {
+
+  @extend .text-end;
+}
+
+
+// limit text width and centre when in multi-column layout
+
+:is(.col-lg-3, .col-lg-4) {
+
+  p {
+    max-width: 64ch;
+  }
+}
+
+// set margin-bottom to 0rem for last p in a section, or last prior to .c class
+
+
+// // save for later
+
+
+.col-lg-8, .col-lg-4, .col-lg-3, .col-lg-6, .col-lg-12 {
+
+  > div {
+    // 1. Remove margin from last child, but only if it's NOT .advanced__textarea
+
+    > :last-child:not(.advanced__textarea, ._vm_btn) {
+      margin-bottom: 0rem!important;
+    }
+
+    // 2. Remove margin from the last child inside the last .advanced__textarea
+
+    :last-child {
+
+      > :last-child {
+        margin-bottom: 0rem;
+      }
+    }
+  }
+}
