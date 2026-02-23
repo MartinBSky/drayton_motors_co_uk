@@ -1,0 +1,166 @@
+<template bsk-element="bsk-gallery">
+  <style>
+    /* gallery main */
+    bsk-gallery {
+      --arrow-distance: 0%;
+      padding: 0 !important;
+      position: relative;
+    }
+
+    bsk-gallery .slick-slider .slick-slide {
+      margin: 0;
+    }
+
+    /* gallery arrows */
+    .gallery .carousel-control-prev {
+      left: var(--arrow-distance);
+    }
+
+    .gallery .carousel-control-next {
+      right: var(--arrow-distance);
+    }
+
+    .gallery :is(.carousel-control-prev, .carousel-control-next) svg {
+      padding: 1rem;
+      height: 30px;
+      width: 30px;
+    }
+
+    .gallery svg:not(.svg-inline--fa) path {
+      fill: var(--bs-dark);
+    }
+
+    /* gallery img count */
+    .gallery__img-count {
+      z-index: 2;
+      left: 1.5rem;
+      bottom: 1rem;
+    }
+
+    /* gallery thumbs */
+    .gallery-thumbs {
+      cursor: pointer;
+      padding: 0 !important;
+    }
+
+    .gallery-thumbs .slick-slider .slick-slide {
+      margin: 0;
+    }
+
+    .gallery-thumbs .slick-slide>div:nth-of-type(1) {
+      margin-bottom: -6px;
+    }
+
+    bsk-gallery [slot="gallery-actions"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      width: fit-content;
+      display: flex;
+      flex-direction: column;
+      margin: 0.25rem 0 0 0.5rem;
+    }
+
+    .gallery iframe {
+      width: 100%;
+      height: var(--gallery-video-height);
+    }
+  </style>
+  <div class="row row-cols-1 position-relative mx-0 px-xl-11" :class="{'row-cols-xl-2' : is == 'full-width'}"
+    @vue:mounted="init($el)">
+    <slot name="shortlist"></slot>
+    <slot name="gallery-actions"></slot>
+    <!-- Main Gallery : START -->
+    <div v-if="hasImages" class="gallery m-0 p-0" :class="is == 'full-width' ? 'gallery--fw' : 'mb-3'" ref="gallery"
+      data-vid-source="~">
+      <figure v-for="(image,index) in images.split(',')" class="img-slide lazyload_fade aspect-ratio"
+        :class="is == 'full-width' ? 'img-slide--fw' : ''">
+        <a :href="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_1200/`" data-fancybox="images"
+          :data-srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_1600/ 1600w, https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_1200/ 1200w, https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_640/ 640w`"
+          :title="`${manufacturer} ${model} Photo ${image}.jpg`"
+          :data-caption="`${manufacturer} ${model} ${version} (${mileage})`">
+          <picture :data-img-index="index">
+            <source media="(min-width:1900px)"
+              :data-srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_1000/ 786w`" />
+            <source media="(min-width:1200px)"
+              :data-srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_700/ 516w`" />
+            <source media="(min-width:768px)"
+              :data-srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_900/ 704w`" />
+            <source media="(min-width:576px)"
+              :data-srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_700/ 512w`" />
+            <source :data-srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_500/`" />
+            <img :src="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_500/cmpr_99/`"
+              :data-src="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_500/`"
+              :alt="`${manufacturer} ${model} Photo ${image}.jpg`" class="lazyload w-100 img-cover aspect-ratio"
+              style="--aspect-ratio: 13/9" />
+          </picture>
+        </a>
+      </figure>
+
+      <!-- video as slider -->
+      <div v-if="videoUrl"
+        class="position-relative img-slide lazyload_fade aspect-ratio video-container embed-responsive embed-responsive-4by3">
+        <iframe :src="videoUrl" width="560" height="315" :style="dynamicVideoHeight" frameborder="0"
+        webkitallowfullscreen mozallowfullscreen allowfullscreen scrolling="no" ></iframe>
+      </div>
+      <!-- video as fancybox -->
+      <a v-if="videoUrl" ref="video-fancybox" :href="videoUrl" data-fancybox="images" ></a>
+
+      <!-- img count : START -->
+      <aside class="gallery__img-count position-absolute fs-5 p-2 d-flex align-items-center gap-2">
+        <span v-if="imgCount > 0" class="d-flex badge bg-light text-dark fw-normal">
+          <i class="fa-light fa-camera pe-1 py-1"></i>
+          <span class="d-block" style="transform: translateY(5px)">
+            {{imgCount}}
+          </span>
+        </span>
+
+        <span v-if="hasVideo" class="badge bg-light text-dark">
+          <i class="fa-light fa-video py-1"></i>
+        </span>
+      </aside>
+      <!-- img count : END -->
+    </div>
+    <!-- Main Gallery : END -->
+
+
+
+
+    <!-- Main Gallery No Image : START -->
+    <div v-else class="gallery m-0 p-0" :class="is == 'full-width' ? 'gallery--fw' : 'mb-3'" ref="gallery"
+      :data-vid-source="videoUrl">
+
+      <figure class="img-slide lazyload_fade aspect-ratio" :class="is == 'full-width' ? 'img-slide--fw' : ''">
+        <a :href="cognoimageUrl" data-fancybox="images" :data-srcset="cognoimageUrl"
+          :title="`${manufacturer} ${model} Awaiting Photo`"
+          :data-caption="`${manufacturer} ${model} ${version} (${mileage})`">
+          <picture>
+            <img :src="cognoimageUrl" :data-src="cognoimageUrl" :alt="`${manufacturer} ${model} Awaiting Photo`"
+              class="lazyload w-100 img-cover aspect-ratio" style="--aspect-ratio: 16/9" />
+          </picture>
+        </a>
+      </figure>
+
+    </div>
+    <!-- Main Gallery No Image : END -->
+
+
+
+
+    <!-- Thumbs Gallery : START -->
+    <div v-if="is != 'default' && hasImages" class="gallery-thumbs d-none d-lg-block p-0 m-0"
+      :class="is == 'full-width' ? 'gallery-thumbs--fw' : ''">
+      <picture v-for="(image,index) in images.split(',')" class="m-0 p-0" :class="{'ms-2' : is != 'full-width' }"
+        :data-img-index="index" @click="galleryClick($el)">
+        <source :srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_300/`"
+          media="(min-width: 1200px)" />
+        <source :srcset="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_300/`"
+          media="(min-width: 768px)" />
+        <img :src="`https://bluesky.cdn.imgeng.in/cogstock-images/${image}.jpg?imgeng=/w_110/`"
+          :alt="`${manufacturer} ${model} Photo ${index + 1}`" class="w-100 h-100" style="object-fit: cover" />
+      </picture>
+    </div>
+    <!-- Thumbs Gallery : END -->
+  </div>
+</template>
