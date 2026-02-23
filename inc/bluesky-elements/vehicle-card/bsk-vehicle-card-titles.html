@@ -1,0 +1,18 @@
+<template bsk-element="bsk-vehicle-card-titles">
+  <style>
+    bsk-vehicle-card-titles > * {
+      width: 100%;
+    }
+  </style>
+  <h3
+    @vue:mounted="init($el)"
+    class="vehicle-card-titles__title card-title mb-1 text-capitalize"
+    :class="[isListGrid() ? 'list-view fs-2' : 'fs-4', `text-${position}`]">
+    {{manufacturer}} {{model}}
+  </h3>
+  <h6
+    class="vehicle-card-titles__sub-title fw-normal mb-0"
+    :class="[isListGrid() ? 'fs-4' : '', `text-${position}`]">
+    {{version}}
+  </h6>
+</template>

@@ -1,0 +1,22 @@
+// @import "./maps/type-margin-bottom";
+
+$header-margin-bottom-sizes: (
+  1: 1.5rem,
+  2: 1rem,
+  3: 0.5rem,
+);
+
+:root {
+  // header-margin-bottom-sizes
+  // these follow the sizes in the sass map above
+  // use like this: var(--bsk-header-margin-bottom-1);
+  @for $i from 1 through length($header-margin-bottom-sizes) {
+    @for $i from 1 through length($header-margin-bottom-sizes) {
+      $key: nth(map-keys($header-margin-bottom-sizes), $i);
+      --bsk-header-margin-bottom-#{$i}: #{map-get(
+          $header-margin-bottom-sizes,
+          $key
+        )};
+    }
+  }
+}

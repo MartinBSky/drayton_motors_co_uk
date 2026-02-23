@@ -1,0 +1,40 @@
+<template bsk-element="bsk-article-icon-stacked">
+  <style>
+    bsk-article-icon-stacked .card {
+      background-color: transparent;
+    }
+
+    bsk-article-icon-stacked .card-body {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: 1fr 1fr;
+      column-gap: 1rem;
+      row-gap: 0.5rem;
+      align-items: center;
+    }
+
+    bsk-article-icon-stacked svg {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    bsk-article-icon-stacked .card-title {
+      grid-column: 2;
+    }
+
+    bsk-article-icon-stacked p {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  </style>
+
+  <div class="card border-0 col-12 col-md-auto">
+    <div class="card-body">
+      <img
+        :src="imgSrc"
+        :alt="imgAlt"
+        class="mb-3" />
+      <h5 class="card-title mb-0">{{title}}</h5>
+      <p class="card-text mb-0">{{cardText}}</p>
+    </div>
+  </div>
+</template>

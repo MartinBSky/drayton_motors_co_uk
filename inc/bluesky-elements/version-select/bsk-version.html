@@ -1,0 +1,150 @@
+<template bsk-element="bsk-version">
+  <style>
+    bsk-version :is([slot="spec-items"] ul, .spec-items) {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      grid-template-rows: auto;
+    }
+
+    bsk-version:has(.modal.show) :is([slot="spec-items"] ul, .spec-items) {
+      column-gap: var(--bsk-spacer-3);
+      row-gap: var(--bsk-spacer-2);
+    }
+
+    @media only screen and (min-width: 768px) and (max-width: 1199px) {
+      bsk-version :is([slot="spec-items"] ul, .spec-items) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media only screen and (min-width: 1200px) {
+      bsk-version :is([slot="spec-items"] ul, .spec-items) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    bsk-version :is([slot="spec-items"] ul, .spec-items) li {
+      grid-column: auto / span 1;
+      padding: var(--bsk-spacer-2);
+    }
+
+    bsk-version:has(.modal.show) :is([slot="spec-items"] ul, .spec-items) li {
+      padding: var(--bsk-spacer-1);
+    }
+  </style>
+  <section
+    class="container py-5"
+    @vue:mounted="init($el)">
+    <div class="row">
+      <!-- Image Section : START -->
+      <div class="flex-c-col gap-3 mb-5">
+
+        <slot name="image"></slot>
+
+        <p class="text-center mb-0">
+          <small>Images shown for illustration purpose only</small>
+        </p>
+        <!-- Modal Trigger : START  -->
+        <span
+          v-if="is == 'modal'"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#versionModal"
+          >View Specs
+        </span>
+        <!-- Modal Trigger : END  -->
+      </div>
+      <!-- Image Section : END -->
+      <!-- Cap Data Cards : START -->
+      <div class="col-12 mb-5">
+        <slot name="data-cards"></slot>
+      </div>
+      <!-- Cap Data Cards : END -->
+      <!-- UCD link : START  -->
+      <div
+        v-if="is != 'modal'"
+        class="col-12">
+        <a
+          :href="usedVehiclePageUrl"
+          class="btn btn-primary d-block mx-auto"
+          style="width: fit-content"
+          >View Model</a
+        >
+      </div>
+      <!-- UCD link : END  -->
+    </div>
+  </section>
+  <!-- Specs Section : START -->
+  <section
+    v-show="is != 'modal'"
+    class="container pt-4 pb-5">
+    <h2 class="text-center mb-4">Specifications</h2>
+    <!-- <slot name="spec-items"></slot> -->
+    <ul
+      class="spec-items overflow-hidden position-relative"
+      ref="specNoModal"
+      :style="specsDynamicInlineStyles"
+      data-test="here">
+      <li v-for="spec in arrayFromCsv(specItems)">{{spec}}</li>
+    </ul>
+    <button
+      class="btn btn-outline-primary d-block mx-auto"
+      @click.prevent="toggleMoreSpecs($el)">
+      View {{showAllSpecs ? 'less' : 'all'}}
+    </button>
+  </section>
+  <!-- Specs Section : END -->
+  <!-- Modal Specs Section : START -->
+  <div
+    v-if="is == 'modal'"
+    class="modal fade"
+    id="versionModal"
+    ref="modal"
+    tabindex="-1"
+    aria-labelledby="versionModalLabel"
+    aria-hidden="true">
+    <div
+      class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
+      style="max-width: 960px">
+      <div class="modal-content">
+        <div class="modal-header align-items-start">
+          <div class="w-100 p-0">
+            <h3 class="mb-0 h2">{{currentVehicleModelVersion}}</h3>
+            <p class="mb-2">£{{price}}</p>
+            <slot name="modal-image"></slot>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+            style="transform: translateY(6px)"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Specs : START -->
+          <ul class="spec-items">
+            <li
+              v-for="spec in arrayFromCsv(specItems)"
+              :key="spec">
+              {{spec}}
+            </li>
+          </ul>
+          <!-- Specs : END -->
+        </div>
+        <div class="modal-footer">
+          <a
+            :href="modalCtaOneUrl"
+            class="btn btn-primary"
+            >Enquire</a
+          >
+          <a
+            :href="modalCtaTwoUrl"
+            class="btn btn-outline-primary"
+            >Test drive</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Specs Section : END -->
+</template>

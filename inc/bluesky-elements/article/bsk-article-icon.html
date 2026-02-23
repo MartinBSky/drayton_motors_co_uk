@@ -1,0 +1,49 @@
+<template bsk-element="bsk-article-icon">
+  <style>
+    bsk-article-icon .card {
+      background-color: transparent;
+    }
+
+    bsk-article-icon .card-body {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: 1fr 1fr;
+      column-gap: var(--bsk-spacer-3);
+      row-gap: var(--bsk-spacer-2);
+      align-items: center;
+      padding: var(--bsk-spacer-2);
+    }
+
+    bsk-article-icon svg {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    bsk-article-icon .card-title {
+      grid-column: 2;
+    }
+
+    bsk-article-icon p {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  </style>
+
+  <div class="card border-0 col-12 col-md-auto">
+    <div class="card-body text-start d-grid">
+      <img
+        :src="imgSrc"
+        :alt="imgAlt"
+        class="mb-0" />
+      <h5 class="card-title mb-0">{{title}}</h5>
+      <p
+        v-if="cardText"
+        class="card-text mb-0">
+        {{cardText}}
+      </p>
+      <a
+        v-if="linkUrl"
+        href="#"
+        class="stretched-link"></a>
+    </div>
+  </div>
+</template>

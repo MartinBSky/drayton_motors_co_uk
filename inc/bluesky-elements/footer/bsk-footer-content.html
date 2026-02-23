@@ -1,0 +1,35 @@
+<template bsk-element="bsk-footer-content">
+  <style>
+    bsk-footer-content[is="centered-links"] ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0rem;
+      margin-bottom: 0rem;
+    }
+
+    @media only screen and (min-width: 992px) {
+      bsk-footer-content[is="centered-links"] ul {
+        gap: 1.5rem;
+      }
+    }
+
+    @media only screen and (max-width: 991px) {
+      bsk-footer-content[is="centered-links"] li {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  </style>
+  <div class="footer__content">
+    <h6
+      v-if="title"
+      class="h6 fw-bold mb-0">
+      {{title}}
+    </h6>
+    <slot name="content"></slot>
+  </div>
+</template>

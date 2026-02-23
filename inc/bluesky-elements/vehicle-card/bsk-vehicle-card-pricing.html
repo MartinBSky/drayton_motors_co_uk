@@ -1,0 +1,138 @@
+<template bsk-element="bsk-vehicle-card-pricing">
+  <span
+    class="d-none"
+    @vue:mounted="init($el)"></span>
+  <style>
+    bsk-vehicle-card-pricing {
+      width: 100%;
+    }
+
+    bsk-vehicle-card-pricing p.list-view {
+      width: fit-content;
+    }
+
+    bsk-vehicle-card-pricing[is="bordered"] {
+      border-top: 1px solid var(--bs-gray-300);
+      border-bottom: 1px solid var(--bs-gray-300);
+    }
+
+    bsk-vehicle-card-pricing[is="bordered"] p {
+      padding-top: var(--bsk-spacer-3);
+      padding-bottom: var(--bsk-spacer-3);
+    }
+
+    bsk-vehicle-card-pricing[is="was-now-save"] p {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-rows: 1fr auto 1fr;
+      row-gap: var(--bsk-spacer-1);
+      column-gap: var(--bsk-spacer-2);
+    }
+
+    bsk-vehicle-card-pricing[is="was-now-save"] span {
+      grid-column: var(--grid-col);
+      grid-row: var(--grid-row);
+    }
+
+    bsk-vehicle-card-pricing[is="was-now-save"] .save {
+      font-weight: 600;
+      color: var(--bs-primary);
+    }
+
+    .was {
+      --grid-col: 1;
+      --grid-row: 1;
+    }
+
+    .now {
+      --grid-col: 1;
+      --grid-row: 2;
+    }
+
+    .save {
+      --grid-col: 1;
+      --grid-row: 3;
+    }
+
+    .separator {
+      --grid-col: 2;
+      --grid-row: 1 / span 3;
+    }
+
+    .monthly-top-text {
+      --grid-col: 3;
+      --grid-row: 1;
+    }
+
+    .monthly-price {
+      --grid-col: 3;
+      --grid-row: 2;
+    }
+
+    .monthly-bottom-text {
+      --grid-col: 3;
+      --grid-row: 3;
+    }
+  </style>
+
+  <div
+    v-if="is === 'default'"
+    class="d-flex flex-row gap-3 mb-0"
+    :class="[defaultPTagListViewStyles(), `justify-content-${position} text-${position}`]">
+
+    <div class="d-flex flex-column">
+      <span class="small">Price</span>
+      <span class="fw-bold fs-5">£{{formatThousands(price)}}</span>  
+    </div>
+    
+    <span class="border-1 border-end"></span>
+
+    <div class="d-flex flex-column">
+      <span class="small">Monthly</span>
+      <span class="fw-bold fs-5">£{{monthly}}pm</span>
+    </div>
+
+  </div>
+
+  <p
+    v-else-if="is === 'was-now-save'"
+    class="text-muted text-center justify-content-around mb-0"
+    :class="wasNowSavePTagListViewStyles()">
+    <span
+      class="was text-decoration-line-through"
+      :class="{'fs-6' : isListGrid()}">
+      was £{{formatThousands(was)}}
+    </span>
+
+    <span
+      class="now text-dark flex-c gap-1 fs-5"
+      :class="{'fs-5' : isListGrid()}">
+      now <b>£{{formatThousands(price)}}</b>
+    </span>
+
+    <span
+      class="save"
+      :class="{'fs-6' : isListGrid()}">
+      save £{{formatThousands(save)}}
+    </span>
+
+    <span class="separator border-1 border-end"></span>
+
+    <span
+      class="monthly-top-text"
+      :class="{'fs-6' : isListGrid()}">
+      Pay monthly
+    </span>
+
+    <span
+      class="monthly-price text-dark or flex-c gap-1 fs-5"
+      :class="{'fs-5' : isListGrid()}">
+      <b>£{{monthly}}</b>
+    </span>
+    <span
+      class="monthly-bottom-text"
+      :class="{'fs-6' : isListGrid()}"
+      >Per month</span
+    >
+  </p>
+</template>
