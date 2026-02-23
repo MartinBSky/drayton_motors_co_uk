@@ -1,0 +1,8 @@
+<template bsk-element="bsk-launch-video">
+    <a class="btn" :class="is =='buttons' ? 'btn-primary' : 'btn-blank p-0'" href="#video" data-fancybox
+        @click.prevent="goToVideo($el)"
+        data-fancybox :style="{unsetStylesWhenIconsOnly}" @vue:mounted="init($el)">
+        <i class="fa-regular fa-video" :class="{'p-0 me-0 me-lg-1' : is == 'buttons'}"></i>
+        <span v-if="is =='buttons'" class="d-none d-lg-inline-block">{{btnText}}</span>
+    </a>
+</template>
