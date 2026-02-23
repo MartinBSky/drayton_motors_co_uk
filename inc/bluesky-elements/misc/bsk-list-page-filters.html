@@ -1,0 +1,72 @@
+<template bsk-element="bsk-list-page-filters">
+    <style>
+        bsk-list-page-filters {
+            display: flex;
+            width: 100%;
+        }
+
+        bsk-list-page-filters .not-aside {
+            width: max(50vw, 800px);
+        }
+
+        bsk-list-page-filters .not-aside label {
+            margin-bottom: 0rem;
+        }
+
+        bsk-list-page-filters .not-aside :is(label, .form-select) {
+            width: 100%;
+        }
+
+        @media only screen and (min-width: 768px) {
+            bsk-list-page-filters {
+                justify-content: flex-end;
+            }
+
+            bsk-list-page-filters .not-aside label {
+                align-items: flex-end;
+            }
+
+            bsk-list-page-filters .not-aside :is(label, .form-select) {
+                width: 25%;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)"
+        :class="{'d-flex flex-wrap justify-content-end gap-2 gap-md-3 not-aside': !isAside, 'w-100 flex-c-col align-items-start gap-1' : isAside}">
+        <label class="form-label flex-c-col"
+            :class="{'align-items-start align-items-md-end': !isAside}"
+            for="offers-category">{{labelText}}</label>
+        <select v-if="franchiseFilters"
+            ref="franchiseSelect"
+            name="franchise-category"
+            id="franchise-category"
+            class="form-select"
+            @change="fetchFilteredCardsByBrand($el)">
+            <option id="all"
+                value="all">
+                All Brands
+            </option>
+            <option v-for="franchiseFilter in franchiseFiltersArr"
+                :key="franchiseFilter"
+                :id="returnKebabCaseValue(franchiseFilter)"
+                :value="franchiseFilter">
+                {{franchiseFilter}}
+            </option>
+        </select>
+        <select id="offers-category"
+            ref="select"
+            class="form-select"
+            @change="filterCardsByOption($el)">
+            <option id="all"
+                value="all">
+                All Offers
+            </option>
+            <option v-for="filter in filtersArr"
+                :key="filter"
+                :id="returnKebabCaseValue(filter)"
+                :value="filter">
+                {{filter}}
+            </option>
+        </select>
+    </div>
+</template>
