@@ -1,0 +1,53 @@
+<template bsk-element="bsk-ucr-list-grid-toggle">
+  <style>
+    bsk-ucr-list-grid-toggle {
+      display: block;
+    }
+
+    bsk-ucr-list-grid-toggle :is(span, path) {
+      transition: 250ms;
+    }
+
+    bsk-ucr-list-grid-toggle .active {
+      border-color: var(--bs-gray-500) !important;
+    }
+
+    bsk-ucr-list-grid-toggle .active path {
+      /* fill: var(--bs-primary); */
+      fill: var(--bs-dark);
+    }
+  </style>
+
+  <div class="flex-c gap-2">
+    <span
+      class="border border-1 rounded-1 p-2 px-3 bg-light"
+      @click="store.ucr.gridType = 'list'"
+      :class="store.ucr.gridType == 'list' ? 'active' : ''"
+      style="cursor: pointer"
+    >
+      <i class="fs-6 fa-regular fa-list-ul"></i>
+    </span>
+    <span
+      class="border border-1 rounded-1 p-2 px-3 bg-light"
+      @click="store.ucr.gridType = 'grid'"
+      :class="store.ucr.gridType == 'grid' ? 'active' : ''"
+      style="cursor: pointer"
+    >
+      <i class="fs-6 fa-regular fa-th-large"></i
+    ></span>
+  </div>
+
+  <!-- <ul class="nav nav-segment toggler" >
+        <li class="list-inline-item" style="cursor: pointer;">
+          <a @click.prevent="store.ucr.gridType = 'list'" class="nav-link" title="Grid View"
+            >
+            <i class="fs-6 fa-regular fa-list-ul" ></i>
+          </a>
+        </li>
+        <li class="list-inline-item" style="cursor: pointer;">
+          <a @click.prevent="store.ucr.gridType = 'grid'" class="nav-link" title="List View" >
+            <i class="fs-6 fa-regular fa-table-list" ></i>
+          </a>
+        </li>
+      </ul> -->
+</template>
