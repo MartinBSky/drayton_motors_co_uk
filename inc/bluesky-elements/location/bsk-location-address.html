@@ -1,0 +1,15 @@
+<template bsk-element="bsk-location-logo">
+    <a href="">
+        <img :src="imgSrc" :alt="imgAlt" class="mb-0">
+    </a>
+</template>
+<template bsk-element="bsk-location-address">
+    <address class="mb-0">
+        <span v-for="(line, index) in address.split(',')">{{line}}
+            <span v-if="index + 1 != address.split(',').length">,</span>
+            <br v-if="is != 'centered'">
+        </span>
+    </address>
+</template>
+
+

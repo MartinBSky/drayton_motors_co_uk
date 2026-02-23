@@ -1,0 +1,21 @@
+@font-face {
+  font-family: "uknumberplateregular";
+  src: url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff2")
+      format("woff2"),
+    url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff")
+      format("woff"),
+    url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.ttf")
+      format("truetype"),
+    url("/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.svg#uknumberplateregular")
+      format("svg");
+  // url('/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot?#iefix') format('embedded-opentype'), TODO: Get this font
+  // src: url('/core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot'); TODO: Get this font
+  font-weight: normal;
+  font-style: normal;
+}
+
+// additional util class
+.fw-semi,
+.fw-semibold {
+  font-weight: 600 !important;
+}

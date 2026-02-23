@@ -1,0 +1,27 @@
+.gallery {
+    > a:not(:first-child) {
+        display: none;
+    }
+}
+
+.gallery-thumbs {
+    > img:not(:first-child),
+    > picture:not(:first-child) {
+        display: none;
+    }
+}
+
+.ucd-ctas-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 0.5rem;
+    .btn {
+        width: 100%;
+        max-width: 28rem;
+        margin: auto;
+    }
+}
+
+span:has([id*="VehicleViewCount"]:empty) {
+    display: none;
+}

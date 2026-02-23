@@ -1,0 +1,21 @@
+// helps with CLS - change values and breakpoints to match your design
+.home-slider {
+    min-height: 290px;
+
+    @include media-breakpoint-up(md) {
+        min-height: clamp(300px, 10vh, 400px);
+    }
+
+    @include media-breakpoint-up(lg) {
+        min-height: clamp(400px, 10vh, 500px);
+
+        //setting min-height for video banner
+        &:has(.slick-current .banner__video-wrapper) {
+            min-height: 410px !important;
+        }
+    }
+
+    @include media-breakpoint-up(xl) {
+        min-height: clamp(500px, 10vh, 600px);
+    }
+}
