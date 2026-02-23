@@ -1,0 +1,65 @@
+<template bsk-element="bsk-mega-menu">
+    <style>
+        /* Base element styles */
+        bsk-mega-menu {
+            display: block;
+        }
+
+        /* XL screens and up (min-width: 1200px) */
+        @media (min-width: 1200px) {
+
+            bsk-mega-menu,
+            bsk-mega-menu>*,
+            bsk-mega-menu .navbar-nav,
+            bsk-mega-menu .navbar-nav .nav-item {
+                position: static;
+            }
+
+            bsk-mega-menu .navbar-nav .dropdown-menu {
+                margin-top: -1px;
+                position: absolute;
+                left: 0;
+                top: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(auto-fit, minmax(200px, calc(20% - 1rem)));
+                justify-content: center;
+                gap: var(--bsk-spacer-3);
+                overflow: hidden;
+                padding: var(--bsk-spacer-3);
+                width: 100vw;
+                clip-path: inset(0 0 100% 0);
+                visibility: hidden;
+                transition: clip-path 0.5s ease-in-out, visibility 0.5s;
+                z-index: 9999;
+                border: 0;
+                border-radius: 0;
+                border-top: 1px solid var(--bs-gray-300);
+            }
+
+            bsk-mega-menu .navbar-nav .dropdown-menu .dropdown-item {
+                text-align: center;
+                border: 1px solid var(--bs-gray-300);
+                padding: var(--bsk-spacer-5) var(--bsk-spacer-3);
+                white-space: normal;
+                height: 100%;
+            }
+
+            /* Hide non-link elements*/
+            bsk-mega-menu .navbar-nav .dropdown-menu li:has(hr),
+            bsk-mega-menu .navbar-nav .dropdown-menu li:not(:has(a)) {
+                display: none;
+            }
+
+            /* Show state for dropdown menu */
+            bsk-mega-menu .navbar-nav .dropdown-menu.show {
+                clip-path: inset(0 0 0 0);
+                visibility: visible;
+            }
+        }
+    </style>
+    <div tabindex="-1"
+        id="mega-navigation"
+        aria-labelledby="main-navigationLabel">
+        <slot name="mega-nav"></slot>
+    </div>
+</template>
