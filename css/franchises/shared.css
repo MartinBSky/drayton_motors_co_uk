@@ -1,0 +1,44 @@
+/*
+
+If you DO NOT want any of the styles below to apply for any franchise,
+add a :not() pseudo-class to the body selector for that ruleset below
+
+--------
+Example
+--------
+
+body:not(.peugeot) a:not(.btn) {
+    color: var(--franchise-primary);
+}
+
+*/
+
+
+body form {
+    /* nested in form tag to bump specifity by smallest amount poss
+    while overriding reboot.scss in local and deployed envs */
+    font-family: var(--franchise-font-family, var(--bs-body-font-family));
+}
+
+body :is(.btn-primary, .umb-grid .tl-grid-card a, .umb-grid ._vm_btn--primary) {
+    background-color: var(--franchise-primary, var(--bs-primary));
+    border-color: var(--franchise-primary, var(--bs-primary));
+    color: var(--franchise-primary-button-text, var(--bs-white));
+}
+
+body :is(.btn-primary, .umb-grid .tl-grid-card a, .umb-grid ._vm_btn--primary):hover {
+    background-color: var(--franchise-hover-bg, var(--bs-dark));
+    border-color: var(--franchise-hover-text, var(--bs-dark));
+}
+
+body a:not(.btn) {
+    color: var(--franchise-primary);
+}
+
+body .text-primary {
+    color: var(--franchise-primary) !important;
+}
+
+body .bg-primary {
+    background-color: var(--franchise-primary) !important;
+}
