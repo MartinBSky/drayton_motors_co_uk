@@ -1,0 +1,45 @@
+.car-not-found {
+
+    .bg-continue-search {
+        background-image: url("/assets/img/backgrounds/continue-search.jpg");
+    }
+
+    @media only screen and (width <= 767px) {
+
+        .page-title {
+            padding: 0 85px;
+
+            h1 {
+                font-size: var(--bsk-h4-font-size);
+                line-height: 27px;
+            }
+
+            h3 {
+                font-size: var(--bsk-h6-font-size) !important;
+                margin-top: var(--bsk-spacer-3);
+                font-weight: normal;
+                line-height: 26px;
+            }
+        }
+
+        #YouMightLike {
+            margin-top: 40px;
+
+            .slider-wrapper {
+                background-color: $light;
+                border-top: 1px solid $border-color;
+                border-bottom: 1px solid $border-color;
+                padding: var(--bsk-spacer-5) var(--bsk-spacer-3);
+
+                .slick-dots {
+                    margin-bottom: 0px;
+                }
+            }
+
+            .bg-continue-search {
+                margin-top: 82px !important;
+                font-size: var(--bsk-h4-font-size);
+            }
+        }
+    }
+}
