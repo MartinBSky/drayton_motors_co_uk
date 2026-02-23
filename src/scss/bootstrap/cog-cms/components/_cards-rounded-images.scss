@@ -1,0 +1,38 @@
+// specific styles when rounded-images class is used on section via cms
+
+div.rounded-images > .tl-grid-cards {
+
+    .tl-grid-cards__row {
+      display: grid;
+      row-gap: var(--bsk-spacer-2);
+      column-gap: var(--bsk-spacer-0);
+
+      @media only screen and (width >= 62rem) {
+        gap: var(--bsk-spacer-4);
+      }
+
+      justify-content: center;
+      flex-wrap: wrap;
+      grid-template-columns: repeat(auto-fit, minmax(11.25rem, 1fr));
+    }
+
+    .tl-grid-card {
+
+      &__image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      &__body {
+
+        a {
+          display: none;
+        }
+
+        p {
+          margin-bottom: var(--bsk-spacer-0);
+        }
+      }
+    }
+  }

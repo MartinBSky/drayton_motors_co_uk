@@ -1,0 +1,6 @@
+*.aspx
+*.ascx
+*.yml
+*.vb
+node_modules
+/src/scss/_variables.scss

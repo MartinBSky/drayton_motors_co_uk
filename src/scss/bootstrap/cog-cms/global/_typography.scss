@@ -1,0 +1,48 @@
+p {
+  line-height: 1.75em;
+}
+
+/* COGCMS - Blockquote */
+
+blockquote {
+  background-color: #f7f7f7;
+  padding: var(--bsk-spacer-5);
+  text-align: center;
+
+  p {
+    font-size: var(--bsk-h5-font-size);
+    margin-bottom: var(--bsk-spacer-3);
+  }
+}
+
+.text-align-center {
+
+  @extend .text-center;
+}
+
+.text-align-left {
+
+  @extend .text-start;
+}
+
+.text-align-right {
+
+  @extend .text-end;
+}
+
+
+// limit text width and centre when in multi-column layout
+
+:is(.col-lg-3, .col-lg-4) {
+
+  p {
+    max-width: 64ch;
+    margin: auto;
+  }
+}
+
+// set margin-bottom to 0rem for last p in a section, or last prior to .c class
+
+p:is(:last-child, p:last-child:has(+ .c)) {
+  margin-bottom: 0rem;
+}
