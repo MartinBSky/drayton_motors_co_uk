@@ -1,0 +1,86 @@
+<template bsk-element="bsk-cta-section">
+    <style>
+        bsk-cta-section .cta-section__img {
+            /* aspect-ratio: var(--cta-section-aspect-ratio); */
+            object-fit: cover;
+        }
+
+        bsk-cta-section .input-group {
+            gap: 0.5rem;
+        }
+
+        @media only screen and (max-width: 767px) {
+            bsk-cta-section {
+                text-align: center;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            bsk-cta-section .cta-section__img {
+                aspect-ratio: var(--cta-section-aspect-ratio);
+            }
+
+            bsk-cta-section .input-group .form-control--cta-section {
+                flex: 0 0 auto;
+                width: 58.33333333%;
+            }
+        }
+    </style>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 col-md-5 px-0">
+                <img class="cta-section__img img-fluid"
+                    :style="{ '--cta-section-aspect-ratio' : aspectRatio }"
+                    :src="imgSrc"
+                    :alt="bodyText" />
+            </div>
+            <div class="col-12 col-md-6 ms-auto px-0">
+                <div class="flex-c-col gap-3 p-5 p-md-2 p-lg-0 align-items-md-start w-100 h-100">
+                    <h3 class="mb-0">{{title}}</h3>
+                    <p class="mb-0"
+                        style="max-width: 78ch">
+                        {{bodyText}}
+                    </p>
+                    <div v-if="is == 'part-exchange' || is == 'service-booking'"
+                        class="input-group row row-cols-1 row-cols-lg-12 gap-lg-4"
+                        style="max-width: 550px; padding-left: 0.8rem">
+                        <input ref="regInput"
+                            type="text"
+                            class="form-control form-control--cta-section rounded-1 col col-lg-7"
+                            placeholder="Enter your registration..."
+                            aria-label="Enter your registration..." />
+                        <input v-if="is == 'service-booking'"
+                            ref="mileage"
+                            type="text"
+                            id="mileage-input"
+                            class="form-control rounded-1 col col-lg-5"
+                            placeholder="Mileage"
+                            aria-label="Mileage" />
+                        <button class="btn btn-secondary rounded-1 col col-lg-auto"
+                            type="button"
+                            @click.prevent="redirectWithInputValues">
+                            {{btnText}}
+                        </button>
+                    </div>
+                    <div v-else-if="is == 'find-us' || is == 'find-us-used'"
+                        class="input-group row row-cols-1 row-cols-lg-12 gap-lg-4"
+                        style="max-width: 550px; padding-left: 0.8rem">
+                        <input ref="postcodeinput"
+                            type="text"
+                            id="postcode-input"
+                            class="form-control rounded-1 col col-lg-5"
+                            placeholder="Enter your postcode"
+                            aria-label="postcode-input" />
+                        <button @click.prevent="redirectWithPostcode"
+                            class="btn btn-secondary rounded-1 col col-lg-auto">
+                            {{btnText}}
+                        </button>
+                    </div>
+                    <a v-else
+                        href="/"
+                        class="btn btn-secondary mb-0">{{btnText}}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

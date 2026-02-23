@@ -1,0 +1,22 @@
+<template bsk-element="bsk-standard-carousel">
+    <style>
+        bsk-standard-carousel .slick-arrow {
+            width: fit-content;
+        }
+
+        bsk-standard-carousel .carousel-control-next {
+            right: 2rem;
+        }
+
+        bsk-standard-carousel .carousel-control-prev {
+            left: 2rem;
+        }
+
+        bsk-standard-carousel .slick-arrow path {
+            fill: var(--bs-primary);
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <slot name="cards"></slot>
+    </div>
+</template>

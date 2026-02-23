@@ -1,0 +1,34 @@
+@import "./maps/headings-type-scale";
+
+@import "./maps/headings-type-scale-lg";
+
+@import "./maps/display-type-scale";
+
+@import "./maps/display-type-scale-lg";
+
+:root {
+
+  @for $i from 1 through 6 {
+    --bsk-h#{$i}-font-size: #{map-get($bsk-headings-type-scale, $i)};
+  }
+
+  @for $i from 1 through 6 {
+    --bsk-display-#{$i}-font-size: #{map-get($bsk-display-type-scale, $i)};
+  }
+}
+
+// override the default font-sizes with the lg font-sizes at lg breakpoint
+
+@media only screen and (width >= 992px) {
+
+  :root {
+
+    @for $i from 1 through 6 {
+      --bsk-h#{$i}-font-size: #{map-get($bsk-headings-type-scale-lg, $i)};
+    }
+
+    @for $i from 1 through 6 {
+      --bsk-display-#{$i}-font-size: #{map-get($bsk-display-type-scale-lg, $i)};
+    }
+  }
+}
