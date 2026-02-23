@@ -1,0 +1,12 @@
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-actions.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-body.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-features.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-icon.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-img-count.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-img.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-location.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-pricing.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-sash.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-specs.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card-titles.html" -->
+<!--#include file="/inc/bluesky-elements/vehicle-card/bsk-vehicle-card.html" -->

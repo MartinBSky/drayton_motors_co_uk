@@ -1,0 +1,80 @@
+<template bsk-element="bsk-representative-example">
+    <style>
+        bsk-representative-example .umb-grid .grid-section>div {
+            margin: 0 !important;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table {
+            height: auto !important;
+            width: fit-content !important;
+            margin: 0 auto;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table td {
+            padding: var(--bsk-spacer-2) var(--bsk-spacer-4) !important;
+            border: 0;
+            height: 1.5rem !important;
+            line-height: 1 !important;
+            white-space: nowrap;
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-representative-example .umb-grid .grid-section table td {
+                padding-right: var(--bsk-spacer-6) !important;
+            }
+        }
+
+        bsk-representative-example .umb-grid .grid-section table td:first-child {
+            padding-left: 0 !important;
+            min-width: 20ch;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table td:not(:last-child, :first-child) {
+            border-right: 1px solid #DEE2E6;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table tr {
+            height: auto !important;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table tr:first-child td {
+            vertical-align: bottom;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table tr:first-child td:first-child {
+            font-weight: 600;
+            color: var(--bs-dark);
+        }
+
+        bsk-representative-example .umb-grid .grid-section table tr:first-child td:not(:first-child) {
+            font-size: 0.875rem;
+        }
+
+        bsk-representative-example .umb-grid .grid-section table tr:last-child td:not(:first-child) {
+            font-weight: 600;
+            color: var(--bs-dark);
+        }
+
+        bsk-representative-example .scroll-container {
+            max-width: 100%;
+            overflow: auto;
+        }
+
+        bsk-representative-example .scroll-arrow {
+            position: absolute;
+            right: var(--bsk-spacer-6);
+        }
+    </style>
+    <div class="container-xxl px-4 overflow-hidden position-relative"
+        @vue:mounted="init($el)">
+        <div class="scroll-container bg-white px-4"
+            :class="hasScroll ? 'pt-4 pb-6' : 'py-4'">
+            <slot name="grid"></slot>
+            <div ref="scroll-arrow"
+                v-if="hasScroll"
+                class="scroll-arrow d-flex justify-content-end pt-2">
+                <i class="fa-regular fa-arrows-left-right text-dark"></i>
+            </div>
+        </div>
+    </div>
+</template>

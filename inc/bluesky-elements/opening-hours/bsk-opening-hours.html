@@ -1,0 +1,295 @@
+<template bsk-element="bsk-opening-hours">
+    <style>
+        bsk-opening-hours:not([is="map"], [is="tabs"]) .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--bsk-spacer-5);
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-opening-hours:not([is="map"], [is="tabs"]) .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        bsk-opening-hours[is="map"] .hours-tabs__outer {
+            grid-template-columns: 1fr;
+            gap: var(--bsk-spacer-5);
+        }
+
+        bsk-opening-hours[is="map"] .hours-tabs__outer>* {
+            width: 100%;
+        }
+
+        bsk-opening-hours[is="map"] .hours-tabs__inner {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 5rem auto;
+        }
+
+        bsk-opening-hours[is="map"] [slot="iframe"] {
+            width: 100%;
+        }
+
+        bsk-opening-hours[is="map"] iframe {
+            max-height: 18rem;
+        }
+
+        @media only screen and (min-width: 992px) and (max-width: 1199px) {
+            bsk-opening-hours[is="map"] iframe {
+                max-height: 100%;
+            }
+        }
+
+        @media only screen and (max-width: 575px) {
+            bsk-opening-hours[is="map"] .hours-tabs__inner {
+                grid-template-columns: 1fr;
+                gap: var(--bsk-spacer-5);
+            }
+
+            bsk-opening-hours[is="map"] .hours-tabs__inner>div:nth-of-type(2) {
+                grid-column: 1 / 3;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            bsk-opening-hours[is="map"] .hours-tabs__outer {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            bsk-opening-hours[is="map"] .hours-tabs__iframe {
+                align-items: flex-end;
+            }
+        }
+
+        @media only screen and (min-width: 1600px) {
+            bsk-opening-hours iframe {
+                max-height: 18rem;
+            }
+        }
+
+        bsk-opening-hours[is="tabs"] .hours-tabs__outer {
+            grid-template-columns: 1fr;
+            gap: var(--bsk-spacer-5);
+        }
+
+        bsk-opening-hours[is="tabs"] .hours-tabs__outer>* {
+            width: 100%;
+        }
+
+        bsk-opening-hours[is="tabs"] .hours-tabs__inner {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 5rem auto;
+        }
+
+        bsk-opening-hours[is="tabs"] [slot^="card"] .d-grid {
+            padding: var(--bsk-spacer-4);
+        }
+
+        bsk-opening-hours[is="tabs"] [slot="iframe"] {
+            width: 100%;
+        }
+
+        bsk-opening-hours[is="tabs"] iframe {
+            max-height: 24rem;
+        }
+
+        @media only screen and (max-width: 575px) {
+            bsk-opening-hours[is="tabs"] .hours-tabs__inner {
+                grid-template-columns: 1fr;
+                gap: var(--bsk-spacer-5);
+            }
+
+            bsk-opening-hours[is="tabs"] .hours-tabs__inner>div:nth-of-type(2) {
+                grid-column: 1 / 3;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            bsk-opening-hours[is="tabs"] .hours-tabs__outer {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            bsk-opening-hours[is="tabs"] .hours-tabs__iframe {
+                align-items: flex-end;
+            }
+        }
+
+        @media only screen and (min-width: 1600px) {
+            bsk-opening-hours[is="tabs"] iframe {
+                max-height: 18rem;
+            }
+        }
+
+        @media only screen and (min-width: 992px) and (max-width: 1199px) {
+            bsk-opening-hours[is="tabs"] iframe {
+                max-height: 100%;
+            }
+        }
+
+        bsk-opening-hours[is="simple"] .hours-simple__inner {
+            grid-template-columns: 1fr;
+            grid-template-rows: 5rem auto;
+        }
+
+        @media only screen and (max-width: 575px) {
+            bsk-opening-hours[is="simple"] .hours-simple__inner {
+                grid-template-columns: 1fr;
+                gap: 0rem;
+            }
+
+            bsk-opening-hours[is="simple"] .hours-simple__inner>div:nth-of-type(2) {
+                grid-column: 1 / 3;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            .hours-simple__cards {
+                grid-column: 1 / 3;
+            }
+        }
+
+        bsk-opening-hours[is="simple"] .slick-slider .slick-slide {
+            margin: 0rem;
+        }
+
+        bsk-opening-hours[is="simple"] .slick-slider .slick-dots {
+            position: relative;
+            margin: 0rem;
+        }
+    </style>
+    <div class="container-fluid bg-light py-5"
+        @vue:mounted="init($el)">
+        <!-- maps or tabs : START -->
+        <div v-if="is === 'map' || is === 'tabs'"
+            class="container hours-tabs">
+            <div class="hours-tabs__outer d-grid">
+                <section class="hours-tabs__inner d-grid">
+                    <!-- title : START -->
+                    <div style="grid-column: 1 / 3">
+                        <h2>{{title}}</h2>
+                        <hr class="mb-0 mb-sm-4"
+                            style="background-color: #b4b4b4" />
+                    </div>
+                    <!-- title : END -->
+                    <!-- single card (goes with map variant) : START -->
+                    <section v-if="is === 'map'"
+                        style="grid-column: 1 / 3">
+                        <slot name="card-one"></slot>
+                    </section>
+                    <!-- single card (goes with map variant) : END -->
+                    <!-- tabs : START -->
+                    <section v-else-if="is === 'tabs'"
+                        style="grid-column: 1 / 3">
+                        <!-- nav-tabs : START -->
+                        <nav>
+                            <div class="nav nav-tabs"
+                                id="nav-tab"
+                                role="tablist">
+                                <button class="nav-link active"
+                                    id="card-one-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#card-one"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="card-one"
+                                    aria-selected="true">
+                                    {{tabOne}}
+                                </button>
+                                <button class="nav-link"
+                                    id="card-two-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#card-two"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="card-two"
+                                    aria-selected="false">
+                                    {{tabTwo}}
+                                </button>
+                                <button class="nav-link"
+                                    id="card-three-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#card-three"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="card-three"
+                                    aria-selected="false">
+                                    {{tabThree}}
+                                </button>
+                            </div>
+                        </nav>
+                        <!-- nav-tabs : END -->
+                        <!-- tab-content : START -->
+                        <div class="tab-content bg-white"
+                            id="openingHoursTabContent">
+                            <!-- tab-pane : START -->
+                            <div class="tab-pane fade show active"
+                                id="card-one"
+                                role="tabpanel"
+                                aria-labelledby="card-one-tab">
+                                <slot name="card-one"></slot>
+                            </div>
+                            <!-- tab-pane : END -->
+                            <!-- tab-pane : START -->
+                            <div class="tab-pane fade"
+                                id="card-two"
+                                role="tabpanel"
+                                aria-labelledby="card-two-tab">
+                                <slot name="card-two"></slot>
+                            </div>
+                            <!-- tab-pane : END -->
+                            <!-- tab-pane : START -->
+                            <div class="tab-pane fade"
+                                id="card-three"
+                                role="tabpanel"
+                                aria-labelledby="card-three-tab">
+                                <slot name="card-three"></slot>
+                            </div>
+                            <!-- tab-pane : END -->
+                        </div>
+                        <!-- tab-content : END -->
+                    </section>
+                    <!-- tabs : END -->
+                </section>
+                <section class="hours-tabs__iframe d-flex flex-nowrap">
+                    <slot name="iframe"></slot>
+                </section>
+            </div>
+        </div>
+        <!-- maps or tabs : END-->
+        <!-- simple 3 col : START -->
+        <div v-else-if="is === 'simple'"
+            class="container hours-simple">
+            <section class="hours-simple__inner d-grid">
+                <!-- title : START -->
+                <div style="grid-column: 1 / 3">
+                    <h2>{{title}}</h2>
+                    <hr class="mb-0 mb-sm-4"
+                        style="background-color: #b4b4b4" />
+                </div>
+                <!-- title : END -->
+                <!-- cards : START -->
+                <section class="hours-simple__cards row row-cols-1 row-cols-lg-3 gap-lg-0"
+                    ref="slider"
+                    style="grid-column: 1 / 3">
+                    <slot name="card-one"></slot>
+                    <slot name="card-two"></slot>
+                    <slot name="card-three"></slot>
+                </section>
+                <!-- cards : END -->
+            </section>
+        </div>
+        <!-- simple 3 col : END -->
+        <!-- default : START -->
+        <div v-else
+            class="container">
+            <h2>{{title}}</h2>
+            <hr class="mb-4"
+                style="background-color: #b4b4b4" />
+            <div class="card-grid">
+                <slot name="card-one"></slot>
+                <slot name="card-two"></slot>
+            </div>
+        </div>
+        <!-- default : END -->
+    </div>
+</template>

@@ -1,0 +1,48 @@
+@include media-breakpoint-up(xl) {
+
+    html {
+
+    .navbar-nav .nav-item {
+        position: static;
+    }
+
+    .navbar-nav .dropdown-menu {
+        margin: 0!important;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        display: grid!important;
+        grid-template-columns: repeat(auto-fit, minmax(200px, calc(20% - 1rem))); // Responsive columns
+        justify-content: center;
+        gap: 1rem;
+        overflow: hidden;
+        padding: 1rem 2rem;
+        width: 100vw;
+        clip-path: inset(0 0 100% 0); // Initial closed state
+        visibility: hidden;
+        transition: clip-path 0.5s ease-in-out, visibility 0.5s;
+        z-index: 1000;
+        border: 0;
+        border-radius: 0;
+
+        .dropdown-item {
+            text-align: center;
+            border: 1px solid var(--bs-gray-300);
+            padding: 2rem 1rem;
+            white-space: normal;
+        }
+
+        li:has(hr), li:not(:has(a)) {
+            display: none;
+        }
+    }
+
+    // Show state for dropdown menu
+
+    .navbar-expand-xl .navbar-nav .dropdown-menu.show {
+        clip-path: inset(0 0 0 0); // Expands smoothly
+        visibility: visible;
+    }
+
+}
+}
