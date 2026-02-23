@@ -1,0 +1,21 @@
+// Rem output with px fallback
+@mixin font-size($sizeValue: 1) {
+	font-size: ($sizeValue * 16) * 1px;
+	font-size: $sizeValue * 1rem;
+}
+
+/* Text Overflow */
+@mixin text-ellipsis {
+	overflow: hidden;
+	text__overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// Text truncate
+// Requires inline-block or block for proper styling
+@mixin text-truncate() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

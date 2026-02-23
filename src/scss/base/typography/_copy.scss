@@ -1,0 +1,43 @@
+@use "../mixins";
+@use "../../theme/variables/colors";
+@use "../../theme/variables/typography";
+
+p {
+	margin-bottom: 1.5em;
+}
+
+a {
+  color: colors.$link;
+	&:visited {
+		color: colors.$link--visited;
+	}
+  &:hover {
+    color: colors.$link--hover;
+  }
+}
+
+pre {
+	background: colors.$background--pre;
+	font-family: typography.font(pre);
+	@include mixins.font-size(0.9375);
+	line-height: typography.line-height(pre);
+	margin-bottom: 1.6em;
+	max-width: 100%;
+	overflow: auto;
+	padding: 1.6em;
+}
+
+code, kbd, tt, var {
+	font-family: typography.font(code);
+	@include mixins.font-size(0.9375);
+}
+
+abbr, acronym {
+	border-bottom: 1px dotted colors.$abbr__border;
+	cursor: help;
+}
+
+mark, ins {
+	background: colors.$background--ins;
+	text-decoration: none;
+}

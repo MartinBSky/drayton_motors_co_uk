@@ -1,0 +1,45 @@
+@import "../theme/variables";
+
+// Functions
+// Description: All globally defined SCSS functions
+
+// Name: default-margin
+// Descriptions: Makes accessing default margins easier
+// Usage:
+//    margin: default-margin("xl")
+//    margin: default-margin("lg", "x")
+@function default-margin($size: "xl", $orientation){
+  @if $orientation {
+    @return $margin-values($orientation, $size);
+  }
+  @return $margin-values("x", $size), $margin-values("y", $size);
+}
+
+// Name: default-padding
+// Descriptions: Makes accessing default paddings easier
+// Usage:
+//    margin: default-padding("xl")
+//    margin: default-padding("lg", "x")
+@function default-padding($size: "xl", $orientation){
+  @if $orientation {
+    @return $padding-values($orientation, $size);
+  }
+  @return $padding-values("x", $size), $padding-values("y", $size);
+}
+
+// Name: default-border
+// Descriptions: Makes accessing default borders easier
+// Usage:
+//    margin: default-border("xl")
+//    margin: default-border("lg", "x")
+@function default-border($size: "xl", $orientation){
+  @if $orientation {
+    @return $border-values($orientation, $size);
+  }
+  @return $border-values("x", $size), $border-values("y", $size);
+}
+
+// Unicode converter for scss
+@function unicode($str) {
+	@return unquote("\"")+unquote(str-insert($str, "\\", 1))+unquote("\"");
+}

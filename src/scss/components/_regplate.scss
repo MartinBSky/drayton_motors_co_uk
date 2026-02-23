@@ -1,0 +1,11 @@
+// regplate
+.bg_regplate,
+.regplate-bg,
+.form-control.bg_regplate {
+  font-family: "uknumberplateregular";
+  background: url("../img/valuation/numberplate-bg.gif") no-repeat scroll left center #fff;
+  background-size: contain;
+  text-transform: uppercase;
+  font-size: 26px;
+  padding-left: 45px;
+}

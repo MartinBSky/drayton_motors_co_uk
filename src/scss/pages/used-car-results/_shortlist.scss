@@ -1,0 +1,15 @@
+@use "../../base/extends";
+
+.used-car-shortlist {
+  & > div {
+    display: flex;
+  }
+}
+
+.shortlist-record {
+  @extend %default-padding;
+  display: flex;
+  > * {
+    @extend %default-margin-right;
+  }
+}

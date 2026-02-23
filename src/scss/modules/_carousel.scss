@@ -1,0 +1,131 @@
+@use "../base/functions";
+
+/*
+// ## Carousel
+// --------------------------------------------------
+*/
+
+/* 
+Slider prev/next -
+Used across all sliders on the site.
+*/
+.slick-prev, .slick-next {
+	font-size: 0;
+	line-height: 0;
+	position: absolute;
+	top: 50%;
+	display: block;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	-webkit-transform: translate(0, -50%);
+	-ms-transform: translate(0, -50%);
+	transform: translate(0, -50%);
+	cursor: pointer;
+	color: transparent;
+	border: none;
+	outline: none;
+	background: transparent;
+	z-index: 1;
+}
+
+.slick-prev:before, .slick-next:before {
+	font-family: 'mbblueskyicons';
+	font-size: 20px;
+	line-height: 1;
+	opacity: .75;
+	color: #333;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/*
+Font Icon for prev button
+*/
+.slick-prev:before {
+	content: functions.unicode("e905");
+}
+
+/*
+Font Icon for next button
+*/
+.slick-next:before {
+	content: functions.unicode("e906");
+}
+
+.slick-next {
+	right: -25px;
+}
+
+.slick-prev {
+	left: -25px;
+}
+
+.slick-list {
+	margin: 0 -15px;
+}
+.slick-slide {
+	margin: 30px 15px;
+}
+
+/* 
+Slider dots -
+Used across all sliders on the site.
+*/
+.slick-dots {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin: 2rem 0 0;
+	list-style: none;
+	text-align: center;
+	li {
+		cursor: pointer;
+		display: inline-block;
+		margin: 0 .5rem .5rem;
+		padding: 0;
+
+		button {
+			background: transparent;
+			border: 1px solid #dee2e6;
+			-webkit-border-radius: 50%;
+			-moz-border-radius: 50%;
+			border-radius: 50%;
+			color: transparent;
+			cursor: pointer;
+			display: block;
+			font-size: 0;
+			line-height: 0;
+			outline: none;
+			padding: 0;
+			width: 1.6rem;
+			height: 1rem;
+			width: 1rem;
+		}
+		&.slick-active button {
+			background: #369;
+			border-color: #369;
+		}
+	}
+
+}
+
+/*
+// ## Vehicle carousel
+// --------------------------------------------------
+*/
+
+/*
+Gallery Thumbs
+*/
+.gallery, 
+.gallery-thumbs {
+  .slick-list {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .slick-slide {
+    padding: 0;
+    margin: 0;
+  }
+}

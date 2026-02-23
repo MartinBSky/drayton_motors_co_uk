@@ -1,0 +1,6 @@
+@use "../../../theme/variables/colors";
+
+.nav-pills .nav-link.active {
+  color: colors.$button__text--primary;
+  background-color: colors.$button--primary;
+}

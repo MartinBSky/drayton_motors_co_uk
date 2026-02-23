@@ -1,0 +1,20 @@
+/*
+// ## Accordions
+// --------------------------------------------------
+*/
+
+/* Accordion -- header */
+.accordion > .card .card-header {
+
+  position: relative;
+  
+  .btn:after {
+    content: unicode("e9fe");
+    font-family: "mbblueskyicons";
+    top: 50%;
+    right: .65rem;
+    position: absolute;
+    margin-top: -15px;
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,63 @@
+// #(?:[0-9a-fA-F]{3}){1,2}
+
+// Colors
+// Alt for dark/light variants
+$primary: #5e8e2d; // Priamry brand color
+$primary--alt: #002271;
+$secondary: #ff9900; 
+$secondary--alt: #be3300; 
+
+// Backgrounds
+$background: #fff; // applied to the body element
+$background--bars: #fafafa; // Color of the bars either side of the page (when the width gets to a max size) 
+$background--inverted: #212121; // Light version if dark site (or vice versa)
+$background--primary: #369; // Background in front of body
+$background--secondary: #f7f7f7;
+$background--pre: #eee; // pre format elements
+$background--ins: #fff9c0; // insert (ins) elements
+
+// Text colour - used on body (default)
+$text: #282828;
+$text--inverted: #fff;
+$text--secondary: #333;
+
+// Generic anchor links
+$link: $primary;
+$link--visited: $primary;
+$link--hover: $primary--alt;
+
+// Input fields
+$input__background: #efefef;
+$input__text: $text;
+$input__outline: #666;
+$input__outline--focus: #111;
+
+$abbr__border: #666;
+
+
+$hr: #ccc; // hr element
+
+// Header navigation background
+$header__background: #fefefe;
+$nav__background: #2b6fad;
+$nav-link__text: #212121;
+$nav-link__text--active: #212121;
+$nav-link__background: #DADADA;
+$nav-link__background--active: #8A8A8A;
+
+// Footer Color
+$footer__text: $text--inverted;
+$footer__background: none;
+$footer__border: $primary--alt;
+
+// Primary Button
+$button--primary: $primary;
+$button--primary--hover: $primary--alt;
+$button--primary--focus: $primary--alt;
+$button__text--primary: $text--inverted;
+
+// Secondary Button
+$button--secondary: #6c757d;
+$button--secondary--hover: #6c757d;
+$button--secondary--focus: #6c757d;
+$button__text--secondary: $text;

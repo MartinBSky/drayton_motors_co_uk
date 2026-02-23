@@ -1,0 +1,40 @@
+@use "../../theme/variables/colors";
+@use "../../theme/variables/components";
+
+/*
+// ## Buttons
+// --------------------------------------------------
+*/
+$button-colors: (
+  "primary",
+  "secondary"
+);
+
+.btn {
+  font-size: 1em;
+  
+  @each $button-color in $button-colors {
+    &--#{$button-color} {
+      color: colors.$button__text--primary;
+      background-color: colors.$button--primary;
+      &:hover, &:focus {
+        color: colors.$button__text--primary;
+        background-color: colors.$button--primary--focus;
+      }
+      &--outline {
+        color: colors.$button--primary;
+        border-color: colors.$button--primary;
+        &:visited {
+          color: colors.$button--primary;
+        }
+        &:hover, &:focus {
+          color: colors.$button--primary--focus;
+          border-color: colors.$button--primary--focus;
+        }
+      }
+      &--round {
+        border-radius: components.$button__radius;
+      }
+    }
+  }
+}

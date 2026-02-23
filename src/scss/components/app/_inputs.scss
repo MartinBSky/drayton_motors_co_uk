@@ -1,0 +1,23 @@
+@use "../../theme/variables/components";
+@use "../../theme/variables/colors";
+
+input, select, textarea {
+  border-radius: components.$input__radius;
+  padding: components.$input__padding-x components.$input__padding-y;
+  padding-right: calc(#{components.$input__padding-x} + 1em); 
+  border: 1px solid colors.$input__outline;
+  color: colors.$input__text;
+  background-color: colors.$input__background;
+
+  &:focus {
+    border-color: colors.$input__outline--focus;
+  }
+}
+
+select {
+  appearance: none;
+  background-image: url("../../../assets/img/icons/dropdown.png");
+  background-repeat: no-repeat;
+  background-position: right .5em top 50%;
+  background-size: .6em;
+}

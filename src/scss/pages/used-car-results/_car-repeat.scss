@@ -1,0 +1,118 @@
+@use "../../theme/variables/colors";
+@use "../../base/extends";
+@use "sass:color";
+
+// Component Type: COGTemplates/CarRepeat
+// Component Name: Default
+// Component URL: https://documentation.dev.cogplatform.co.uk/docs/1.0/components/cogtemplates/carrepeat/default/
+
+.used-list-vehicle {
+  margin-bottom: 30px;
+  
+  &__inner {
+    background-color: colors.$background;
+    border: 1px solid color.scale(colors.$background, $lightness: -10%);
+    padding: 0;
+    box-shadow: none;
+  }
+  
+  &__heading {
+    margin-bottom: 1.5rem;
+    a {
+      color: colors.$text--secondary;
+    }
+  }
+
+  &__summary {
+    @extend %default-padding;
+  }
+
+  &__image-container {
+    position: relative;
+  }
+
+  &__image-figure {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  &__image {
+    width: 100%;
+    a {
+      display: block;
+    }
+  }
+
+  &__version {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  &__corner-sash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #333;
+    color: #fff;
+    padding: .5rem 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 0;
+  }
+
+  &__image-count {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin-bottom: 0;
+    background-color: #333;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__key-spec-list {
+    padding: 0;
+    margin-bottom: 1.5rem;
+    list-style: none;
+  }
+
+  &__options {
+    font-size: 1rem;
+  }
+}
+
+.list-price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  
+  &__now {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 0 100%;
+  
+    color: colors.$primary;
+  
+    justify-content: space-between;
+  
+    max-width: 100%;
+  }
+}
+
+.key-spec-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  a {
+    color: #333;
+    text-decoration: underline;
+  }
+  
+  &__data {
+    font-weight: 600;
+  }
+}

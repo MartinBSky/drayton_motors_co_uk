@@ -1,0 +1,15 @@
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+# Base - Files relating to the base setup of the boilerplate
+# Brands - Files specific to brands (prune these if not needed)
+# Components - SCSS relating to files split by reusable components
+# Modules - SCSS for reusable modules, prune these as neccesary
+# Pages - Pages specific CSS
+----------------------------------------------------------------*/
+
+@use "base";
+@use "theme";
+@use "components";
+@use "modules";
+@use "pages";

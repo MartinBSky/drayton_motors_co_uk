@@ -1,0 +1,43 @@
+/*
+// ## Proxy Lists
+// --------------------------------------------------
+*/
+
+.slider-fields .ui-widget-content {border: 0 none;}
+.slider-fields .ui-corner-all, .slider-fields .ui-corner-bottom, .slider-fields .ui-corner-right, .slider-fields .ui-corner-br {border-bottom-right-radius: 4px;}
+.slider-fields .ui-corner-all, .slider-fields .ui-corner-bottom, .slider-fields .ui-corner-left, .slider-fields .ui-corner-bl {border-bottom-left-radius: 4px;}
+.slider-fields .ui-corner-all, .slider-fields .ui-corner-top, .slider-fields .ui-corner-right, .slider-fields .ui-corner-tr {border-top-right-radius: 4px;}
+.slider-fields .ui-corner-all, .slider-fields .ui-corner-top, .slider-fields .ui-corner-left, .slider-fields .ui-corner-tl {border-top-left-radius: 4px;}
+.slider-fields .ui-widget-content {background: transparent;}
+.slider-fields .ui-slider-horizontal {height: 0.8em;}
+.slider-fields .ui-slider {position: relative;text-align: left; margin-bottom: 3em; background-color: #212121;}
+.slider-fields .ui-slider-horizontal .ui-slider-range-min {left: 0;}
+.slider-fields .ui-slider-horizontal .ui-slider-range {height: 100%; top: 0; background-color: #2b6fad;}
+.slider-fields .ui-slider .ui-slider-range {background-position: 0 0; border: 0 none; display: block; font-size: 0.7em; position: absolute; z-index: 1;}
+.slider-fields .ui-slider-horizontal .ui-slider-handle {margin-left: 0; top: -0.4em; background: #000; border-color: #000; height: 1.5em; width: .8em;}
+.slider-fields .ui-widget-content .ui-slider-handle {background: #000; border-color: #000; height: 1.5em; width: 0.8em;}
+.slider-fields .ui-slider .ui-slider-handle {cursor: default; position: absolute; z-index: 2;}
+.slider-fields .ui-widget-header {background: #fff;}
+
+.proxy-list {margin: 0; padding: 0; overflow: hidden;}
+.proxy-list li {list-style-type: none; float: left; border: 1px solid #ddd; border-radius: 2px; margin: 0 5px 5px 0; padding: 5px; line-height: normal; cursor: pointer;}
+.proxy-list li a {color: #565656;}
+.proxy-list li.selected {background: #666; border-color: #666; color: #fff;}
+
+.colour-group .proxy-list li {height: 30px; width: 30px; border-radius: 100%; background-color: #EFEFEF; border: 0; position: relative;}
+.colour-group .proxy-list li span {text__indent: -9999px; display: block;}
+.colour-group .proxy-list li.selected {border: 2px solid #000 !important;}
+.colour-group .proxy-list li.proxy-black {background-color: #000;}
+.colour-group .proxy-list li.proxy-blue {background-color: #03C;}
+.colour-group .proxy-list li.proxy-bronze {background-color: #C90;}
+.colour-group .proxy-list li.proxy-brown {background-color: #630;}
+.colour-group .proxy-list li.proxy-gold {background-color: #C93;}
+.colour-group .proxy-list li.proxy-green {background-color: #090;}
+.colour-group .proxy-list li.proxy-grey {background-color: #999;}
+.colour-group .proxy-list li.proxy-orange {background-color: #F60;}
+.colour-group .proxy-list li.proxy-purple {background-color: #639;}
+.colour-group .proxy-list li.proxy-red {background-color: #C00;}
+.colour-group .proxy-list li.proxy-silver {background-color: #CCC;}
+.colour-group .proxy-list li.proxy-white {background-color: #FFF; border: 1px solid #f0f0f0;}
+.colour-group .proxy-list li.proxy-yellow {background-color: #FF0;}
+.colour-group .proxy-list li.proxy-unknown::after {content: "?"; position: absolute; text-align: center; top: 7px; right: 10px; font-weight: bold; font-family: 'Open Sans', Arial, Helvetica, sans-serif; color: #3C5866;}
