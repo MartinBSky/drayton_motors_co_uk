@@ -1,0 +1,22 @@
+@use "sass:map";
+
+._vm_btn {
+
+    @extend .btn;
+
+    &--link {
+
+        @extend .btn-link;
+    }
+
+    @each $color, $value in $theme-colors {
+        &--#{$color} {
+
+            @extend .btn-#{$color};
+        }
+        &--outline--#{$color} {
+
+            @extend .btn-outline-#{$color};
+        }
+    }
+}

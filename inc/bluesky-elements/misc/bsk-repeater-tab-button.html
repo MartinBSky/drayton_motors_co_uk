@@ -1,0 +1,13 @@
+<template bsk-element="bsk-repeater-tab-button">
+    <style>
+        bsk-repeater-tab-button {
+            display: inline-block;
+            width: auto !important;
+        }
+    </style>
+    <a @vue:mounted="init($el)"
+        @click="loadRepeaterQuery($el)"
+        role="button"
+        :class="{ active: btnActive }"
+        class="btn btn-outline-primary col-auto filter-btn">{{btnText}}</a>
+</template>
