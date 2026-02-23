@@ -1,0 +1,27 @@
+<template bsk-element="bsk-dealership-card-group">
+  <style>
+    bsk-dealership-card-group {
+      --arrows-offset: -7.5vw;
+      --arrows-height: calc(100% - 70px);
+    }
+
+    @media only screen and (min-width: 1200px) {
+      bsk-dealership-card-group {
+        --arrows-offset: -8vw;
+      }
+    }
+
+    bsk-dealership-card-group .carousel-control-prev {
+      left: var(--arrows-offset);
+      height: var(--arrows-height);
+    }
+
+    bsk-dealership-card-group .carousel-control-next {
+      right: var(--arrows-offset);
+      height: var(--arrows-height);
+    }
+  </style>
+  <div @vue:mounted="init($el)">
+    <slot name="cards"></slot>
+  </div>
+</template>

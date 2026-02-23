@@ -1,0 +1,13 @@
+<template bsk-element="bsk-pagination-helper">
+    <style>
+        bsk-pagination-helper {
+            display: block;
+            width: 100% !important;
+        }
+    </style>
+    <div
+        @vue:mounted="init($el)"
+        @click.prevent="handlePaginationClick($event, $el)">
+        <slot name="raw-markup"></slot>
+    </div>
+</template>

@@ -1,0 +1,99 @@
+/* COGCMS -- Accordions */
+.accordion {
+  margin-bottom: -2px;
+  > .card {
+    overflow: hidden;
+    position: relative;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0px;
+    word-wrap: break-word;
+    background-color: $white;
+    color: $black;
+    background-clip: border-box;
+    border: none;
+    border-radius: 0.25rem;
+
+    &:first-of-type {
+      border-bottom: 0px;
+      border-bottom-right-radius: 0px;
+      border-bottom-left-radius: 0px;
+    }
+
+    &:last-of-type {
+      border-top-left-radius: 0px;
+      border-top-right-radius: 0px;
+      border-bottom: 1px solid $light;
+    }
+
+    /* Accordion -- header - child */
+    &:not(:first-of-type) .card-header:first-child {
+      border-radius: 0px;
+    }
+
+    /* Accordion -- header */
+    .card-header {
+      position: relative;
+      margin-bottom: -1px;
+      padding: var(--bsk-spacer-3) var(--bsk-spacer-4);
+      margin-bottom: 0px;
+      background-color: $white;
+      color: $dark;
+      border: 1px solid $gray-300;
+
+      &:first-child {
+        border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0px 0px;
+      }
+
+      .btn-link {
+        width: 100%;
+        color: $dark;
+        text-align: left;
+        margin-bottom: 0px;
+        text-decoration: none;
+        padding: var(--bsk-spacer-0);
+      }
+
+      .btn-link:focus {
+        box-shadow: none;
+      }
+    }
+
+    .card-header button:after {
+      // using mask so we can change the colour of the icon without having to recode and re-encode the svg
+      content: "";
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='1em' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E")
+        no-repeat 50% 50%;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='1em' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E")
+        no-repeat 50% 50%;
+      // change mask size to update icon size
+      -webkit-mask-size: 1.2rem;
+      mask-size: 1.2rem;
+      // change bg color to update icon colour
+      background-color: $gray-500;
+      position: absolute;
+      right: 1.5rem;
+      top: 0px;
+      height: 100%;
+      width: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 150ms;
+    }
+
+    .card-header button[aria-expanded="true"]:after {
+      transform: rotate(180deg);
+    }
+
+    /* Accordion -- body */
+    .card-body {
+      -ms-flex: 1 1 auto;
+      flex: 1 1 auto;
+      padding: var(--bsk-spacer-4) var(--bsk-spacer-4);
+      background-color: $white;
+    }
+  }
+}

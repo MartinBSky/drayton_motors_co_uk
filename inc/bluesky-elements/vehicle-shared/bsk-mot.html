@@ -1,0 +1,130 @@
+<template bsk-element="bsk-mot">
+  <style>
+    
+    bsk-mot .bsktooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    bsk-mot .bsktooltip .bsktooltiptext {
+      visibility: hidden;
+      width: clamp(100px, 50vw, 300px);
+      background-color: black;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      border-radius: 6px;
+      padding: 5px 0;
+      position: absolute;
+      z-index: 1;
+      top: 150%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    bsk-mot .bsktooltip .bsktooltiptext::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent transparent black transparent;
+    }
+
+    bsk-mot .bsktooltip:hover .bsktooltiptext {
+      visibility: visible;
+      pointer-events: all;
+    }
+
+  </style>
+  <div @vue:mounted="init($el)">
+
+    <div v-if="motData.length === 0">
+      <p>No MOT data available</p>
+    </div>
+
+    <div v-if="is === 'card'" class="d-flex gap-3 flex-wrap">
+      <div 
+      v-for="mot in motData" 
+      class="card" 
+      >
+        <div class="card-header">
+          <h5 class="mb-0">
+            <i 
+            class="fa-regular"
+            :class="[mot.TestResult === 'PASSED' ? 'fa-circle-check text-success' : 'fa-circle-xmark text-danger']"
+            ></i>
+            <span>{{ mot.TestResult }}</span>
+          </h5>
+        </div>
+        <div class="card-body d-flex flex-column gap-2">
+          <span>Completed: {{ formatDateTime(mot.CompletedDate) }}</span>
+          <span v-if="mot.TestResult === 'PASSED'">Expires: {{ formatDateTime(mot.ExpiryDate) }}</span>
+          <span>Mileage: {{ formatMileage(mot.OdometerValue) }}{{ mot.OdometerUnit }}</span>     
+          <span>Time Remaining: {{calculateTimeRemaining(mot.ExpiryDate)}}</span>
+        </div>
+        <div class="card-footer">
+          <p class="small mb-0">
+            <span>Test Number: {{ mot.MOTTestNumber }}</span>
+            <br>
+            <span>MOT ID: {{ mot.Id }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="is === 'table'" class="table-responsive">
+      <table class="table w-100">
+        <tr>
+          <th>Test Result</th>
+          <th>Completed</th>
+          <th>Expires</th>
+          <th>Mileage</th>
+          <th>Time Remaining</th>
+        </tr>
+        <tr v-for="mot in motData">
+          <td>
+            <i class="fa-regular":class="[mot.TestResult === 'PASSED' ? 'fa-circle-check text-success' : 'fa-circle-xmark text-danger']"></i> {{ mot.TestResult }}
+          </td>
+          <td>{{formatDateTime(mot.CompletedDate)}}</td>
+          <td><span v-if="mot.TestResult === 'PASSED'">{{formatDateTime(mot.ExpiryDate)}}</span></td>
+          <td>{{formatMileage(mot.OdometerValue)}}{{ mot.OdometerUnit }}</td>
+          <td>{{calculateTimeRemaining(mot.ExpiryDate)}}</td>
+        </tr>
+      </table>
+    </div>
+
+    <div v-if="is === 'simple'">
+      <div 
+      v-for="mot in motData" 
+      class="d-flex align-items-center gap-2"
+      >
+        <div>
+          <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+            width="30px" height="25px" viewBox="0 0 85.539 74.176" enable-background="new 0 0 85.539 74.176" xml:space="preserve">
+            <path fill-rule="evenodd" clip-rule="evenodd" fill="#007AC2" d="M42.68,48.609L32.234,66.793h21.07L42.68,48.609z M51.5,33.309
+            h20.887L61.945,15.48L51.5,33.309z M23.586,16.742l-9.727,16.566h20.172l-9.902-16.93L23.586,16.742z M42.859,33.309L23.586,0
+            L0,40.863h38.352L18.91,74.176h47.719L47.176,40.863h38.363L61.945,0L42.68,33.129L42.859,33.309z"/>
+          </svg>
+        </div>
+        
+        <p class="mb-0">MOT untill: {{ formatDateTime(mot.ExpiryDate) }}</p>
+
+        <div class="bsktooltip">
+          <svg class="svg-inline--fa fa-circle-info" aria-hidden="true" focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path :fill="tooltip" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"></path></svg>
+          <span class="bsktooltiptext">
+            <strong>Completed:</strong> {{ formatDateTime(mot.CompletedDate) }}</br>
+            <span v-if="mot.TestResult === 'PASSED'"><strong>Expires:</strong> {{ formatDateTime(mot.ExpiryDate) }}</br></span>
+            <strong>Mileage:</strong> {{ formatMileage(mot.OdometerValue) }}{{ mot.OdometerUnit }}</br>     
+            <strong>Time Remaining:</strong> {{calculateTimeRemaining(mot.ExpiryDate)}}</br>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</template>

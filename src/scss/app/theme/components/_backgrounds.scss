@@ -1,0 +1,30 @@
+.bg-image {
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: $dark;
+    position: relative;
+    padding: 80px 10px;
+    color: $white;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba($dark, 0.4);
+    }
+}
+
+// Adding parallax effect to background images but not for iOS devices
+@supports not (-webkit-touch-callout: none) {
+    .bg-image {
+        background-attachment: fixed;
+    }
+}
+
+.bg-continue-search {
+    background-image: url("/assets/img/backgrounds/continue-search.jpg");
+}
