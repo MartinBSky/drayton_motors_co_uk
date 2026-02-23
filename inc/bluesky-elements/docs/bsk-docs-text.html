@@ -1,0 +1,35 @@
+<template bsk-element="bsk-docs-text">
+    <div class="p-3 mb-4">
+        <div class="h2 mb-3">{{title}}</div>
+
+        <div class="lh-base">
+            <ul class="list-unstyled">
+                <li v-for="item in description.split(',,')" class="mb-2">
+                    {{item}}
+                </li>
+            </ul>
+
+            <h5>Mandatory attributes :</h5>
+            <ul v-if="mandatoryAttrs">
+                <li v-for="item in mandatoryAttrs.split(',')">
+                    {{item}}
+                </li>
+            </ul>
+            <p v-else>No mandatory attributes are required for this portion.</p>
+            <h5>Optional attributes :</h5>
+            <ul v-if="optionalAttrs">
+                <li v-for="item in optionalAttrs.split(',')">
+                    {{item}}
+                </li>
+            </ul>
+            <p v-else class="text-muted">No optional attributes for this portion.</p>
+
+            <h5 class="mb-2">Example:</h5>
+
+            <pre v-if="example" class="d-flex bg-light text-danger p-0 mb-0">
+            <span v-text="example" style="padding: 2rem 4rem;"></span>
+        </pre>
+        </div>
+
+    </div>
+</template>
