@@ -1,0 +1,15 @@
+<template bsk-element="bsk-vehicle-card-body">
+    <style>
+        bsk-vehicle-card-body > div {
+            display: flex;
+            flex-direction: column;
+        }
+        bsk-vehicle-card-body > * {
+            width: 100%;
+        }
+    </style>
+    <div v-wrap class="card-body p-3"
+        :class="store.ucr.gridType == 'list' ? 'd-flex flex-column gap-3 justify-content-center h-100' : 'gap-3'">
+
+    </div>
+</template>

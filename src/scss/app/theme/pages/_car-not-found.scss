@@ -1,0 +1,39 @@
+.car-not-found {
+    @include media-breakpoint-down(md) {
+        .page-title {
+            padding: 0 85px;
+
+            h1 {
+                font-size: 1.375rem;
+                line-height: 27px;
+            }
+
+            h3 {
+                font-size: 1rem!important;
+                margin-top: 16px;
+                font-weight: normal;
+                line-height: 26px;
+            }
+        }
+
+        #YouMightLike {
+            margin-top: 40px;
+
+            .slider-wrapper {
+                background-color: $light;
+                border-top: 1px solid $border-color;
+                border-bottom: 1px solid $border-color;
+                padding: 46px 10px;
+
+                .slick-dots {
+                    margin-bottom: 0px;
+                }
+            }
+
+            .bg-continue-search {
+                margin-top: 82px!important;
+                font-size: 1.375rem;
+            }
+        }
+    }
+}
