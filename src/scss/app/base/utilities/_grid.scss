@@ -1,0 +1,81 @@
+/*
+// ## Grid (extension from Bootstrap)
+// --------------------------------------------------
+*/
+
+/* 5th / 7th column structure */
+.col-5th {
+  -ms-flex: 0 0 20%;
+  flex: 0 0 20%;
+  max-width: 20%;
+}
+
+.col-7th {
+  -ms-flex: 0 0 14.285%;
+  flex: 0 0 14.285%;
+  max-width: 14.285%;
+}
+
+@media (min-width: 576px) {
+  .col-sm-5th {
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .col-sm-7th {
+    -ms-flex: 0 0 14.285%;
+    flex: 0 0 14.285%;
+    max-width: 14.285%;
+  }
+}
+
+@media (min-width: 768px) {
+  .col-md-5th {
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .col-md-7th {
+    -ms-flex: 0 0 14.285%;
+    flex: 0 0 14.285%;
+    max-width: 14.285%;
+  }
+}
+
+@media (min-width: 992px) {
+  .col-lg-5th {
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .col-lg-7th {
+    -ms-flex: 0 0 14.285%;
+    flex: 0 0 14.285%;
+    max-width: 14.285%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .col-xl-5th {
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .col-xl-7th {
+    -ms-flex: 0 0 14.285%;
+    flex: 0 0 14.285%;
+    max-width: 14.285%;
+  }
+}
+
+/* Display Flex fix for parent div output by dynamic repeater */
+.row_dynamicrepeater > div {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+}

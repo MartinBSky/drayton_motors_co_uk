@@ -1,0 +1,111 @@
+@use "../../theme/variables/colors";
+@use "../../base/extends";
+@use "../../base/mixins";
+@use "sass:color";
+
+.used-list-vehicle {
+  @extend %default-margin-bottom;
+
+  display: flex;
+  flex-direction: column;
+
+  &__image-wrapper {
+    position: relative;
+    height: 20%;
+  }
+
+  &__image-figure {
+    margin-bottom: 0;
+  }
+
+  &__image {
+    width: 100%;
+    margin-bottom: 0;
+    object-fit: cover;
+    height: 14em;
+    
+    @include mixins.bp(md){
+      height: 10em;
+    }
+    @include mixins.bp(lg){
+      height: 14em;
+    }
+    @include mixins.bp(xl){
+      height: 11em;
+    }
+  }
+
+  &__image-count, &__corner-sash {
+    padding: .25em .75em;
+    margin-bottom: 0;
+
+    font-size: .75em;
+
+    background-color: color.adjust(colors.$primary--alt, $saturation: -85%);
+    color: colors.$text--inverted;
+  } 
+
+  &__image-count {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  &__corner-sash {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  &__title {
+    font-size: 1.75rem;
+  }
+
+  &-price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  height: 4em;
+  
+    &__now {
+      display: flex;
+
+      width: 100%;
+
+      flex-wrap: wrap;
+      flex: -1 0 100%;
+    
+      color: colors.$primary;
+    
+      justify-content: space-between;
+    }
+  }
+
+  &-table {
+    margin-bottom: .5em;
+    width: 100%;
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__item {
+      text-align: right;
+    }
+  }
+
+  &__features {
+    font-size: .6em;
+  }
+
+  &__link {
+    width: 100%;
+  }
+}

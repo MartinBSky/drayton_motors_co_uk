@@ -1,0 +1,61 @@
+@use "sass:string";
+@use "sass:map";
+
+$family: (
+	heading: (
+		base: Verdana, 
+		fallback: sans-serif,
+	),
+	body: (
+		base: Arial, 
+		fallback: sans-serif,
+	),
+	monospace: (
+		base: "Monaco, Consolas, 'Andale Mono', 'DejaVu Sans Mono'",
+		fallback: monospace,
+	)
+);
+
+$font-size--base: 1.6rem; // Set base font size to 16 px (1rem = 10px)
+	
+$font-sizes: (
+	base: $font-size--base,
+	h1: $font-size--base * 2,
+	h2: $font-size--base * 1.25,
+	h3: $font-size--base * 1.175,
+	h4: $font-size--base,
+	h5: $font-size--base,
+	h6: $font-size--base
+);
+
+$weights: (
+	body: 300,
+	heading: 500,
+);
+
+$line-height:  (
+	base: 1.5,
+	heading: 1.3,
+);
+
+// Nicer syntax for accessing maps ==========================
+@function family($font-name, $variation: null){
+	// If just wanting a full font type
+	@if ($variation == null) {
+		@return #{map.get($family, $font-name, base)}, #{map.get($family, $font-name, fallback)};
+	}
+	// If variation is specified
+	@return map.get($family, $font-name, $variation);
+}
+
+@function font-size($size){
+	@return map.get($font-sizes, $size);
+}
+
+@function font-weight($type){
+	@return map.get($weights, $type);
+}
+
+@function line-height($type){
+	@return map.get($line-height, $type);
+}

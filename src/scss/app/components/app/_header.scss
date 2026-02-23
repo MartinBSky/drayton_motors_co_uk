@@ -1,0 +1,23 @@
+@use "../../theme/variables/colors";
+@use "../../base/extends";
+
+/*
+// ## Header -- default
+// ## url - /docs/1.0/components/header/default/
+// --------------------------------------------------
+*/
+
+.header {
+  @extend %default-margin-bottom;
+  background-color: colors.$background;
+
+  &__main {
+    @extend %default-padding-x;
+  }
+  
+  &__tel {
+    line-height: 60px;
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+}

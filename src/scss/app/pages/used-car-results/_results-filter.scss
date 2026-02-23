@@ -1,0 +1,10 @@
+@use "../../base/mixins";
+
+.results-filter {
+  flex-basis: 100%;
+
+  @include mixins.bp(md){
+    flex-basis: calc(25% - var(--default-margin-x));
+    margin-right: var(--default-margin-x);
+  }
+}

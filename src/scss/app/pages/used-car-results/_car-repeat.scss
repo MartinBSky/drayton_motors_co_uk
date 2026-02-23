@@ -1,0 +1,27 @@
+@use "../../theme/variables/colors";
+
+// Component Type: COGTemplates/CarRepeat
+// Component Name: Default
+// Component URL: https://documentation.dev.cogplatform.co.uk/docs/1.0/components/cogtemplates/carrepeat/default/
+
+.page_used-car-results {
+  #COGDynamicRepeater_V1_RepeaterUpdatePanel {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.key-spec-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  a {
+    color: #333;
+    text-decoration: underline;
+  }
+  
+  &__data {
+    font-weight: 600;
+  }
+}

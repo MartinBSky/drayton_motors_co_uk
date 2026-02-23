@@ -1,0 +1,17 @@
+@use "../../base/extends";
+
+/* Advanced search fieldset */
+.advanced-search {
+  @extend %default-padding;
+  @extend %default-margin-bottom;
+  
+	border: 1px solid #ebebeb;
+}
+
+.page_advanced-search {
+  h2 {
+    margin-bottom: .5em;
+
+    font-size: 1.4em;
+  }
+}

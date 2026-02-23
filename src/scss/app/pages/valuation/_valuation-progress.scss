@@ -1,0 +1,11 @@
+@use "../../base/extends";
+@use "../../theme/variables/colors";
+
+.valuation-progress {
+  @extend %default-margin-bottom;
+  height: 2rem;
+
+  &__bar {
+    background-color: colors.$primary;
+  }
+}

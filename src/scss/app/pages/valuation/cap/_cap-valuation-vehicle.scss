@@ -1,0 +1,58 @@
+@use "../../../base/extends";
+@use "../../../base/mixins";
+
+.cap-valuation-vehicle {
+  @extend %default-margin-bottom;
+  display: flex;
+  flex-direction: column;
+
+  @include mixins.bp(md){
+    flex-direction: row;
+  }
+
+  &__image {
+    @include mixins.bpd(md){
+      align-self: center;
+    }
+  }
+
+  &__information {
+    @extend %default-padding;
+
+    @include mixins.bp(md){
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  }
+
+  &__table {
+    @include mixins.bpd(md){
+      width: 100%;
+    }
+
+    @include mixins.bp(md){
+      margin-top: 1.5em;
+    }
+  }
+  &__row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__header {
+    @extend %default-margin-right;
+  }
+
+  &__data {
+    text-align: right;
+  }
+
+  &__reset {
+    @include mixins.bpd(md){
+      width: 100%;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+}

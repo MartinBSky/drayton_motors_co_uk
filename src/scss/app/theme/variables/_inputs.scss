@@ -1,0 +1,13 @@
+@use "colors";
+
+// Input properties
+$radius: .25em;
+$padding-x: .5em;
+$padding-y: .5em;
+$outline-width: 1px;
+
+// Input Colors
+$background: #fafafa;
+$text: colors.$text;
+$outline-color: colors.$primary--alt;
+$outline-color--focus: #111111;

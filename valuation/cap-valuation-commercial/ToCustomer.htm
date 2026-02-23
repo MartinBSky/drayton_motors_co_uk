@@ -1,0 +1,205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Enquiry</title>
+    <style type="text/css">
+    #outlook a {
+    padding: 0;
+    color: #000!important;
+    } /* Force Outlook to provide a "view in browser" menu link. */
+    body {
+    width: 100% !important;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #cfcfcf!important;
+	font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: 24px;color: #373737;
+    }
+    /* Prevent Webkit and Windows Mobile platforms from changing default font sizes, while not breaking desktop design. */
+    .ExternalClass {
+    width: 100%;
+    } /* Force Hotmail to display emails at full width */
+    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {
+    line-height: 100%;
+    } /* Force Hotmail to display normal line spacing.  */
+    #backgroundTable {
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+    line-height: 100% !important;
+    background-color: #cfcfcf;
+    }
+	table[class=devicewidth] {
+    background-color: #FFF;
+	height:100%;
+	padding:0 20px!important;
+    }
+	table[class=devicewidth] td {
+	padding:10px 20px!important;
+    }
+    img {
+    outline: none;
+    text-decoration: none;
+    border: none;
+    -ms-interpolation-mode: bicubic;
+    }
+    a img {
+    border: none;
+    }
+    .image_fix {
+    display: block;
+    }
+    p {
+    margin: 0px 0px !important;
+	line-height:24px;
+    }
+	h2 {
+	border-top:1px solid #cfcfcf;
+	padding-top:25px;
+	line-height:25px;
+    }
+    table td {
+    border-collapse: collapse;
+    }
+    table {
+    border-collapse: collapse;
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+    }
+    a {
+    text-decoration: none;
+    }
+    table a {
+    text-decoration: none;
+    }
+    #backgroundTable a {
+    text-decoration: none;
+    }
+    /*STYLES*/
+    table[class=full] {
+    width: 100%;
+    clear: both;
+    }
+    /*IPAD STYLES*/
+    @media only screen and (max-width: 640px) {
+    a[href^="tel"], a[href^="sms"] {
+    text-decoration: none;
+    pointer-events: none;
+    cursor: default;
+    }
+    table[class=devicewidth] {
+    width: 440px!important;
+    text-align: center!important;
+    background-color: #FFF!important;
+    }
+    img[class=banner] {
+    width: 440px!important;
+    height: auto!important;
+    }
+    }
+    /*IPHONE STYLES*/
+    @media only screen and (max-width: 480px) {
+    a[href^="tel"], a[href^="sms"] {
+    text-decoration: none;
+    pointer-events: none;
+    cursor: default;
+    }
+    table[class=devicewidth] {
+    width: 280px!important;
+    text-align: center!important;
+    background-color: #FFF!important;
+    }
+    img[class=banner] {
+    width: 280px!important;
+    height: auto!important;
+    }
+    td[class="padding-top15"] {
+    padding-top: 15px!important;
+    }
+    }
+</style>
+</head>
+<body style="width:600px; margin-bottom:20px;">
+<table id="backgroundTable" style="width: 100%;" border="0" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td>
+                        <table class="devicewidth" style="width: 600px; background-color:#FFFFFF; padding:0 20px;" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 100%;">
+                                    <table class="devicewidth" style="width: 600px; background-color:#FFFFFF;" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+                                        <tbody>
+                                        	<tr>
+                                                <td><img src="http://boilerplate.dev.cogplatform.co.uk/img/email/header.jpg" border="0" alt="#sitename#" class="banner" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="width:100%;">
+                                                	<h2>Thank you for using our instant valuation service.</h2>
+                                                  	<p><strong>Dear {title} {last_name}</strong><br />
+													Your Guide Price Valuation for {vehicle_reg_number} is as follows. A member of our helpful sales team will be in touch shortly to discuss this further with you.</p>
+                                                    
+                                                    <h2 class="step-3-title">Showroom Condition</h2>
+                                                    <p class="valuation-condition" align="middle"><img src="http://boilerplate.dev.cogplatform.co.uk/img/valuation/gold.png" alt="Clean Condition"></p>
+                                                    <p class="valuation-price" align="middle" style="font-size:20px">&pound;{clean_value}</p>
+                                                    <p>All standard car valuations provided by #sitename# are based on their condition.<br />
+                                                    Your car valuation will be at this level if it's condition is deemed to be &quot;excellent&quot;. In order to reach this specification, it has to meet the following criteria:</p>
+                                                    <ul>
+                                                        <li>Needs no reconditioning</li>
+                                                        <li>Paintwork is free from scratches, chips and dents</li>
+                                                        <li>Similarly the interior trim will need to be in unmarked condition</li>
+                                                        <li>Wheels and trims also need to be unmarked, and tyres a minimum of 6mm all round</li>
+                                                        <li>Original factory condition</li>
+                                                        <li>The vehicle will need a full service history and minimum of 6 months MOT</li>
+                                                        <li>Interior and exterior trim unmarked</li>
+                                                        <li>All documents present</li>
+                                                    </ul>                                                    
+                                                    
+                                                    <h2 class="step-3-title">Average Condition</h2>
+                                                      <p class="valuation-condition" align="middle"><img src="http://boilerplate.dev.cogplatform.co.uk/img/valuation/silver.png" alt="Average Condition"></p>
+                                                      <p class="valuation-price" align="middle" style="font-size:20px">&pound;{average_value}</p>
+                                                       <p>All standard car valuations provided by #sitename# are based on their condition. <br />
+                                                       Vehicles in average condition will have to meet the following criteria</p>
+                                                    <ul>
+                                                      <li>Has a service history and MOT certificate but will need some work done to bring it up to a suitable condition for sale</li>
+                                                      <li>Although the car will be sound mechanically, the wheels, paintwork or bodywork may need attention</li>
+                                                    </ul>
+                                                    
+                                                    
+                                                    <h2 class="step-3-title">Below Average Condition</h2>
+                                                    <p class="valuation-condition" align="middle"><img src="http://boilerplate.dev.cogplatform.co.uk/img/valuation/bronze.png" alt="Below Average Condition"></p>
+                                                    <p class="valuation-price" align="middle" style="font-size:20px">&pound;{below_average_value}</p>
+                                                   <p>All standard car valuations provided by #sitename# are based on their condition. <br />
+                                                    Vehicles with the following would probably be considered to be below average and as a result a percentage would be deducted from its value.</p>
+                                                    <ul class="specs-oneline">
+                                                        <li>Has poor service history or MOT certificate</li>
+                                                        <li>Work will need to be done on wheels, dents and paint work damage and the vehicle will need to be assessed. </li>
+                                                        <li>Bumpers and body panels may need to be replaced or re-sprayed.</li>
+                                                        <li>Mechanical issues are likely to be present.</li>
+                                                    </ul>
+                                                    
+                                                    <p><strong>Prices shown as a guide only and are subject to a vehicle inspection. On completion of the inspection we will provide a confirmed valuation for your car. This could be a higher or lower value than the guide prices shown dependent upon vehicle condition and maintenance history. </strong></p>
+                                                    
+                                                    
+                                                    <p>Regards {dealer_name}</p>
+ 
+                                                
+                                                </td>
+                                                
+                                            </tr>
+                                            <tr>
+                                              <td style="font-size: 1px; line-height: 1px; height: 5px;">&nbsp;</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+</body>
+</html>
