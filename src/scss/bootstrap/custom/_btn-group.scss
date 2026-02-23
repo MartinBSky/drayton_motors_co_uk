@@ -1,0 +1,8 @@
+.btn-group{
+	display: flex !important;
+
+	.btn[selected='true'] {
+
+		@extend .active;
+	}
+}

@@ -1,0 +1,41 @@
+<template bsk-element="bsk-vehicle-card-img">
+    <style>
+        bsk-vehicle-card-img {
+            position: relative;
+        }
+
+        .vehicle-card-img__img.list-view,
+        .list-view .vehicle-card-img__img {
+            aspect-ratio: 1.4/1;
+            object-fit: cover;
+        }
+
+        @media only screen and (min-width: 992px) {
+
+            .vehicle-card-img__img.list-view,
+            .list-view .vehicle-card-img__img {
+                aspect-ratio: 1.6/1;
+            }
+        }
+    </style>
+    <a @vue:mounted="init($el)"
+        :href="url"
+        class="vehicle-card-img gtm-track--repeater_image card-head"
+        :title="`${regyear} ${manufacturer} ${model} | £${price}`"
+        :data-vehicle_regyear="regyear"
+        :data-vehicle_manufacturer="manufacturer"
+        :data-vehicle_model="model"
+        :data-vehicle_version="version"
+        :data-vehicle_price="price"
+        :data-vehicle_stockid="stockid"
+        :data-item_index="index"
+        data-link_identifier="list image"
+        data-item_description="Car Thumbnail">
+        <img :src="imgSrc ? imgSrc : '/COGNoImage/noimage(300).jpg'"
+            :data-src="imgSrc ? imgSrc : '/COGNoImage/noimage(300).jpg'"
+            class="vehicle-card-img__img card-img-top lazyloaded"
+            :class="{'list-view' : isListGrid()}"
+            width="300"
+            :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`" />
+    </a>
+</template>

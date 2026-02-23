@@ -1,0 +1,103 @@
+<template bsk-element="bsk-video-banner">
+    <style>
+        bsk-video-banner {
+            --hero-bg-height: 100vh;
+            --hero-bg-height-mobile: calc(100vh - 93px);
+            --video-width: 100vw;
+            --video-height: 100vh;
+        }
+
+        @media (min-aspect-ratio: 16/9) {
+            bsk-video-banner {
+                --video-height: 56.25vw;
+            }
+        }
+
+        @media (max-aspect-ratio: 16/9) {
+            bsk-video-banner {
+                --video-width: 177.78vh;
+            }
+        }
+
+        .video-banner {
+            height: var(--hero-bg-height);
+        }
+
+        @media only screen and (max-width: 575px) {
+            .video-banner {
+                height: var(--hero-bg-height-mobile);
+            }
+        }
+
+        .video-banner iframe {
+            width: var(--video-width);
+            height: var(--video-height);
+            transform: translate(-50%, -50%);
+            opacity: 0.8;
+        }
+
+        @media only screen and (max-width: 575px) {
+            .video-banner__content {
+                text-align: center;
+                padding: var(--bsk-spacer-3);
+            }
+        }
+
+        .video-banner__headline {
+            font-size: var(--bsk-h1-font-size);
+            letter-spacing: 3px;
+        }
+
+        .video-banner__synopsis {
+            font-size: var(--bsk-h4-font-size);
+        }
+
+        @media only screen and (max-width: 575px) {
+            .video-banner__headline {
+                font-size: var(--bsk-h2-font-size);
+                letter-spacing: normal;
+                margin: 0rem;
+            }
+
+            .video-banner__synopsis {
+                font-size: var(--bsk-h3-font-size);
+                line-height: 1.2;
+            }
+        }
+    </style>
+    <div class="video-banner position-relative overflow-hidden w-100 bg-dark"
+        :style="`--hero-bg-height: ${heroBgHeight};--hero-bg-height-mobile: ${heroBgHeightMobile};`"
+        @vue:mounted="init($el)">
+        <!-- start: video -->
+        <div class="">
+            <div class="ytplayer position-absolute top-50 start-50"
+                :id="youtubeId"
+                :data-youtube-id="youtubeId"
+                data-youtube-autoplay="true"
+                data-is-hero="true"></div>
+        </div>
+        <!-- end: video -->
+        <!-- start: content -->
+        <div class="video-banner__content position-absolute text-white text-uppercase h-100 w-100 flex-c-col"
+            style="z-index: 5">
+            <!-- start: headline -->
+            <div v-if="headline"
+                class="video-banner__headline h1 text-center">
+                {{headline}}
+            </div>
+            <!-- end: headline -->
+            <!-- start: text -->
+            <p v-if="synopsis"
+                class="video-banner__synopsis text-center fw-500">
+                {{synopsis}}
+            </p>
+            <!-- end: text -->
+            <a v-if="buttonText && buttonUrl"
+                :href="buttonUrl"
+                class="btn btn-primary gtm-track--banner_findyourperfectvehicle">
+                {{buttonText}}
+            </a>
+        </div>
+        <!-- end: content -->
+    </div>
+</template>

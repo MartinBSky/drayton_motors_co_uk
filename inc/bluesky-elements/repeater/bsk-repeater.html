@@ -1,0 +1,113 @@
+<template bsk-element="bsk-repeater">
+    <style>
+        bsk-repeater .placeholder {
+            display: inline-block;
+            vertical-align: middle;
+            border-radius: 0.2rem;
+            background: linear-gradient(-45deg, #eee 40%, #fafafa 50%, #eee 60%);
+            background-size: 300%;
+            animation-name: shimmer;
+            animation-duration: 1000ms;
+            animation-timing-function: linear;
+            animation-delay: 0;
+            animation-iteration-count: infinite;
+            animation-direction: normal;
+            animation-fill-mode: none;
+            animation-play-state: running;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position-x: 100%;
+            }
+
+            100% {
+                background-position-x: 0%;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <div>
+            <div v-for="itemData in previewData"
+                :key="key">
+                <h2>{{itemData.manufacturer}} {{itemData.model}}</h2>
+                <p>Stock ID: {{itemData.stock_ID}}</p>
+                <button type="button"
+                    @click="closePreview()">Close Preview</button>
+                <button type="button"
+                    @click="prevPreview()">Previous</button>
+                <button type="button"
+                    @click="nextPreview()">Next</button>
+            </div>
+        </div>
+        <div class="mb-3">
+            <input type="text"
+                class="form-control"
+                placeholder="Search..."
+                @input="debouncedTextSearch($event.target.value)" />
+        </div>
+        <div class="d-flex flex-wrap gap-1 mb-5">
+            <button type="button"
+                v-for="tag in tags"
+                :key="tag"
+                :disabled="staticQuery.includes(tag.value)"
+                class="badge bg-secondary">
+                {{tag.friendlyName || tag.name}} : {{tag.friendlyValue || tag.value}}
+            </button>
+        </div>
+        <button type="button"
+            class="btn btn-dark btn-sm"
+            @click="listGrid = listGrid === 'grid' ? 'list' : 'grid'">
+            {{ listGrid === 'grid' ? 'Switch to List' : 'Switch to Grid' }}
+        </button>
+        <div v-show="busy"
+            :class="listGrid === 'grid' ? gridClass + ' grid-view' : listClass + ' list-view'">
+            <div v-for="num in Number(loadCount)"
+                :key="num"
+                :class="itemClass">
+                <article class="card">
+                    <div class="placeholder-glow">
+                        <div class="ratio ratio-4x3">
+                            <span class="placeholder col-12"
+                                style="height: 100%;"></span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title placeholder-glow">
+                            <span class="placeholder col-10"
+                                style="height: 1.2rem;"></span>
+                            <span class="placeholder col-8"
+                                style="height: 1rem;"></span>
+                        </h5>
+                        <p class="card-text placeholder-glow d-flex flex-row gap-1">
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                        </p>
+                        <p class="card-text placeholder-glow d-flex flex-row gap-1">
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                        </p>
+                        <a href="#"
+                            tabindex="-1"
+                            class="btn btn-blank disabled placeholder col-12"></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <div v-show="!busy"
+            :class="listGrid === 'grid' ? gridClass + ' grid-view' : listClass + ' list-view'"
+            :id="repeaterId">
+        </div>
+        <button type="button"
+            class="btn btn-primary mt-3"
+            @click="loadMore()">
+            Load More
+        </button>
+    </div>
+</template>

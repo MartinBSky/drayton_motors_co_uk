@@ -1,0 +1,29 @@
+<template bsk-element="bsk-vehicle-card">
+    <bsk-vehicle-card theme="bp"
+        id="car_${itemData.stock_ID}">
+        <bsk-vehicle-card-img img-src="${itemData.images ? 'https://bluesky.cdn.imgeng.in/cogstock-images/' + itemData.images[0] : '/cognoimage/noimage(300).jpg'}"
+            regYear="${itemData.regYear}"
+            manufacturer="${itemData.manufacturer}"
+            model="${itemData.model}"
+            version="${itemData.version}"
+            stockId="${itemData.stock_ID}"
+            price="${itemData.price}">
+        </bsk-vehicle-card-img>
+        <bsk-vehicle-card-body>
+            <bsk-vehicle-card-titles manufacturer="${itemData.manufacturer}"
+                model="${itemData.model}"
+                version="${itemData.version}"></bsk-vehicle-card-titles>
+            <bsk-vehicle-card-pricing price="${itemData.price}"
+                monthly="${itemData.monthlyPrice}"></bsk-vehicle-card-pricing>
+            <bsk-vehicle-card-specs specs="${itemData.mileage} miles | ${itemData.fuelType} | ${itemData.transmission}">
+            </bsk-vehicle-card-specs>
+            <bsk-vehicle-card-actions url="${itemData.cogUsedDetailsUrl}"
+                regYear="${itemData.regYear}"
+                manufacturer="${itemData.manufacturer}"
+                model="${itemData.model}"
+                version="${itemData.version}"
+                stockId="${itemData.stock_ID}"
+                price="${itemData.price}"></bsk-vehicle-card-actions>
+        </bsk-vehicle-card-body>
+    </bsk-vehicle-card>
+</template>
