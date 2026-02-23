@@ -1,0 +1,44 @@
+# ignore all COG Vanilla files
+Admin/*
+App_Code/*
+App_WebReferences/*
+aspnet_client/*
+Bin/*
+COG/*
+Global.asax
+web.config
+
+# ignore all cached files
+*_cache/
+*_imageCache/
+
+# ignore VS code files
+.vscode/*
+
+# ignore mac DS_Store files
+.DS_Store
+
+# ignore windows _notes files
+*_notes/
+
+# ignore node modules
+node_modules
+
+# large git data
+*.git/objects/pack/
+
+# ignore report files
+report.*.json
+
+# Dev temp files
+_dev
+webpack/tmp
+webpack.config.json
+
+# Build folder
+dist
+inc/head/webpack.aspx
+inc/foot/webpack.aspx
+
+# robots not tracked
+robots.txt
