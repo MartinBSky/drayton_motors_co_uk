@@ -1,0 +1,20 @@
+<template bsk-element="bsk-vehicle-card-icon">
+    <span class="d-none"
+        @vue:mounted="init($el)"></span>
+    <style>
+        bsk-vehicle-card-icon svg[style*="--circle-size"] {
+            width: var(--circle-size);
+            height: var(--circle-size);
+        }
+    </style>
+    <a v-if="url"
+        :href="url"
+        :target="target"
+        class="text-decoration-none text-dark">
+        <i :style="{ '--circle-size': circle }"
+            :class="[icon , {'d-flex flex-c border border-3 border-dark rounded-circle' : circle }]"></i>
+    </a>
+    <i v-else
+        :style="{ '--circle-size': circle }"
+        :class="[icon , {'d-flex flex-c border border-3 border-dark rounded-circle' : circle }]"></i>
+</template>
