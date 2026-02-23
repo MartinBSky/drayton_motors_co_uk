@@ -1,0 +1,64 @@
+<template bsk-element="bsk-opening-hours-card">
+    <style>
+        bsk-opening-hours-card {
+            --bsk-grid-cols: 1fr 1fr;
+        }
+
+        bsk-opening-hours-card[is="locations"] {
+            --bsk-grid-cols: 1fr 2fr;
+        }
+
+        bsk-opening-hours-card[is="simple"] {
+            --bsk-grid-cols: 1fr 3rem;
+        }
+
+
+        bsk-opening-hours-card>section {
+            grid-template-columns: var(--bsk-grid-cols);
+        }
+
+        @media only screen and (max-width: 575px) {
+            bsk-opening-hours-card>section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media only screen and (min-width: 992px) and (max-width: 1199px) {
+            bsk-opening-hours-card[is="tabs"]>section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+
+
+    <section v-if="is === 'simple'" class="d-grid">
+        <!-- Location Details : START -->
+        <div class="flex-c-col align-items-start gap-3 mb-2 mb-lg-0">
+            <h5 class="mb-0 d-lg-block">{{title}}</h5>
+            <!-- Opening Hours Table : START -->
+            <slot name="table"></slot>
+            <!-- Opening Hours Table : END -->
+            <slot name="contact"></slot>
+        </div>
+        <!-- Location Details : END -->
+        <span class="vr h-100 d-none d-lg-block"></span>
+    </section>
+
+    <section v-else class="d-grid" :class="{'ps-0' : is == 'locations' }">
+
+        <!-- Location Details : START -->
+        <div class=" flex-c-col align-items-start gap-2" :class="is == 'locations' ? 'justify-content-start' : ''">
+        <h5 class="mb-0">{{title}}</h5>
+        <slot name="address"></slot>
+        <slot name="contact"></slot>
+        </div>
+        <!-- Location Details : END -->
+
+        <!-- Opening Hours Table : START -->
+        <slot name="table"></slot>
+        <!-- Opening Hours Table : END -->
+    </section>
+
+</template>

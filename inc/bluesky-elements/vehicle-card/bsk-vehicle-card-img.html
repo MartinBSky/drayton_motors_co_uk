@@ -1,0 +1,48 @@
+<template bsk-element="bsk-vehicle-card-img">
+  <style>
+
+        bsk-vehicle-card-img {
+            position: relative;
+        }
+
+        .vehicle-card-img__img.list-view {
+            aspect-ratio: 1.4/1;
+            object-fit: cover;
+        }
+
+        @media only screen and (min-width: 992px) {
+            .vehicle-card-img__img.list-view {
+                aspect-ratio: 1.6/1;
+            }
+        }
+
+  </style>
+  <a
+    :href="url" class="vehicle-card-img gtm-track--repeater_image card-head"
+    :title="`${regyear} ${manufacturer} ${model} | £${price}`"
+    :data-vehicle_regyear="regyear"
+    :data-vehicle_manufacturer="manufacturer"
+    :data-vehicle_model="model"
+    :data-vehicle_version="version"
+    :data-vehicle_price="price"
+    :data-vehicle_stockid="stockid"
+    data-item_index="index"
+    data-link_identifier="list image"
+    data-item_description="Car Thumbnail"
+    >
+    <img
+      :src="imgSrc ? imgSrc : '/COGNoImage/noimage(300).jpg'"
+      :data-src="imgSrc ? imgSrc : '/COGNoImage/noimage(300).jpg'"
+      class="vehicle-card-img__img card-img-top lazyloaded"
+      :class="store.ucr.gridType == 'list' ? 'list-view' : ''"
+      width="300" :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`" >
+    <noscript>
+      <img class="vehicle-card-img__img card-img-top"
+        :class="store.ucr.gridType == 'list' ? 'list-view' : ''"
+        :src="imgSrc"
+        :alt="`${regyear} ${manufacturer} ${model} at ${store.sitename}`"
+
+        >
+    </noscript>
+  </a>
+</template>

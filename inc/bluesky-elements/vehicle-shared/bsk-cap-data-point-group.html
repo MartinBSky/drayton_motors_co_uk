@@ -1,0 +1,47 @@
+<template bsk-element="bsk-cap-data-point-group">
+    <style>
+        bsk-cap-data-point-group {
+            display: block;
+            width: 100%;
+        }
+
+
+        @media only screen and (max-width: 767px) {
+            bsk-cap-data-point-group>div {
+                max-width: 400px;
+                margin: auto;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            bsk-cap-data-point-group {
+                padding: 0 0 var(--bsk-spacer-7) 0;
+            }
+        }
+
+
+        @media only screen and (min-width: 1600px) {
+            bsk-cap-data-point-group>div {
+                max-width: 75vw;
+                margin: auto;
+            }
+
+            bsk-cap-data-point-group [slot="cards"] {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                gap: var(--bsk-spacer-3);
+                width: 100%;
+            }
+        }
+
+        bsk-cap-data-point-group .slick-slider .slick-slide {
+            margin: 0rem;
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <slot name="cards"></slot>
+        <div class="cap-data-point-group-slider-dots position-relative"></div>
+    </div>
+
+</template>

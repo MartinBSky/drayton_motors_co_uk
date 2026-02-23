@@ -1,0 +1,42 @@
+<template bsk-element="bsk-vehicle-card-sash">
+    <style>
+        .sash {
+            left: 0px;
+            position: absolute;
+            top: 0px;
+            height: 7rem;
+            width: 7rem;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .sash__ribbon {
+            left: 0.2rem;
+            position: absolute;
+            top: 2rem;
+            height: 1.5rem;
+            width: 8.656rem;
+            transform: translate(-38px, -8px) rotate(-45deg);
+            text-align: center;
+            background-color: var( --bs-primary);
+        }
+
+        @media only screen and (min-width: 576px) {
+            .sash__ribbon {
+                top: 2.6rem;
+                width: 10.456rem;
+            }
+        }
+
+        .sash__ribbon::after {
+            content: attr(data-sash-text);
+            color:  var(--bs-dark);
+            text-transform: capitalize;
+            font-weight: 600;
+            font-size: var(--bsk-h6-font-size);
+        }
+    </style>
+    <div class="sash">
+        <div class="sash__ribbon" :data-sash-text="text"></div>
+    </div>
+</template>

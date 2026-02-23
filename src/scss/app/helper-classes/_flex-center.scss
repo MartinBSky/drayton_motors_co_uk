@@ -1,0 +1,21 @@
+%flex-centered {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+%flex-centered-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-c {
+    @extend %flex-centered;
+}
+
+.flex-c-col {
+    @extend %flex-centered-col;
+}
