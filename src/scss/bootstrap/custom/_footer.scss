@@ -1,0 +1,25 @@
+.footer {
+
+	.nav {
+
+		li {
+
+			@extend .nav-item;
+		}
+	}
+
+	&__grid {
+
+		ul {
+
+			@extend .nav;
+
+			@extend .flex-column;
+
+			li {
+
+				@extend .nav-item;
+			}
+		}
+	}
+}
