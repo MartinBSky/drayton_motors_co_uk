@@ -1,0 +1,7 @@
+@use "../../../base/extends";
+
+.valuation-form {
+  &__fieldset {
+    @extend %default-margin-bottom;
+  }
+}

@@ -1,0 +1,15 @@
+@use "../../base/extends";
+
+.page_advanced-search {
+  .latest-stock-aside {
+    @extend %default-margin-bottom;
+  }
+
+  .carousel {
+    &__carousel-item {
+      margin-top: 0;
+      margin-bottom: 0;
+
+    }
+  }
+}

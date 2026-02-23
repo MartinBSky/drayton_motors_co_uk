@@ -1,0 +1,15 @@
+@use "../../../theme/variables/colors";
+
+.dealership-card {
+  a {
+    color: colors.$text;
+  }
+
+  &__title {
+    font-weight: bold;
+  }
+
+  &__telephone {
+    font-weight: bold;
+  }
+}

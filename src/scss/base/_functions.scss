@@ -1,0 +1,56 @@
+@use "sass:string";
+
+@use "../theme/variables/spacing";
+
+// Functions
+// Description: All globally defined SCSS functions
+
+// Name: default-margin
+// Descriptions: Makes accessing default margins easier
+// Usage:
+//    margin: default-margin("xl")
+//    margin: default-margin("lg", "x")
+@function default-margin($size: "xl", $orientation){
+  @if $orientation {
+    @return spacing.$margin-values($orientation, $size);
+  }
+  @return spacing.$margin-values("x", $size), spacing.$margin-values("y", $size);
+}
+
+// Name: default-padding
+// Descriptions: Makes accessing default paddings easier
+// Usage:
+//    margin: default-padding("xl")
+//    margin: default-padding("lg", "x")
+@function default-padding($size: "xl", $orientation){
+  @if $orientation {
+    @return spacing.$padding-values($orientation, $size);
+  }
+  @return spacing.$padding-values("x", $size), spacing.$padding-values("y", $size);
+}
+
+// Unicode converter for scss
+@function unicode($str) {
+	@return unquote("\"")+unquote(str-insert($str, "\\", 1))+unquote("\"");
+}
+
+// Str-split splits a string into an array 
+@function str-split($string, $delimiter) {
+    $arr: ();
+    // first index of delimiter in string
+    $index : string.str-index($string, $delimiter);
+    // loop through string
+    @while $index != null {
+        // get the substring from the first character to the delimiter
+        $item: str-slice($string, 1, $index - 1);
+        // add item to array
+        $arr: append($arr, $item);
+        // get string with item and delimiter removed
+        $string: str-slice($string, $index + 1);
+        // find new index of delimiter
+        $index: string.str-index($string, $delimiter);
+    }
+    $arr: append($arr, $string); //last item
+
+    @return $arr;
+}

@@ -1,0 +1,6 @@
+@use "../extends";
+
+/* Sections */
+.section {
+  @extend %default-padding;
+}

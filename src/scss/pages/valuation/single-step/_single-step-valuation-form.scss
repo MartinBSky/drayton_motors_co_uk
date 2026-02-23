@@ -1,0 +1,18 @@
+@use "../../../base/extends";
+
+.single-step-valuation-form {
+  &__fieldset {
+    @extend %default-margin-bottom;
+  }
+  &__check-list {
+    @extend %default-margin-bottom;
+    display: flex;
+  }
+  &__check {
+    @extend %default-margin-right;
+
+    label {
+      margin-right: .35em;
+    }
+  }
+}

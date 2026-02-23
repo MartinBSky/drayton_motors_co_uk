@@ -1,0 +1,10 @@
+@use "../../base/extends";
+
+.contact-us {
+  &__field{
+    @extend %default-margin-bottom;
+  }
+  &-dealership {
+    @extend %default-margin-bottom;
+  }
+}

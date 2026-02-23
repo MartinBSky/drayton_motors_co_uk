@@ -1,0 +1,47 @@
+@use "../base/mixins";
+
+@font-face {
+	font-family: "uknumberplateregular";
+	font-style: normal;
+	font-weight: normal;
+
+	src: url("/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot");
+	src: url("/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot?#iefix") format("embedded-opentype"),
+	url("/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff2") format("woff2"),
+	url("/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff") format("woff"),
+	url("/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.ttf") format("truetype"),
+	url("/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.svg#uknumberplateregular") format("svg");
+}
+
+// regplate
+.reg-plate {
+	position: relative;
+
+	max-width: 8em;
+	padding-left: 2.1em;
+	@include mixins.padding-y(.1em);
+
+	font-family: "uknumberplateregular";
+	font-size: 2em;
+	text-transform: uppercase;
+	
+	background-color: #eace00;
+	background-image: url("/assets/img/valuation/numberplate-bg.gif");
+	background-repeat: no-repeat;
+	background-size: contain;
+
+	&--white {
+		background-color: #fff;
+	}
+
+	&--transparent {
+		background-color: #0000;
+	}
+
+	&--inline {
+		@include mixins.padding-y(.5em);
+		padding-left: 2.6em;
+		font-size: 1em;
+		max-width: unset;
+	}
+}
