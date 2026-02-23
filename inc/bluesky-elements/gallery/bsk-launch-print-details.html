@@ -1,0 +1,13 @@
+<template bsk-element="bsk-launch-print-details">
+
+    <a class="btn gtm-track--btn_print" :class="is =='buttons' ? 'btn-primary' : 'btn-blank p-0'"  target="_blank"
+        :href="linkUrl"
+        :style="{unsetStylesWhenIconsOnly}" @vue:mounted="init($el)">
+        <i class="fa-regular fa-print" :class="{'p-0 me-0 me-lg-1' : is == 'buttons'}"></i>
+        <span v-if="is =='buttons'" class="d-none d-lg-inline-block">{{btnText}}</span>
+    </a>
+
+
+
+
+</template>
