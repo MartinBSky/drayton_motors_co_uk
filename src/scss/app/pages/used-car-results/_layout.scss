@@ -1,0 +1,5 @@
+@use "../../base/extends";
+
+.price-payment-tab {
+	@extend %default-margin-y;
+}

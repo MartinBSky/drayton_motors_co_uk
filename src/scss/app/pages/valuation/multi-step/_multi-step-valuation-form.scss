@@ -1,0 +1,13 @@
+@use "../../../base/extends";
+
+.multi-step-valuation-form {
+  &__instructions{
+    @extend %default-margin-bottom;
+  }
+
+  &__field {
+    &--registration {
+      @extend %default-margin-bottom;
+    }
+  }
+}

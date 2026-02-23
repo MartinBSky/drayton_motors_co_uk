@@ -1,0 +1,5 @@
+@use "./extends";
+
+main {
+  @extend %default-padding-bottom;
+}

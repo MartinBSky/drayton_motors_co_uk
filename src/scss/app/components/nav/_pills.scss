@@ -1,0 +1,14 @@
+@use "../../theme/variables/buttons";
+
+.nav-pills {
+
+  .nav-link {
+    padding: buttons.$padding-x buttons.$padding-y;
+    border-radius: buttons.$radius;
+
+    &.active {
+      color: buttons.colors(primary, text);
+      background-color: buttons.colors(primary);
+    }
+  }
+}

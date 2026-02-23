@@ -1,0 +1,63 @@
+@use "../../base/mixins";
+
+// Default Spacing values
+$default-spacing: (
+  margin: (
+    x: (
+      sm: 1em,
+      md: 1em,
+      lg: 1.25em,
+      xl: 1.25em,
+      xxl: 1.25em
+    ),
+    y: (
+      sm: 1em,
+      md: 1em,
+      lg: 1.25em,
+      xl: 1.25em,
+      xxl: 1.25em
+    )
+  ),
+  padding: (
+    x: (
+      sm: 1em,
+      md: 1em,
+      lg: 1.25em,
+      xl: 1.25em,
+      xxl: 1.25em
+    ),
+    y: (
+      sm: 1em,
+      md: 1em,
+      lg: 1.25em,
+      xl: 1.25em,
+      xxl: 1.25em
+    )
+  )
+);
+
+$margins: (
+  heading: 1.2em,
+  body: 1em
+);
+
+@function margin($element-type){
+  @return map-get($margins, $element-type);
+}
+
+
+:root {
+  @each $spacing-type, $orientations in $default-spacing {
+    @each $orientation-name, $screen-sizes in $orientations {
+      @each $size-name, $value in $screen-sizes {
+        @if $size-name == sm {
+          --default-#{ $spacing-type }-#{ $orientation-name }: #{$value};
+        } @else {
+          @include mixins.bp($size-name) {
+            --default-#{ $spacing-type }-#{ $orientation-name }: #{$value};
+          }
+        }
+      }
+    }
+  }
+}

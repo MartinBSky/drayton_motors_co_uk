@@ -1,0 +1,10 @@
+@use "../base/extends";
+
+.form {
+  &__field {
+    @extend %default-margin-bottom;
+  }
+  &__label {
+    display: block;
+  }
+}

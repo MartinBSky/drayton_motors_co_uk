@@ -1,0 +1,36 @@
+@use '../../base/extends';
+@use '../../base/mixins';
+
+.find-us-search {
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
+
+  @include mixins.bp(md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  &__field {
+    @extend %default-padding-x;
+    @extend %default-margin-bottom;
+
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    @include mixins.bp(md) {
+      flex-basis: 50%;
+    }
+    
+    @include mixins.bp(lg) {
+      flex-basis: calc(100% / 3);
+    }
+
+    &--quick {
+      @include mixins.bpb(md, lg){
+        flex-basis: 100%;
+      }
+    }
+  }
+}
