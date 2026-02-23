@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Enquiry</title>
+    <style type="text/css">
+    #outlook a {
+    padding: 0;
+    color: #000!important;
+    } /* Force Outlook to provide a "view in browser" menu link. */
+    body {
+    width: 100% !important;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #cfcfcf!important;
+	font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: 24px;color: #373737;
+    }
+    /* Prevent Webkit and Windows Mobile platforms from changing default font sizes, while not breaking desktop design. */
+    .ExternalClass {
+    width: 100%;
+    } /* Force Hotmail to display emails at full width */
+    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {
+    line-height: 100%;
+    } /* Force Hotmail to display normal line spacing.  */
+    #backgroundTable {
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+    line-height: 100% !important;
+    background-color: #cfcfcf;
+    }
+	table[class=devicewidth] {
+    background-color: #FFF;
+	height:100%;
+	padding:0 20px!important;
+    }
+	table[class=devicewidth] td {
+	padding:10px 20px!important;
+    }
+    img {
+    outline: none;
+    text-decoration: none;
+    border: none;
+    -ms-interpolation-mode: bicubic;
+    }
+    a img {
+    border: none;
+    }
+    .image_fix {
+    display: block;
+    }
+    p {
+    margin: 0px 0px !important;
+	line-height:24px;
+    }
+	h2 {
+	border-top:1px solid #cfcfcf;
+	padding-top:25px;
+	line-height:25px;
+    }
+    table td {
+    border-collapse: collapse;
+    }
+    table {
+    border-collapse: collapse;
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+    }
+    a {
+    text-decoration: none;
+    }
+    table a {
+    text-decoration: none;
+    }
+    #backgroundTable a {
+    text-decoration: none;
+    }
+    /*STYLES*/
+    table[class=full] {
+    width: 100%;
+    clear: both;
+    }
+    /*IPAD STYLES*/
+    @media only screen and (max-width: 640px) {
+    a[href^="tel"], a[href^="sms"] {
+    text-decoration: none;
+    pointer-events: none;
+    cursor: default;
+    }
+    table[class=devicewidth] {
+    width: 440px!important;
+    text-align: center!important;
+    background-color: #FFF!important;
+    }
+    img[class=banner] {
+    width: 440px!important;
+    height: auto!important;
+    }
+    }
+    /*IPHONE STYLES*/
+    @media only screen and (max-width: 480px) {
+    a[href^="tel"], a[href^="sms"] {
+    text-decoration: none;
+    pointer-events: none;
+    cursor: default;
+    }
+    table[class=devicewidth] {
+    width: 280px!important;
+    text-align: center!important;
+    background-color: #FFF!important;
+    }
+    img[class=banner] {
+    width: 280px!important;
+    height: auto!important;
+    }
+    td[class="padding-top15"] {
+    padding-top: 15px!important;
+    }
+    }
+</style>
+</head>
+<body style="width:600px; margin-bottom:20px;">
+<table id="backgroundTable" style="width: 100%;" border="0" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td>
+                        <table class="devicewidth" style="width: 600px; background-color:#FFFFFF; padding:0 20px;" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 100%;">
+                                    <table class="devicewidth" style="width: 600px; background-color:#FFFFFF;" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+                                        <tbody>
+                                        	<tr>
+                                                <td><img src="{website_url}/img/email/header.jpg" border="0" alt="{website_name}" class="banner" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                	<h1>Valuation Request Received</h1>
+
+                                                	<h2>Customer Details</h2>
+                                                    <p>
+                                                    	<strong>Name:</strong> {title} {first_name} {last_name}<br />
+                                                        <strong>Email Address:</strong> {email_address}<br />
+                                                        <strong>Phone Number:</strong> {tel_number}<br />
+                                                        <strong>Nearest Branch</strong> {dealer_name}<br />
+                                                        <strong>Opt in Post</strong> {PostOptIn}<br />
+														<strong>Opt in Email</strong> {EmailOptIn}<br />
+                                                        <strong>Opt in Phone</strong> {PhoneOptIn}<br />
+                                                        <strong>Opt in Text</strong> {SMSOptIn}</p>
+                                                        
+                                                        <h2>Vehicle Details</h2>
+                                                        <p>
+                                                            <strong>Registration:</strong> {vehicle_reg_number}<br />
+                                                            <strong>Description:</strong> {vehicle_make} {vehicle_model} {vehicle_version} {vehicle_body_type} {vehicle_fuel_type}<br />
+                                                            <strong>Mileage:</strong> {vehicle_mileage}<br />
+                                                        </p>
+                                                        
+                                                        <h2>Valuation</h2>
+                                                        <p>
+                                                        <strong>Valuation (Clean):</strong> {clean_value}<br />
+                                                        <strong>Valuation (Average):</strong> {average_value}<br />
+                                                        <strong>Valuation (Below):</strong> {below_average_value}
+                                                        </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                              <td style="font-size: 1px; line-height: 1px; height: 5px;">&nbsp;</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+</body>
+</html>
