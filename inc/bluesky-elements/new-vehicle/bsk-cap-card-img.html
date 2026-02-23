@@ -1,0 +1,15 @@
+<template bsk-element="bsk-cap-card-img">
+    <style>
+        bsk-cap-card-img picture:not(:first-of-type) {
+            display: none;
+        }
+    </style>
+    <picture>
+        <img :src="`${imgSrc.replace('http:', 'https:')}`"
+            :data-src="`${imgSrc.replace('http:', 'https:')}`"
+            :alt="`${make} ${model}`"
+            :width="`${width}`"
+            class="lazyload vehicle-card-img__img card-img-top"
+            :alt="`${make} ${model} ${version}`" />
+    </picture>
+</template>

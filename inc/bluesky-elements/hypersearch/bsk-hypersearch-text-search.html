@@ -1,0 +1,18 @@
+<template bsk-element="bsk-hypersearch-text-search">
+    <div @vue:mounted="init($el)"
+        class="d-flex flex-row gap-1">
+        <input type="search"
+            id="bsk-hypersearch-text-search"
+            class="form-control typed-text"
+            @input="{{showButton ? '' : store.hs.debouncedTextSearch($event.target.value)}}"
+            :class="{'is-invalid' : store.hs.error }" />
+        <button v-if="showButton"
+            type="button"
+            class="btn btn-primary"
+            :disabled="store.hs.busy"
+            @click="store.hs.debouncedTextSearch(document.getElementById('bsk-hypersearch-text-search').value)">
+            <span v-if="store.hs.busy">Searching...</span>
+            <span v-else>{{ buttonText }}</span>
+        </button>
+    </div>
+</template>

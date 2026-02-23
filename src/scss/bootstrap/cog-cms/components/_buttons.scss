@@ -1,0 +1,23 @@
+@use "sass:map";
+
+._vm_btn {
+    margin-bottom: var(--bsk-spacer-3);
+
+    @extend .btn;
+
+    &--link {
+
+        @extend .btn-link;
+    }
+
+    @each $color, $value in $theme-colors {
+        &--#{$color} {
+
+            @extend .btn-#{$color};
+        }
+        &--outline--#{$color} {
+
+            @extend .btn-outline-#{$color};
+        }
+    }
+}

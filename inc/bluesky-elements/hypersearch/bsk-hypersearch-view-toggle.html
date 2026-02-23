@@ -1,0 +1,27 @@
+<template bsk-element="bsk-hypersearch-view-toggle">
+    <button v-if="theme == 'simple'"
+        type="button"
+        class="btn btn-dark btn-sm"
+        @click="store.hs.listGrid = store.hs.listGrid === 'grid' ? 'list' : 'grid'">
+        {{ store.hs.listGrid === 'grid' ? listText : gridText }}
+    </button>
+    <div v-if="theme == 'iconToggle'"
+        class="btn-group"
+        role="group"
+        aria-label="View Toggle Buttons">
+        <button type="button"
+            class="btn btn-dark btn-sm"
+            :class="{'active': store.hs.listGrid === 'list' }"
+            @click="store.hs.listGrid = 'list' "
+            :disabled="store.hs.listGrid === 'list'">
+            <i :class="listIcon"></i><span class="visually-hidden">List View</span>
+        </button>
+        <button type="button"
+            class="btn btn-dark btn-sm"
+            :class="{'active': store.hs.listGrid === 'grid' }"
+            @click="store.hs.listGrid = 'grid' "
+            :disabled="store.hs.listGrid === 'grid'">
+            <i :class="gridIcon"></i><span class="visually-hidden">Grid View</span>
+        </button>
+    </div>
+</template>

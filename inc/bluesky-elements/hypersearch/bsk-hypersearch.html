@@ -1,0 +1,8 @@
+<template bsk-element="bsk-hypersearch">
+    <div @vue:mounted="init($el)">
+        <slot name="header"></slot>
+        <slot name="filters"></slot>
+        <slot name="list"></slot>
+        <slot name="pagination"></slot>
+    </div>
+</template>

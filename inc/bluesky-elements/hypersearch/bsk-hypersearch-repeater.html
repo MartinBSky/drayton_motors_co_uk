@@ -1,0 +1,95 @@
+<template bsk-element="bsk-hypersearch-repeater">
+    <style>
+        bsk-hypersearch-repeater .placeholder {
+            display: inline-block;
+            vertical-align: middle;
+            border-radius: 0.2rem;
+            background: linear-gradient(-45deg, #eee 40%, #fafafa 50%, #eee 60%);
+            background-size: 300%;
+            animation-name: shimmer;
+            animation-duration: 1000ms;
+            animation-timing-function: linear;
+            animation-delay: 0;
+            animation-iteration-count: infinite;
+            animation-direction: normal;
+            animation-fill-mode: none;
+            animation-play-state: running;
+        }
+
+        bsk-hypersearch-repeater .bsk-hypersearch-list {
+            width: 100%;
+            padding: 1rem;
+        }
+
+        bsk-hypersearch-repeater .bsk-hypersearch-list.grid-view {
+            display: grid;
+            grid-gap: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        }
+
+        bsk-hypersearch-repeater .bsk-hypersearch-list.list-view {
+            display: grid;
+            grid-column: 1fr;
+            gap: 1rem;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position-x: 100%;
+            }
+
+            100% {
+                background-position-x: 0%;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)"
+        :class="store.hs.listGrid === 'grid' ? 'grid-view' : 'list-view'">
+        <div v-show="store.hs.busy"
+            class="bsk-hypersearch-list"
+            :class="store.hs.listGrid === 'grid' ? 'grid-view' : 'list-view'">
+            <div v-for="num in Number(store.hs.loadCount)"
+                :key="num"
+                class="col">
+                <article class="card">
+                    <div class="placeholder-glow">
+                        <div class="ratio ratio-4x3">
+                            <span class="placeholder col-12"
+                                style="height: 100%;"></span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title placeholder-glow">
+                            <span class="placeholder col-10"
+                                style="height: 1.2rem;"></span>
+                            <span class="placeholder col-8"
+                                style="height: 1rem;"></span>
+                        </h5>
+                        <p class="card-text placeholder-glow d-flex flex-row gap-1">
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                        </p>
+                        <p class="card-text placeholder-glow d-flex flex-row gap-1">
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                            <span class="placeholder flex-grow-1"
+                                style="height: 1rem;"></span>
+                        </p>
+                        <a href="#"
+                            tabindex="-1"
+                            class="btn btn-blank disabled placeholder col-12"></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <div v-show="!store.hs.busy"
+            class="bsk-hypersearch-list"
+            :class="store.hs.listGrid === 'grid' ? 'grid-view' : 'list-view'"
+            id="hs-repeater">
+        </div>
+    </div>
+</template>

@@ -1,0 +1,240 @@
+<template bsk-element="bsk-offcanvas-menu">
+    <style>
+        /* CSS Custom Properties */
+        bsk-offcanvas-menu {
+            --panel-width: 33.33vw;
+            --panel-one-bg: var(--bs-white);
+            --panel-two-bg: var(--bs-gray-200);
+            --panel-three-bg: var(--bs-gray-400);
+        }
+
+        /* Main navigation container */
+        bsk-offcanvas-menu .offcanvas {
+            overflow: scroll;
+            width: 100%;
+            border: none;
+            background: var(--panel-one-bg);
+        }
+
+        /* Dropdown submenu hover */
+        bsk-offcanvas-menu .offcanvas .dropdown-menu>li:hover>.dropdown-submenu {
+            display: block;
+        }
+
+        /* Close button */
+        bsk-offcanvas-menu .offcanvas .btn-close {
+            position: absolute;
+            width: var(--bsk-spacer-3);
+            height: var(--bsk-spacer-3);
+            opacity: 1;
+            left: auto;
+            top: 2.55rem !important;
+            right: 1.75rem !important;
+        }
+
+        /* Nav links & Dropdown items */
+        bsk-offcanvas-menu .offcanvas .nav-link,
+        bsk-offcanvas-menu .offcanvas .dropdown-item {
+            position: relative;
+            text-transform: uppercase;
+            padding: var(--bsk-spacer-2) var(--bsk-spacer-3);
+            transition: 500ms;
+            font-weight: 600;
+            white-space: normal;
+        }
+
+        /* Dropdown toggle arrow */
+        bsk-offcanvas-menu .offcanvas .nav-link.dropdown-toggle::after,
+        bsk-offcanvas-menu .offcanvas .dropdown-item[data-bs-toggle="dropdown"]::after {
+            content: "";
+            display: block;
+            position: absolute;
+            right: var(--bsk-spacer-3);
+            top: var(--bsk-spacer-2);
+            width: var(--bsk-spacer-3);
+            height: var(--bsk-spacer-3);
+            border: none;
+            border-top: 2px solid var(--bs-dark);
+            border-right: 2px solid var(--bs-dark);
+            transition: 500ms;
+            transform: rotate(135deg);
+            margin: var(--bsk-spacer-0);
+        }
+
+        /* Dropdown toggle arrow when open */
+        bsk-offcanvas-menu .offcanvas .nav-link.dropdown-toggle.show::after,
+        bsk-offcanvas-menu .offcanvas .dropdown-item[data-bs-toggle="dropdown"].show::after {
+            transform: rotate(45deg);
+        }
+
+        /* Dropdown item active state */
+        bsk-offcanvas-menu .offcanvas .dropdown-item[data-bs-toggle="dropdown"].show {
+            background-color: var(--panel-three-bg);
+        }
+
+        /* Hover state for nav links and dropdown items */
+        bsk-offcanvas-menu .offcanvas .nav-link:hover,
+        bsk-offcanvas-menu .offcanvas .dropdown-item:hover {
+            background: var(--bs-primary);
+            color: #fff;
+        }
+
+        bsk-offcanvas-menu .offcanvas .nav-link:hover::after,
+        bsk-offcanvas-menu .offcanvas .dropdown-item:hover::after {
+            border-color: var(--bs-white);
+        }
+
+        /* Active state for dropdown toggle */
+        bsk-offcanvas-menu .offcanvas .nav-link.dropdown-toggle.show,
+        bsk-offcanvas-menu .offcanvas .nav-link.dropdown-toggle.show:hover,
+        bsk-offcanvas-menu .offcanvas .dropdown-item[data-bs-toggle="dropdown"].show:hover {
+            background: var(--panel-two-bg);
+            color: #000;
+        }
+
+        bsk-offcanvas-menu .offcanvas .nav-link.dropdown-toggle.show::after,
+        bsk-offcanvas-menu .offcanvas .nav-link.dropdown-toggle.show:hover::after,
+        bsk-offcanvas-menu .offcanvas .dropdown-item[data-bs-toggle="dropdown"].show:hover::after {
+            border-color: var(--bs-black);
+        }
+
+        /* Main dropdown menu container */
+        bsk-offcanvas-menu .offcanvas .dropdown-menu {
+            position: fixed !important;
+            transform: none !important;
+            border: none;
+            border-radius: 0;
+            top: 0;
+            padding: var(--bsk-spacer-3);
+            display: block;
+            height: 100vh;
+            width: 100%;
+            left: -100vw;
+            background: var(--panel-two-bg);
+        }
+
+        /* Nested dropdown menu when shown */
+        bsk-offcanvas-menu .offcanvas .dropdown-menu .dropdown-menu.show {
+            background: var(--panel-three-bg);
+        }
+
+        bsk-offcanvas-menu .offcanvas .dropdown-menu .dropdown-menu.show li {
+            padding-left: var(--bsk-spacer-0);
+        }
+
+        /* Last nav item dropdown overflow */
+        bsk-offcanvas-menu .offcanvas .nav-item:last-child .dropdown-menu.show {
+            overflow: auto;
+        }
+
+        /* Back button */
+        bsk-offcanvas-menu .offcanvas .bsk-back-btn {
+            cursor: pointer;
+        }
+
+        bsk-offcanvas-menu .offcanvas .bsk-back-btn:hover {
+            color: var(--bs-primary);
+            opacity: 0.8;
+        }
+
+        /* Submenu title */
+        bsk-offcanvas-menu .offcanvas .bsk-submenu-title {
+            margin: var(--bsk-spacer-0);
+            list-style: none;
+        }
+
+        /* Hide caret */
+        bsk-offcanvas-menu .text-muted {
+            display: none;
+        }
+
+        /* XL screens and up (min-width: 1200px) */
+        @media (min-width: 1200px) {
+            bsk-offcanvas-menu .offcanvas {
+                overflow: inherit;
+                width: var(--panel-width);
+            }
+
+            bsk-offcanvas-menu .offcanvas .dropdown-menu {
+                left: calc(var(--panel-width) * -1) !important;
+                height: 100vh;
+                width: var(--panel-width);
+            }
+
+            bsk-offcanvas-menu .offcanvas .dropdown-menu.show {
+                left: var(--panel-width) !important;
+            }
+
+            bsk-offcanvas-menu .offcanvas .dropdown-menu .dropdown-menu.show {
+                left: calc(var(--panel-width) * 2) !important;
+            }
+
+            /* Slide in from right styles */
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .dropdown-menu {
+                left: auto !important;
+                right: calc(var(--panel-width) * -1) !important;
+            }
+
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .dropdown-menu.show {
+                left: auto !important;
+                right: var(--panel-width) !important;
+            }
+
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .dropdown-menu .dropdown-menu.show {
+                left: auto !important;
+                right: calc(var(--panel-width) * 2) !important;
+            }
+
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .nav-link,
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .dropdown-item {
+                padding: var(--bsk-spacer-2) var(--bsk-spacer-5);
+            }
+
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .nav-link.dropdown-toggle::after,
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .dropdown-item[data-bs-toggle="dropdown"]::after {
+                transform: rotate(135deg);
+                right: auto;
+                left: 10px;
+            }
+
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .nav-link.dropdown-toggle.show::after,
+            bsk-offcanvas-menu .offcanvas.offcanvas-end .dropdown-item[data-bs-toggle="dropdown"].show::after {
+                transform: rotate(225deg);
+            }
+        }
+
+        @media (max-width: 1199px) {
+            bsk-offcanvas-menu .offcanvas .btn-close {
+                position: fixed;
+                z-index: 99999;
+                right: 2.75rem !important;
+            }
+
+            bsk-offcanvas-menu .offcanvas,
+            bsk-offcanvas-menu .offcanvas .dropdown-menu {
+                max-height: 100vh;
+                overflow: auto;
+            }
+        }
+
+        /* SM screens and down (max-width: 575.98px) */
+        @media (max-width: 575.98px) {
+            bsk-offcanvas-menu .offcanvas .navbar-nav {
+                padding-bottom: var(--bsk-spacer-6);
+            }
+        }
+    </style>
+    <div class="offcanvas navbar-light"
+        :class="position === 'right' ? 'offcanvas-end' : 'offcanvas-start'"
+        tabindex="-1"
+        :id="targetId"
+        :aria-labelledby="`${offcanvasId}Label`">
+        <button type="button"
+            class="btn-close text-reset"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"></button>
+        <div class="offcanvas-body">
+            <slot name="nav"></slot>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:hsearchapi.cogplatform.co.uk)"
+    ]
+  }
+}
