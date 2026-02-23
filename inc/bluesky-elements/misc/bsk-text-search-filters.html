@@ -1,0 +1,21 @@
+<template bsk-element="bsk-text-search-filter">
+    <div @vue:mounted="init($el)">
+        <fieldset>
+            <label for="text-search"
+                class="fs-5 mb-3">{{label}}</label>
+            <div class="d-flex align-items-center gap-3">
+                <input id="text-search"
+                    v-model="term"
+                    type="text"
+                    class="form-control w-100"
+                    @keydown="stopFormSubmit($event)"
+                    @keyup="searchForMatch"
+                    ref="search">
+                <button type="button"
+                    class="btn btn-danger btn-sm"
+                    v-if="term !== ''"
+                    @click="clearFilter">Clear filter</button>
+            </div>
+            </fi>
+    </div>
+</template>
