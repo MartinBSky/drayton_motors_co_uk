@@ -1,0 +1,56 @@
+.header_theme_default {
+  position: relative;
+  z-index: $zindex-fixed;
+  box-shadow: $box-shadow-sm;
+}
+
+// mobile menu styling extending bootstrap
+.navbar--header-main {
+
+  .navbar-toggler {
+    border: 0;
+    padding: 0;
+  }
+
+  @include media-breakpoint-down(xl) {
+    .navbar-nav {
+      margin-top: $spacer;
+      margin-bottom: $spacer;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding-top: $spacer * .5;
+      padding-bottom: $spacer * .5;
+
+      &:after {
+        margin-left: auto;
+      }
+
+      &.show {
+        color: $primary;
+        &:after {
+          transform: rotate(180deg);
+        }
+      }
+
+    }
+
+    .dropdown-menu {
+      border-top: none;
+      border-right: none;
+      border-bottom: none;
+      border-left-width: $dropdown-border-width * 3;
+      border-radius: 0;
+    }
+
+    .dropdown-item {
+      font-size: $font-size-sm;
+      padding-top: $spacer * .5;
+      padding-right: $spacer * 1.5;
+      padding-bottom: $spacer * .5;
+      padding-left: $spacer * 1.5;
+    }
+  }
+}
