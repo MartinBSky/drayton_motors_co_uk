@@ -1,0 +1,2 @@
+<!--#include file="/inc/bluesky-elements/autotrader-price-indicator/bsk-price-indicator.html" -->
+<!--#include file="/inc/bluesky-elements/autotrader-price-indicator/bsk-price-indicator-content.html" -->

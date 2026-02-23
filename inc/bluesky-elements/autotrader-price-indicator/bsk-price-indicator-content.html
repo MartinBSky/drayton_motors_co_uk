@@ -1,0 +1,88 @@
+<template bsk-element="bsk-autotrader-price-indicator-content">
+    <style>
+        bsk-autotrader-price-indicator-content .offcanvas {
+            width: 500px;
+            z-index: 1061;
+        }
+
+        bsk-autotrader-price-indicator-content .offcanvas-backdrop.show {
+            z-index: 1060;
+        }
+
+        bsk-autotrader-price-indicator-content ul:has(li img) {
+            list-style: none;
+            padding-left: 0;
+            container-name: badgeList;
+            container-type: inline-size;
+        }
+
+        bsk-autotrader-price-indicator-content ul:has(li img) li {
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-areas: "icon text text";
+            grid-template-columns: auto 1fr 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @container badgeList (width < 400px) {
+            bsk-autotrader-price-indicator-content ul:has(li img) li {
+                grid-template-areas: "icon" "text";
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+
+        bsk-autotrader-price-indicator-content ul:has(li img) li img {
+            grid-area: icon;
+        }
+
+        bsk-autotrader-price-indicator-content ul:has(li img) li span {
+            grid-area: text;
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <div v-if="theme === 'offcanvas'"
+            class="offcanvas offcanvas-end"
+            tabindex="-1"
+            id="offcanvasPriceIndicator"
+            aria-labelledby="offcanvasPriceIndicatorLabel">
+            <div class="offcanvas-header">
+                <button type="button"
+                    class="btn-close text-reset"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <slot name="content"></slot>
+            </div>
+        </div>
+        <div v-if="theme === 'modal'"
+            class="modal fade"
+            id="modalPriceIndicator"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-labelledby="modalPriceIndicatorLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <slot name="content"></slot>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

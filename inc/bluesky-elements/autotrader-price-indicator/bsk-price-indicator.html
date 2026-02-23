@@ -1,0 +1,32 @@
+<template bsk-element="bsk-autotrader-price-indicator">
+    <style>
+        bsk-autotrader-price-indicator img.single {
+            height: 30px;
+        }
+
+        bsk-autotrader-price-indicator img.stacked {
+            height: 50px;
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <a v-if="theme === 'offcanvas' && rating !== '~' && rating !== 'NO ANALYSIS' && rating !== 'noanalysis'"
+            href="#offcanvasPriceIndicator"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasPriceIndicator"
+            aria-controls="offcanvasPriceIndicator">
+            <span class="visually-hidden">Price indicator rating: {{rating}}</span>
+            <img :src="`https://bluesky.sirv.com/Global/New-Cognition/badges/AutoTrader/${size}/${rating}.png`"
+                :alt="`AutoTrader Price Rating ${rating}`"
+                :class="`${size}`" />
+        </a>
+        <a v-if="theme === 'modal' && rating !== '~' && rating !== 'NO ANALYSIS' && rating !== 'noanalysis'"
+            href="#modalPriceIndicator"
+            data-bs-toggle="modal"
+            data-bs-target="#modalPriceIndicator">
+            <span class="visually-hidden">Price indicator rating: {{rating}}</span>
+            <img :src="`https://bluesky.sirv.com/Global/New-Cognition/badges/AutoTrader/${size}/${rating}.png`"
+                :alt="`AutoTrader Price Rating ${rating}`"
+                :class="`${size}`" />
+        </a>
+    </div>
+</template>

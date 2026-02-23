@@ -1,0 +1,92 @@
+<template bsk-element="bsk-tabs-toggle">
+    <style>
+        bsk-tabs-toggle {
+            --toggle-colour: var(--bs-primary);
+        }
+
+        bsk-tabs-toggle .switch {
+            width: 60px;
+            height: 34px;
+        }
+
+        bsk-tabs-toggle .switch input {
+            width: 0;
+            height: 0;
+        }
+
+        bsk-tabs-toggle .slider-switch {
+            cursor: pointer;
+            -webkit-transition: 0.4s;
+            transition: 0.4s;
+            border: 3px solid var(--toggle-colour) !important;
+        }
+
+        bsk-tabs-toggle .slider-switch:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-colour) !important;
+            -webkit-transition: 0.4s;
+            transition: 0.4s;
+        }
+
+        bsk-tabs-toggle input:checked+.slider-switch {
+            background-color: var(--bs-white);
+        }
+
+        bsk-tabs-toggle input:focus+.slider-switch {
+            box-shadow: 0 0 1px var(--toggle-colour) !important;
+        }
+
+        bsk-tabs-toggle input:checked+.slider-switch:before {
+            -webkit-transform: translateX(26px);
+            -ms-transform: translateX(26px);
+            transform: translateX(26px);
+        }
+
+        bsk-tabs-toggle .slider-switch.round {
+            border-radius: 34px;
+        }
+
+        bsk-tabs-toggle .slider-switch.round:before {
+            border-radius: 50%;
+        }
+
+        bsk-tabs-toggle .toggle-label {
+            transition: color 0.5s;
+            color: var(--bs-gray-500);
+            cursor: pointer;
+        }
+
+        bsk-tabs-toggle .toggle-label.active {
+            color: var(--bs-dark);
+        }
+    </style>
+    <div class="flex-c gap-2"
+        style="width: fit-content">
+        <span v-if="toggleOneLabel"
+            class="toggle-label"
+            :class="{'active' : activeToggle === 1}"
+            @click="toggleTabsViaLabel($el)">
+            {{toggleOneLabel}}
+        </span>
+        <label class="switch position-relative d-inline-block"
+            @vue:mounted="init($el)">
+            <input ref="switch"
+                id="tab-switch"
+                @change="toggleTabs"
+                type="checkbox"
+                class="opacity-0" />
+            <span class="slider-switch round position-absolute top-0 start-0 end-0 bottom-0 bg-white"></span>
+        </label>
+        <span v-if="toggleTwoLabel"
+            class="toggle-label"
+            :class="{'active' : activeToggle === 2}"
+            @click="toggleTabsViaLabel($el)">
+            {{toggleTwoLabel}}
+        </span>
+    </div>
+</template>
