@@ -1,0 +1,52 @@
+// $bsk-section-spacers: (
+//   0: 0,
+//   1: 1.25rem,
+//   2: 2rem,
+//   3: 2.5rem,
+// );
+
+$bsk-section-spacers: (
+  0: 0,
+  1: 1.5rem,
+  2: 3rem,
+  3: 4rem,
+);
+
+$bsk-section-spacers-lg: (
+  0: 0,
+  1: 2.5rem,
+  2: 4rem,
+  3: 5rem,
+);
+
+:root {
+  // section spacing sizes
+  // these follow the sizes in the sass map $bsk-section-spacers above
+  // use like this: var(--bsk-section-spacer-1);
+  @for $i from 1 through length($bsk-section-spacers) {
+    @for $i from 1 through length($bsk-section-spacers) {
+      $key: nth(map-keys($bsk-section-spacers), $i);
+      --bsk-section-spacer-#{$i - 1}: #{map-get($bsk-section-spacers, $key)};
+    }
+  }
+
+
+  @for $i from 1 through length($bsk-section-spacers-lg) {
+    @for $i from 1 through length($bsk-section-spacers-lg) {
+      $key: nth(map-keys($bsk-section-spacers-lg), $i);
+      --bsk-section-spacer-lg-#{$i - 1}: #{map-get($bsk-section-spacers-lg, $key)};
+    }
+  }
+}
+
+@media only screen and (min-width: 992px) {
+  :root {
+
+    --bsk-section-spacer-0: var(--bsk-section-spacer-lg-0);
+    --bsk-section-spacer-1: var(--bsk-section-spacer-lg-1);
+    --bsk-section-spacer-2: var(--bsk-section-spacer-lg-2);
+    --bsk-section-spacer-3: var(--bsk-section-spacer-lg-3);
+
+
+  }
+}

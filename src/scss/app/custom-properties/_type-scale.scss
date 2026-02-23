@@ -1,0 +1,102 @@
+$type-scale: (
+  1: 2.5rem,
+  2: 2rem,
+  3: 1.75rem,
+  4: 1.5rem,
+  5: 1.25rem,
+  6: 1rem
+);
+
+
+$type-scale-lg: (
+  1: 4rem,
+  2: 2.25rem,
+  3: 2rem,
+  4: 1.5rem,
+  5: 1.25rem,
+  6: 1rem,
+);
+
+$display-type-scale: (
+  1: 5rem,
+  2: 4.5rem,
+  3: 4rem,
+  4: 3.5rem,
+  5: 3rem,
+  6: 2.5rem
+) !default;
+
+$display-type-scale-lg: (
+  1: 5rem,
+  2: 4.5rem,
+  3: 4rem,
+  4: 3.5rem,
+  5: 3rem,
+  6: 2.5rem,
+);
+
+:root {
+  // font-sizes
+  // these follow the sizes in the sass map $display-type-scale above
+  // use like this: var(--bsk-h1-font-size);
+  @for $i from 1 through length($type-scale) {
+    @for $i from 1 through length($type-scale) {
+      $key: nth(map-keys($type-scale), $i);
+      --bsk-h#{$i}-font-size: #{map-get($type-scale, $key)};
+    }
+  }
+
+  // font-sizes-lg
+  // these follow the sizes in the sass map $display-type-scale-lg-lg above
+  // use like this: var(--bsk-h1-lg-font-size);
+  @for $i from 1 through length($type-scale-lg) {
+    @for $i from 1 through length($type-scale-lg) {
+      $key: nth(map-keys($type-scale-lg), $i);
+      --bsk-h#{$i}-lg-font-size: #{map-get($type-scale-lg, $key)};
+    }
+  }
+
+  // display-font-sizes
+  // these follow the sizes in the sass map $type-scale above
+  // use like this: var(--bsk-h1-font-size);
+  @for $i from 1 through length($display-type-scale) {
+    @for $i from 1 through length($display-type-scale) {
+      $key: nth(map-keys($display-type-scale), $i);
+      --bsk-display-#{$i}-font-size: #{map-get($display-type-scale, $key)};
+    }
+  }
+
+  // display-font-sizes-lg
+  // these follow the sizes in the sass map $type-scale-lg above
+  // use like this: var(--bsk-display-1-lg-font-size);
+  @for $i from 1 through length($display-type-scale-lg) {
+    @for $i from 1 through length($display-type-scale-lg) {
+      $key: nth(map-keys($display-type-scale-lg), $i);
+      --bsk-display-#{$i}-lg-font-size: #{map-get(
+          $display-type-scale-lg,
+          $key
+        )};
+    }
+  }
+}
+
+// override the default font-sizes with the lg font-sizes at lg breakpoint
+@media only screen and (min-width: 992px) {
+  :root {
+
+    --bsk-h1-font-size: var(--bsk-h1-lg-font-size);
+    --bsk-h2-font-size: var(--bsk-h2-lg-font-size);
+    --bsk-h3-font-size: var(--bsk-h3-lg-font-size);
+    --bsk-h4-font-size: var(--bsk-h4-lg-font-size);
+    --bsk-h5-font-size: var(--bsk-h5-lg-font-size);
+    --bsk-h6-font-size: var(--bsk-h6-lg-font-size);
+
+    --bsk-display-1-font-size: var(--bsk-display-1-lg-font-size);
+    --bsk-display-2-font-size: var(--bsk-display-2-lg-font-size);
+    --bsk-display-3-font-size: var(--bsk-display-3-lg-font-size);
+    --bsk-display-4-font-size: var(--bsk-display-4-lg-font-size);
+    --bsk-display-5-font-size: var(--bsk-display-5-lg-font-size);
+    --bsk-display-6-font-size: var(--bsk-display-6-lg-font-size);
+
+  }
+}

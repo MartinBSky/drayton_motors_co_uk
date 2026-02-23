@@ -1,0 +1,29 @@
+// header margin bottom
+:is(h1, .h1, h2, .h2) {
+  margin-bottom: var(--bsk-header-margin-bottom-2);
+}
+
+:is(h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+  margin-bottom: var(--bsk-header-margin-bottom-3);
+}
+
+@media only screen and (min-width: 992px) {
+  :is(h1, .h1, h2, .h2) {
+    margin-bottom: var(--bsk-header-margin-bottom-1);
+  }
+
+  :is(h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+    margin-bottom: var(--bsk-header-margin-bottom-3);
+  }
+}
+
+// display margin bottom
+:is(.display-1, .display-2, .display-3, .display-4, .display-5, .display-6) {
+  margin-bottom: var(--bsk-header-margin-bottom-2);
+}
+
+@media only screen and (min-width: 992px) {
+  :is(.display-1, .display-2, .display-3, .display-4, .display-5, .display-6) {
+    margin-bottom: var(--bsk-header-margin-bottom-1);
+  }
+}
