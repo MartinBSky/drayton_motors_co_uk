@@ -1,0 +1,37 @@
+<template bsk-element="bsk-carousel-banner-slide">
+    <div class="position-relative" @vue:mounted="init($el)">
+        <!-- Video : START -->
+        <div v-if="youtubeId" class="w-100 bg-black overflow-hidden" style="aspect-ratio: 28/9; transform: scale(2);">
+            <div class="ytplayer w-100 h-100 d-none d-md-block" :id="youtubeId" :data-youtube-id="youtubeId" data-youtube-autoplay="true" data-is-hero="true" ></div>
+        </div>
+        <!-- Video : END -->
+        <!-- Image : START -->
+        <div v-else class="w-100 h-100 bg-black">
+            <picture>
+                <img :src="imgSrc"
+                    :alt="headline"
+                    class="d-xl-block img-fluid w-100 h-100 mw-100" />
+            </picture>
+        </div>
+        <!-- Image : END -->
+        <!-- Hero Overlay : START -->
+        <div v-if="overlay" class="flex-c flex-wrap h-100 w-100 position-absolute start-0 top-0"
+            :href="linkUrl" :title="headline">
+            <div class="flex-c-col flex-wrap text-white">
+                <h2 class="text-center text-uppercase display-3">
+                    {{headline}}
+                </h2>
+                <p v-if="synopsis" class="text-center fs-4 fw-500">{{synopsis}}</p>
+                <a v-if="buttonText && linkUrl" :href="linkUrl" class="btn btn-primary">
+                    {{buttonText}}
+                </a>
+            </div>
+        </div>
+        <!-- Hero Overlay : END -->
+        <!-- No Hero Overlay : START -->
+        <div v-else>
+            <a v-if="linkUrl" :href="linkUrl" class="stretched-link"></a>
+        </div>
+        <!-- No Hero Overlay : START -->
+    </div>
+</template>
