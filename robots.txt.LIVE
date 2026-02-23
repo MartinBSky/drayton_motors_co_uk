@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /Admin/
+Disallow: /*?
+Disallow: /COGM/
+Disallow: /COG/COGPrint
+Disallow: /inc
+
+User-agent: Screaming Frog SEO Spider
+allow: /
+Disallow: /*?
