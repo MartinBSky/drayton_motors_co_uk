@@ -1,0 +1,34 @@
+@use "../base/mixins";
+
+// regplate
+.reg-plate {
+	position: relative;
+
+	max-width: 8em;
+	padding-left: 2.1em;
+	@include mixins.padding-y(.1em);
+
+	font-family: "uknumberplateregular";
+	font-size: 2em;
+	text-transform: uppercase;
+	
+	background-color: #eace00;
+	background-image: url("https://bluesky.sirv.com/Global/Assets/Images/Components/Numberplate/numberplate-bg.gif");
+	background-repeat: no-repeat;
+	background-size: contain;
+
+	&--white {
+		background-color: #fff;
+	}
+
+	&--transparent {
+		background-color: #0000;
+	}
+
+	&--inline {
+		@include mixins.padding-y(.5em);
+		padding-left: 2.6em;
+		font-size: 1em;
+		max-width: unset;
+	}
+}

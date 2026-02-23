@@ -1,0 +1,49 @@
+@use "../mixins";
+@use "../../theme/variables/spacing";
+
+// Extends
+// Description: These classes can be extended in place of mixins
+// Usage: @extend %example-temp-class;
+
+@each $spacing-type, $orientations in spacing.$default-spacing {
+  // Name %default-[spacingType]
+  // Description: Shortcut for default spacing (margin, padding, border) at all breakpoints
+  // Variables:
+  //    spacingType: "margin" | "padding"
+  // Usage: @extend %default-margin;
+  %default-#{$spacing-type} {
+    #{$spacing-type}: var(--default-#{ $spacing-type }-x) var(--default-#{ $spacing-type }-y);
+  }
+  
+  // Name %default-[spacingType]-[orientation]
+  // Description: Shortcut for default spacing (margin, padding, border) at all breakpoints
+  // Variables:
+  //    spacingType: "margin" | "padding"
+  //    orientation: "x" | "y" | "top" | "bottom" | "left" | "right"
+  // Usage: @extend %default-padding-x;
+  
+  // Create default spacing types for x and y
+  @each $orientation-name, $orientation in $orientations {
+    %default-#{$spacing-type}-#{$orientation-name} {
+      @include mixins.spacing($spacing-type, $orientation-name);
+    }
+  }
+}
+  
+// Assign axis to orientations
+$__orientations: (
+  left: x,
+  right: x,
+  top: y,
+  bottom: y,
+);
+
+// Create default padding for each orientation left, right, top, bottom
+@each $spacing-name, $spacing-type in spacing.$default-spacing {
+  @each $orientation-name, $orientation in $__orientations {
+    %default-#{$spacing-name}-#{$orientation-name} {
+      // String interpolations for temporary extendable class
+      #{ $spacing-name }-#{ $orientation-name }: var(--default-#{ $spacing-name }-#{ map-get($__orientations, $orientation-name) });
+    }
+  }
+}

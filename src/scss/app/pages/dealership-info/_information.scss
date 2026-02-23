@@ -1,0 +1,23 @@
+@use "../../base/extends";
+@use "../../base/mixins";
+
+.page__dealership-details {
+  .dealership {
+    &__information {
+      display: flex;
+      flex-direction: column;
+      
+      @include mixins.bp(md){
+        flex-direction: row;
+      }
+    }
+
+    &__summary {
+      @extend %default-margin-right;
+    }
+
+    &__map {
+      flex-grow: 1;
+    }
+  }
+}

@@ -1,0 +1,110 @@
+@use "../../base/extends";
+@use "../../base/mixins";
+@use "../../theme/variables/colors";
+
+/*
+Pagination -
+Used across all listing pages
+*/
+
+.results-controls {
+
+  &__top {
+    @extend %default-margin-bottom;
+    @extend %default-padding;
+
+    border: 1px solid #ebebeb;
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+    flex-basis: 100%;
+
+    > div {
+      @extend %default-margin-right;
+    }
+  }
+
+  &__sort {
+    #COGDynamicOrderResultsTop_COGOrderBy {
+      max-width: 100%;
+      width: 100%;
+      
+      @include mixins.bp(32.3rem){
+        width: unset;
+      }
+    }
+  }
+
+  &__range {
+    flex-grow: 1;
+  }
+
+  &__bottom {
+    @extend %default-margin-bottom;
+    
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__pagination {
+    ul {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      padding-left: 0;
+      list-style: none;
+      border-radius: .25rem;
+
+      li {
+        /* Pager item with and without link */
+        a, 
+        span {
+          display: block;
+          margin-left: -1px;
+          line-height: 1.25;
+          background-color: #fff;
+          border: 1px solid #dee2e6;
+          padding: .5rem .75rem;
+
+          &:hover {
+            color: #fff;
+            background-color: colors.$primary--alt;
+          }
+        }
+
+        /* First pager item */
+        &:first-child a,
+        &:first-child span {
+          margin-left: 0;
+          border-top-left-radius: .25rem;
+          border-bottom-left-radius: .25rem;
+        }
+
+        /* Last pager item */
+        &:last-child a, 
+        &:last-child span {
+          border-top-right-radius: .25rem;
+          border-bottom-right-radius: .25rem;
+        }
+
+        /* Pagination with link */
+        a {            
+          color: colors.$primary;
+        }
+        /* Pagination without link */
+        span {
+          color: #ccc;
+        }
+        /* Selected pager item */
+        &.COGPagerItemSelected {
+          span {
+            background-color: colors.$primary;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}

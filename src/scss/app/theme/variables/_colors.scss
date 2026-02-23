@@ -1,0 +1,92 @@
+// #(?:[0-9a-fA-F]{3}){1,2}
+
+// Colors
+// Alt for dark/light variants
+$primary: #007bff; // Priamry brand color
+$primary--alt: #002271;
+$secondary: #ff9900; 
+$secondary--alt: #be3300;
+$success: #36e960; 
+$success--alt: #218839;
+$info: #2ba9e2; 
+$info--alt: #2980a9;
+$warning: #dc7c3d; 
+$warning--alt: #9b582a;
+$danger: #f01f1f; 
+$danger--alt: #9d1b1b;
+$light: #dadada; 
+$light--alt: #bdbdbd;
+$dark: #1f1f1f; 
+$dark--alt: #242424;
+
+// Backgrounds
+$background: $light; // applied to the body element
+$background--bars: $light; // Color of the bars either side of the page (when the width gets to a max size) 
+$background--inverted: $dark; // Light version if dark site (or vice versa)
+$background--secondary: $light--alt; // Light version if dark site (or vice versa)
+
+// Text colour - used on body (default)
+$text: $dark;
+$text--inverted: $light;
+$text--secondary: $dark--alt;
+
+// Generic anchor links
+$link: $primary;
+$link--visited: $primary;
+$link--hover: $primary--alt;
+
+// JUST KEEP THIS MAP CONSISTENT WITH THE VARIABLES, OTHERWISE DONT TOUCH
+$color-map: (
+  primary: (
+    default: $primary,
+    alt: $primary--alt,
+  ),
+  secondary: (
+    default: $secondary,
+    alt: $secondary--alt
+  ),
+  success: (
+    default: $success,
+    alt: $success--alt
+  ),
+  info: (
+    default: $info,
+    alt: $info--alt
+  ),
+  warning: (
+    default: $warning,
+    alt: $warning--alt
+  ),
+  danger: (
+    default: $danger,
+    alt: $danger--alt
+  ),
+  light: (
+    default: $light,
+    alt: $light--alt
+  ),
+  dark: (
+    default: $dark,
+    alt: $dark--alt
+  ),
+  background: (
+    default: $background,
+    bars: $background--bars,
+    inverted: $background--inverted,
+    secondary: $background--secondary,
+  ),
+  text: (
+    default: $text,
+    inverted: $text--inverted,
+    secondary: $text--secondary,
+  ),
+  link: (
+    default: $link,
+    visited: $link--visited,
+    hover: $link--hover,
+  )
+);
+
+@function get($type, $variation: default){
+  @return map-get($type, $variation);
+}

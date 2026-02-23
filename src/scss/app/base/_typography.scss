@@ -1,0 +1,74 @@
+@use "mixins";
+@use "../theme/variables/colors";
+@use "../theme/variables/typography";
+@use "../theme/variables/spacing";
+
+// Generate all font sizes for headings
+@for $i from 1 through 6 {
+	h#{$i} {
+		font-size: typography.font-size(h#{$i});
+	}
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: typography.family(heading);
+	font-weight: typography.font-weight(heading);
+  line-height: typography.line-height(heading);
+  margin-bottom: spacing.margin(heading);
+  clear: both;
+}
+
+body {
+  color: colors.$text;
+  font-size: typography.font-size(base);
+  font-family: typography.family(primary);
+  font-weight: typography.font-weight(base);
+  line-height: typography.line-height(base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p {
+	margin-bottom: spacing.margin(body);
+}
+
+a {
+  color: colors.$link;
+	&:visited {
+		color: colors.$link--visited;
+	}
+  &:hover {
+    color: colors.$link--hover;
+  }
+}
+
+pre {
+	background: #eee;
+	font-family: 'Courier 10 Pitch', Courier, monospace;
+	font-size: 0.9375em;
+	line-height: 1.6;
+	margin-bottom: 1.6em;
+	max-width: 100%;
+	overflow: auto;
+	padding: 1.6em;
+}
+
+code, kbd, tt, var {
+	font-family: typography.family(monospace);
+	font-size: 0.9375em;
+}
+
+abbr, acronym {
+	border-bottom: 1px dotted #666;
+	cursor: help;
+}
+
+mark, ins {
+	background: #fff9c0;
+	text-decoration: none;
+}
