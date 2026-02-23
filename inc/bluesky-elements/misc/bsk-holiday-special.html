@@ -1,0 +1,181 @@
+<template bsk-element="bsk-holiday-special">
+    <style>
+        .holidayWrapper {
+            position: fixed;
+            height: 100vh;
+            width: 100vw;
+            z-index: 999999;
+            pointer-events: none;
+        }
+
+        @keyframes snowFall {
+            from {
+                transform: translateY(0) translateX(0);
+            }
+
+            25% {
+                transform: translateY(25vh) translateX(-20px);
+            }
+
+            50% {
+                transform: translateY(50vh) translateX(20px);
+            }
+
+            75% {
+                transform: translateY(75vh) translateX(-20px);
+            }
+
+            to {
+                transform: translateY(100vh) translateX(0);
+            }
+        }
+
+        .flake {
+            position: absolute;
+            background: white;
+            transform: translateY(-5vh);
+            top: -0px;
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation-name: snowFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes batFlight {
+            0% {
+                transform: translate(0, 0) rotate(-5deg) scaleX(1);
+            }
+
+            8% {
+                transform: translate(15vw, -5vh) rotate(8deg) scaleX(1);
+            }
+
+            15% {
+                transform: translate(25vw, 5vh) rotate(12deg) scaleX(1);
+            }
+
+            23% {
+                transform: translate(35vw, -8vh) rotate(-3deg) scaleX-(1);
+            }
+
+            30% {
+                transform: translate(38vw, -8vh) rotate(15deg) scaleX(1);
+            }
+
+            31.99% {
+                transform: translate(38vw, -8vh) rotate(-8deg) scaleX(1);
+            }
+
+            38% {
+                transform: translate(48vw, 5vh) rotate(-8deg) scaleX(-1);
+            }
+
+            45% {
+                transform: translate(35vw, 15vh) rotate(-12deg) scaleX(-1);
+            }
+
+            52% {
+                transform: translate(25vw, 25vh) rotate(-5deg) scaleX(-1);
+            }
+
+            58% {
+                transform: translate(20vw, 35vh) rotate(-15deg) scaleX(-1);
+            }
+
+            71.99% {
+                transform: translate(18vw, 30vh) rotate(5deg) scaleX(-1);
+            }
+
+            72% {
+                transform: translate(18vw, 30vh) rotate(5deg) scaleX(1);
+            }
+
+            78% {
+                transform: translate(28vw, 25vh) rotate(10deg) scaleX(1);
+            }
+
+            84.99% {
+                transform: translate(35vw, 15vh) rotate(-7deg) scaleX(1);
+            }
+
+            85% {
+                transform: translate(35vw, 15vh) rotate(-7deg) scaleX(-1);
+            }
+
+            92% {
+                transform: translate(20vw, 10vh) rotate(-12deg) scaleX(-1);
+            }
+
+            99.99% {
+                transform: translate(0, 0) rotate(-5deg) scaleX(-1);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(-5deg) scaleX(1);
+            }
+        }
+
+        .bat {
+            position: absolute;
+            transform: translateY(-5vh);
+            opacity: .6;
+            top: -0px;
+            height: 100px;
+            width: 70px;
+            background-image: url(https://bluesky.sirv.com/Global/bsk/bsk-holiday-special/img/bat.gif);
+            animation-name: batFlight;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .heart {
+            position: absolute;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3Cpath fill='%23f36d6d' d='M305 151.1L320 171.8L335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1L576 231.7C576 343.9 436.1 474.2 363.1 529.9C350.7 539.3 335.5 544 320 544C304.5 544 289.2 539.4 276.9 529.9C203.9 474.2 64 343.9 64 231.7L64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat no-repeat;
+            background-position: center center;
+            background-size: cover;
+            transform: translateY(-5vh);
+            top: -0px;
+            height: 20px;
+            width: 20px;
+            opacity: 0.8;
+            animation-name: snowFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .decoration {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            left: -32px;
+            bottom: -5px;
+            height: 46px;
+            width: 40px;
+            background-image: url(https://bluesky.sirv.com/Global/bsk/bsk-holiday-special/img/pumpkin.png);
+            background-repeat: no-repeat no-repeat;
+            background-position: center center;
+            background-size: cover;
+        }
+
+        .web {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            height: 114px;
+            width: 180px;
+            z-index: 2;
+            background-image: url(https://bluesky.sirv.com/Global/bsk/bsk-holiday-special/img/web.png);
+            background-repeat: no-repeat no-repeat;
+            background-position: center center;
+            background-size: cover;
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <div class="holidayWrapper">
+        </div>
+    </div>
+</template>
