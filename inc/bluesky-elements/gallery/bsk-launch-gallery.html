@@ -1,0 +1,8 @@
+<template bsk-element="bsk-launch-gallery">
+    <a class="btn" :class="is =='buttons' ? 'btn-primary' : 'btn-blank p-0'" id="galleryLaunch"
+        @click.prevent="launch"
+        :style="{unsetStylesWhenIconsOnly}" @vue:mounted="init($el)">
+        <i class="fa-regular fa-images p-0 me-0 me-lg-1"></i>
+        <span v-if="is =='buttons'" class="d-none d-lg-inline-block">{{btnText}}</span>
+    </a>
+</template>

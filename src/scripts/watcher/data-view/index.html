@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        .vtree ul.vtree-subtree, .vtree li.vtree-leaf {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	position: relative;
+}
+
+.vtree li.vtree-leaf {
+	background-position: -90px 0;
+	background-repeat: repeat-y;
+	min-height: 18px;
+	line-height: 18px;
+}
+
+.vtree li.vtree-leaf::before {
+	content: '';
+	width: 18px;
+	height: 18px;
+	position: absolute;
+	background-position: -36px 0;
+}
+
+.vtree li.vtree-leaf li.vtree-leaf {
+	margin-left: 18px;
+}
+
+.vtree li.vtree-leaf:last-child {
+	background-image: none;
+}
+
+.vtree li.vtree-leaf.closed ul.vtree-subtree {
+	display: none;
+}
+
+.vtree li.vtree-leaf.vtree-has-children > span.vtree-toggle {
+	display: block;
+	width: 18px;
+	height: 18px;
+	background-position: -72px 0;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.vtree li.vtree-leaf.vtree-has-children.closed > span.vtree-toggle {
+	background-position: -54px 0;
+}
+
+.vtree a.vtree-leaf-label {
+	line-height: 18px;
+	display: inline-block;
+	vertical-align: top;
+	cursor: pointer;
+	max-width: 100%;
+	margin-left: 18px;
+	padding: 0 2px;
+}
+
+.vtree li.vtree-leaf a.vtree-leaf-label:hover {
+	background-color: #e7f4f9;
+	outline: 1px solid #d8f0fa;
+}
+
+.vtree li.vtree-leaf.vtree-selected > a.vtree-leaf-label {
+	background-color: #beebff;
+	outline: 1px solid #99defd;
+}
+
+.vtree-contextmenu {
+	position: absolute;
+	z-index: 9999999;
+	border: solid 1px #ccc;
+	background: #eee;
+	padding: 0px;
+	margin: 0px;
+	display: none;
+}
+
+.vtree-contextmenu li {
+	list-style: none;
+	padding: 1px 5px;
+	margin: 0px;
+	color: #333;
+	line-height: 20px;
+	height: 20px;
+	cursor: default;
+}
+
+.vtree-contextmenu li:hover {
+	color: #fff;
+	background-color: #3399ff;
+}
+
+.vtree li.vtree-leaf, .vtree li.vtree-leaf::before, .vtree li.vtree-leaf.vtree-has-children > span.vtree-toggle {
+	background-image: url(data:image/png;base64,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);
+}
+    </style>
+    <script>
+        !function(e,t){"function"==typeof define&&define.amd?define(t):"object"==typeof module&&module.exports?module.exports=t():e.VanillaTree=t()}(this,function(){"use strict";var n,i,r,a,s,l,t,o,c,d,h,u,p=(n=window,i=document,r=[],a=/\.(.+)/,s=0,l="EventListener",t="MatchesSelector",(u=function(e,t){return new u.i(e,t)}).i=function(e,t){r.push.apply(this,e?e.nodeType||e==n?[e]:""+e===e?/</.test(e)?((o=i.createElement(t||"q")).innerHTML=e,o.children):(t&&u(t)[0]||i).querySelectorAll(e):/f/.test(typeof e)?/c/.test(i.readyState)?e():u(i).on("DOMContentLoaded",e):e:r)},u.i[h="prototype"]=(u.extend=function(e){for(d=arguments,o=1;o<d.length;o++)if(h=d[o])for(c in h)e[c]=h[c];return e})(u.fn=u[h]=r,{on:function(t,n){return t=t.split(a),this.map(function(e){(a[o=t[0]+(e.b$=e.b$||++s)]=a[o]||[]).push([n,t[1]]),e["add"+l](t[0],n)}),this},off:function(t,n){return t=t.split(a),h="remove"+l,this.map(function(e){if(o=(d=a[t[0]+e.b$])&&d.length)for(;c=d[--o];)n&&n!=c[0]||t[1]&&t[1]!=c[1]||(e[h](t[0],c[0]),d.splice(o,1));else!t[1]&&e[h](t[0],n)}),this},is:function(e){return!!(c=(o=this[0])&&(o.matches||o["webkit"+t]||o["moz"+t]||o["ms"+t]))&&c.call(o,e)}}),u),f=function(e,t){return p.extend(document.createElement(e),t)},e=function(e,i){var t=this,n=t.container=p(e)[0],r=t.tree=n.appendChild(f("ul",{className:"vtree"}));t.placeholder=i&&i.placeholder,t._placeholder(),t.leafs={},r.addEventListener("click",function(e){p(e.target).is(".vtree-leaf-label")?t.select(e.target.parentNode.getAttribute("data-vtree-id")):p(e.target).is(".vtree-toggle")&&t.toggle(e.target.parentNode.getAttribute("data-vtree-id"))}),i&&i.contextmenu&&(r.addEventListener("contextmenu",function(t){var n;if(p(".vtree-contextmenu").forEach(function(e){e.parentNode.removeChild(e)}),p(t.target).is(".vtree-leaf-label")){t.preventDefault(),t.stopPropagation(),n=f("menu",{className:"vtree-contextmenu"});var e=t.target.getBoundingClientRect();p.extend(n.style,{top:(t.target.offsetTop+e.height).toString()+"px",left:t.target.offsetLeft.toString()+"px",display:"block"}),i.contextmenu.forEach(function(e){n.appendChild(f("li",{className:"vtree-contextmenu-item",innerHTML:e.label})).addEventListener("click",e.action.bind(e,t.target.parentNode.getAttribute("data-vtree-id")))}),t.target.parentNode.appendChild(n)}}),document.addEventListener("click",function(e){2!==e.button&&p(".vtree-contextmenu").forEach(function(e){e.parentNode.removeChild(e)})}))};return e.prototype={constructor:e,_dispatch:function(t,n){var i;try{i=new CustomEvent("vtree-"+t,{bubbles:!0,cancelable:!0,detail:{id:n}})}catch(e){(i=document.createEvent("CustomEvent")).initCustomEvent("vtree-"+t,!0,!0,{id:n})}return(this.getLeaf(n,!0)||this.tree).dispatchEvent(i),this},_placeholder:function(){var e;return!this.tree.children.length&&this.placeholder?this.tree.innerHTML='<li class="vtree-placeholder">'+this.placeholder+"</li>":(e=this.tree.querySelector(".vtree-placeholder"))&&this.tree.removeChild(e),this},getLeaf:function(e,t){var n=p('[data-vtree-id="'+e+'"]',this.tree)[0];if(!t&&!n)throw Error('No VanillaTree leaf with id "'+e+'"');return n},getChildList:function(e){var t,n;return e?(n=this.getLeaf(e),(t=p("ul",n)[0])||(t=n.appendChild(f("ul",{className:"vtree-subtree"})))):t=this.tree,t},add:function(e){var t,n=f("li",{className:"vtree-leaf"}),i=this.getChildList(e.parent);return n.setAttribute("data-vtree-id",t=e.id||Math.random()),n.appendChild(f("span",{className:"vtree-toggle"})),n.appendChild(f("a",{className:"vtree-leaf-label",innerHTML:e.label})),i.appendChild(n),i!==this.tree&&i.parentNode.classList.add("vtree-has-children"),(this.leafs[t]=e).opened||this.close(t),e.selected&&this.select(t),this._placeholder()._dispatch("add",t)},move:function(e,t){var n=this.getLeaf(e),i=n.parentNode,r=this.getLeaf(t,!0);return r&&r.classList.add("vtree-has-children"),this.getChildList(t).appendChild(n),i.parentNode.classList.toggle("vtree-has-children",!!i.children.length),this._dispatch("move",e)},remove:function(e){var t=this.getLeaf(e),n=t.parentNode;return n.removeChild(t),n.parentNode.classList.toggle("vtree-has-children",!!n.children.length),this._placeholder()._dispatch("remove",e)},open:function(e){return this.getLeaf(e).classList.remove("closed"),this._dispatch("open",e)},close:function(e){return this.getLeaf(e).classList.add("closed"),this._dispatch("close",e)},toggle:function(e){return this[this.getLeaf(e).classList.contains("closed")?"open":"close"](e)},select:function(e){var t=this.getLeaf(e);return t.classList.contains("vtree-selected")||(p("li.vtree-leaf",this.tree).forEach(function(e){e.classList.remove("vtree-selected")}),t.classList.add("vtree-selected"),this._dispatch("select",e)),this}},e});
+    </script>
+</head>
+<body id="root">
+
+
+
+    <main id="main" class="container py-5">
+        <h1 class="mb-3">BSK Watcher Config</h1>
+        <!-- <div class="container py-5">
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                  <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
+                  <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</button>
+                  <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</button>
+                </div>
+              </nav>
+              <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">...</div>
+                <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">...</div>
+                <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab" tabindex="0">...</div>
+              </div>
+        </div> -->
+
+
+
+    </main>
+
+    <section class="container">
+        <table id="table" class="table table-hover">
+            <thead>
+                <tr></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+    <div class="container">
+        <div class="row">
+            <div class="col d-flex justify-content-end"><button class="btn btn-primary" id="submitBtn">Submit</button></div>
+        </div>
+    </div>
+    <script>
+        window.addEventListener('DOMContentLoaded', (event) => {
+
+        const submitBtn = document.getElementById('submitBtn');
+
+
+            submitBtn.addEventListener('click', async () => {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: sessionStorage.getItem('watcherConfigDataLocal'),
+                });
+
+                const result = await response.json();
+                console.log('Success:', result.message);
+            // Object.keys(result).forEach(key => console.log(key));
+            });
+
+            // Need a copy of the config object which lives outside of the form
+            // When the form fields are updated the object is updated
+            // When the submit button is clicked the object is sent to the server
+
+            document.addEventListener('input', e => {
+                if (e.target.dataset.kvPair) {
+                    const localData = JSON.parse(sessionStorage.getItem('watcherConfigDataLocal'))
+                    const {franchise, path, key } = JSON.parse(e.target.dataset.kvPair.replace("&quot;", '"'));
+                    const value = e.target.textContent;
+                    localData[franchise][path][key] = value
+                    sessionStorage.setItem('watcherConfigDataLocal', JSON.stringify(localData));
+                }
+            })
+
+        });
+    </script>
+    <script>
+
+        window.addEventListener('DOMContentLoaded', (event) => {
+
+        (async () => {
+            const data = await fetchData()
+            sessionStorage.setItem('watcherConfigDataLocal', JSON.stringify(data));
+            const localData = JSON.parse(sessionStorage.getItem('watcherConfigDataLocal'))
+
+            async function fetchData() {
+                const response = await fetch('/config');
+                const data = await response.json();
+                return data;
+            }
+
+
+            const main = document.getElementById('main');
+            const firstFranchise = Object.keys(localData)[0];
+            const pathsWithConfigData = Object.keys(localData[firstFranchise]).filter(p => p !== 'global').map(p => p.split('watcher/').pop());
+            // pathsWithConfigData.forEach(path => console.log(path));
+            populateTableHead(localData)
+
+            pathsWithConfigData.sort();
+
+            // Create an instance of VanillaTree
+            const tree = new VanillaTree(main);
+
+            // Add each path to the tree
+            pathsWithConfigData.forEach(path => {
+                if (document.querySelector(`[data-vtree-id="${path}"]`)) return
+                const leafLabel = (path !== 'default.aspx') ? path.replace('default.aspx', '') : path;
+                const leafId = `watcher/${path}`
+
+                // Add the new leaf or branch
+                tree.add({
+                    label: leafLabel,
+                    id: leafId,
+                    // parent: parentId
+                });
+
+            });
+
+            main.addEventListener('vtree-select', (e) => {
+                const localData = JSON.parse(sessionStorage.getItem('watcherConfigDataLocal'))
+                const matchingData = localData[firstFranchise][e.detail.id]
+                populateTableKeys(matchingData);
+                populateFranchiseCols(localData, matchingData.path)
+            });
+
+        })();
+
+
+        });
+
+        function populateFranchiseCols(data, path) {
+        const table = document.getElementById('table');
+        const tHead = table.querySelector('thead');
+        Object.entries(data).forEach(insertCellData)
+
+        function insertCellData(franchise) {
+            const index = getCellIndex(franchise);
+            const dataToInject = franchise[1][path]
+            const tBody = table.querySelector('tbody');
+            const rows = Array.from(tBody.querySelectorAll('tr'));
+            Object.entries(dataToInject).forEach(([key, value], index) => {
+                const cell = document.createElement('td');
+                cell.setAttribute('contenteditable', 'true')
+                const tempObj = {
+                    franchise : franchise[0],
+                    path,
+                    key,
+                    value
+                }
+                cell.setAttribute('data-kv-pair', `${JSON.stringify(tempObj)}`);
+                cell.textContent = value;
+                rows[index].appendChild(cell);
+            })
+
+        }
+
+        function getCellIndex(franchise) {
+            const matchingCol = tHead.querySelector(`[data-franchise="${franchise[0]}"]`);
+            return matchingCol.cellIndex;
+        }
+
+        }
+
+
+        function populateTableKeys(matchingData) {
+        const table = document.getElementById('table');
+        const tbody = table.querySelector('tbody');
+        tbody.innerHTML = '';
+        Object.keys(matchingData).forEach(key => insertKeyIntoTable(key))
+
+        function insertKeyIntoTable(key) {
+            // console.log('insertKeyIntoTable', key);
+            const newRow = document.createElement('tr');
+            const franchiseCell = document.createElement('td');
+            newRow.appendChild(franchiseCell);
+            franchiseCell.textContent = key;
+            tbody.appendChild(newRow);
+        }
+        }
+
+
+        function populateTableHead(data) {
+        const parsedData = JSON.parse(sessionStorage.getItem('watcherConfigDataLocal'))
+        const table = document.getElementById('table');
+        const theadRow = table.querySelector('thead tr');
+        const fragment = document.createDocumentFragment();
+
+        createTopRow();
+
+        function createTopRow() {
+            createTh('key');
+            for (let item in parsedData) createTh(item)
+            theadRow.appendChild(fragment);
+        }
+
+        function createTh(text) {
+            const th = document.createElement('th');
+            th.textContent = text;
+            th.setAttribute('data-franchise', text);
+            fragment.appendChild(th);
+        }
+        }
+
+        function populateTableRow(data) {
+        console.log('populateTableRow', data);
+        const table = document.getElementById('table');
+        const theadRow = table.querySelector('thead tr');
+        const tbody = table.querySelector('tbody');
+        tbody.innerHTML = '';
+
+        const parsedData = JSON.parse(sessionStorage.getItem('watcherConfigDataLocal'))
+        console.log(Object.keys(parsedData));
+        Object.keys(parsedData).forEach((franchiseCol, i) => {
+            return x(franchiseCol, i, data)
+        });
+
+
+        function x(franchiseCol, i, data) {
+            const rowColours = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
+            const newRow = document.createElement('tr');
+            newRow.classList.add(`table-${rowColours[i]}`);
+
+
+            const franchiseCell = document.createElement('td');
+            franchiseCell.textContent = franchiseCol;
+            franchiseCell.style.width = '100px';
+            franchiseCell.classList.add('fw-bold');
+            newRow.appendChild(franchiseCell);
+
+            // Create a new table cell for the path
+            const pathCell = document.createElement('td');
+            pathCell.textContent = `${franchiseCol}/${data.path}`;
+            pathCell.style.width = '400px';
+            newRow.appendChild(pathCell);
+
+            // Loop through all other properties of the data object and create a new table cell for each
+            const theadRow = table.querySelector('thead tr');
+            theadRow.innerHTML = '';
+            const fCell = document.createElement('td');
+            fCell.textContent = 'franchise';
+            theadRow.appendChild(fCell);
+
+            const pathCol = document.createElement('td');
+            pathCol.textContent = 'path';
+            theadRow.appendChild(pathCol);
+
+            for (const [key, value] of Object.entries(data)) {
+                if (key !== 'path') {
+                    const keyCell = document.createElement('td');
+                    keyCell.textContent = key;
+                    // keyCell.dataset.key = key;
+                    const valueCell = document.createElement('td');
+                    valueCell.textContent = value;
+                    valueCell.setAttribute('contenteditable', 'true')
+                    // valueCell.setAttribute('data-kv-pair', `${key} : ${value}`);
+                    valueCell.style.cursor = 'pointer';
+                    newRow.appendChild(keyCell);
+                    newRow.appendChild(valueCell);
+                    const emptyCell = document.createElement('td');
+                    emptyCell.textContent = 'key';
+                    theadRow.appendChild(emptyCell);
+                    const editableCol = document.createElement('td');
+                    editableCol.textContent = 'value (editable)';
+                    editableCol.classList.add('text-danger');
+                    theadRow.appendChild(editableCol);
+                }
+            }
+
+            tbody.appendChild(newRow);
+
+
+        }
+        }
+
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

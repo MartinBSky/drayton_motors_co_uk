@@ -1,0 +1,9 @@
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-address.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-bottom.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-contact.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-content.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-links.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-socials.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-lg.html" -->
+<!--#include file="/inc/bluesky-elements/footer/bsk-footer-lg-disclosure-group.html" -->

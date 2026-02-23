@@ -1,0 +1,35 @@
+<template bsk-element="bsk-tabs">
+    <div ref="tabs" @vue:mounted="init($el)">
+        <ul class="nav nav-pills d-flex justify-content-center mb-2 mb-sm-3" :class="{'gap-3' : is == 'half-row'}" id="myTab" role="tablist">
+            <li v-for="(tab, index) in tabs.split(',')" :key="tab" class="nav-item" role="presentation">
+
+                <button @click="toggleOpen($el)" class="nav-link" :class="{'active' : index == activeIndex}"
+                    :id="`${toKebabCase(tab)}-tab`" data-bs-toggle="tab" :data-bs-target="`#${toKebabCase(tab)}`"
+                    type="button" role="tab" :aria-controls="`${toKebabCase(tab)}`">
+
+                    <span v-if="icons"><i :class="icons.split(',')[index]"></i></span>
+
+                    <span v-else>
+                        <span class="icon-closed" :class="{'d-none' : index == activeIndex}">
+                            <i class="fa-regular fa-circle-plus"></i>
+                        </span>
+                        <span class="icon-open" :class="{'d-none' : index != activeIndex}">
+                            <i class="fa-regular fa-circle-minus"></i>
+                        </span>
+                    </span>
+
+                    {{tab}}
+                </button>
+            </li>
+        </ul>
+        <div class="tab-content overflow-hidden" id="myTabContent" ref="content" :style="dynamicInlineStyles">
+            <div v-for="(tab, index) in tabs.split(',')" :key="tab" class="tab-pane fade"
+                :class="{'active show' : index == activeIndex}" :id="`${toKebabCase(tab)}`" role="tabpanel"
+                :aria-labelledby="`${toKebabCase(tab)}-tab`">
+                <slot :name="`${toKebabCase(tab)}`"></slot>
+            </div>
+        </div>
+        <button v-if="readMore" class="btn btn-outline-primary d-block mx-auto my-4" @click.prevent="toggleMoreSpecs($el)">View
+            {{showAllContent ? 'less' : 'all'}}</button>
+    </div>
+</template>
