@@ -1,0 +1,9 @@
+.container {
+  max-width: map-get($map: $container-max-widths, $key: xxl);
+}
+
+// remove padding from containers if already within a container.
+// .container .umb-grid .container {
+//   padding-left: 0px;
+//   padding-right: 0px;
+// }
