@@ -1,0 +1,15 @@
+.proxy-list {
+	padding: 0rem;
+
+	li {
+		@extend .btn;
+		@extend .btn-outline-primary;
+
+		display: inline-block;
+		margin-right: var(--bsk-spacer-1);
+
+		&.selected {
+			@extend .active;
+		}
+	}
+}

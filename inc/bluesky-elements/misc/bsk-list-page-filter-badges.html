@@ -1,0 +1,31 @@
+<template bsk-element="bsk-list-page-filter-badges">
+    <style>
+        bsk-list-page-filter-badges button {
+            box-shadow: initial !important;
+        }
+    </style>
+    <div
+        @vue:mounted="init($el)"
+        class="flex-c flex-wrap gap-2">
+        <button
+            v-for="filter in filtersArr"
+            :id="returnKebabCaseValue(filter)"
+            type="button"
+            class="btn p-0"
+            @click.prevent="filterCardsByBadgeOption(filter)">
+            <span
+                class="badge rounded-pill p-2"
+                :class="setBadgeBgColourBasedOnActiveState(filter)"
+                >{{filter}}</span
+            >
+        </button>
+
+        <button
+            id="clear"
+            type="button"
+            class="btn p-0"
+            @click.prevent="filterCardsByBadgeOption('all')">
+            <span class="badge rounded-pill bg-danger p-2">clear</span>
+        </button>
+    </div>
+</template>

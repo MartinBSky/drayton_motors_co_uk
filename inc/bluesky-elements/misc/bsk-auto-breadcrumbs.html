@@ -1,0 +1,32 @@
+<template bsk-element="bsk-auto-breadcrumbs">
+    <nav
+        aria-label="breadcrumb"
+        @vue:mounted="init($el)">
+        <ol class="breadcrumb gap-2 py-3 mb-0">
+            <li
+                v-for="(breadcrumbItem, index) in breadcrumbItems"
+                :key="breadcrumbItem.name"
+                class="text-capitalize">
+                <a
+                    v-if="index === 0"
+                    :href="breadcrumbItem.link">
+                    <span>
+                        <i class="fa-light fa-house"></i>
+                    </span>
+                </a>
+
+                <a
+                    v-else-if="isNotFirstOrLastItem(index)"
+                    :href="breadcrumbItem.link">
+                    <span v-else>{{breadcrumbItem.name}}</span>
+                </a>
+
+                <span
+                    v-else
+                    class="text-muted">
+                    {{breadcrumbItem.name}}
+                </span>
+            </li>
+        </ol>
+    </nav>
+</template>

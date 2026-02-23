@@ -1,0 +1,14 @@
+<template bsk-element="bsk-footer-bottom">
+  <div
+    class="container-fluid text-white footer-copyright"
+    :class="is == 'disclosure' ? 'bg-dark' : 'bg-black'">
+    <div class="row px-4 py-4">
+      <p
+        class="mx-auto mb-0 text-center"
+        :class="is == 'disclosure' ? 'py-lg-0 lh-lg' : ''"
+        style="width: fit-content; max-width: 960px">
+        <slot name="text-content"></slot>
+      </p>
+    </div>
+  </div>
+</template>
