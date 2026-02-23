@@ -1,0 +1,86 @@
+@use "../base/variables/colors";
+
+/*
+// ## Layout
+// --------------------------------------------------
+*/
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  /* Inherit box-sizing to make it easier to change the property for components that leverage other behavior; see https://css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice/ */
+  box-sizing: inherit;
+}
+
+body {
+  background: colors.$color__background-body;
+  /* Fallback for when there is no custom background color defined. */
+}
+
+hr {
+  background-color: colors.$color__background-hr;
+  border: 0;
+  height: 1px;
+  margin-bottom: 1.5em;
+}
+
+img {
+  height: auto;
+  /* Make sure images are scaled correctly. */
+  max-width: 100%;
+  /* Adhere to container width. */
+}
+
+/* Sections */
+.section {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  @media (min-width: 992px) {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}
+
+/* Containers */
+.container_narrow {
+  max-width: 50rem;
+}
+.container_wide {
+  max-width: 100rem;
+}
+
+/* background - primary */
+.bg_primary {
+  background-color: colors.$color__background-primary;
+  color: colors.$color__text-primary;
+}
+/* background - secondary */
+.bg_secondary {
+  background-color: colors.$color__background-secondary;
+  color: colors.$color__text-secondary;
+}
+
+/* background - regplate */
+.bg_regplate,
+.regplate-bg,
+.form-control.bg_regplate {
+  font-family: "uknumberplateregular";
+  background: url("../../img-raw/valuation/numberplate-bg.gif") no-repeat scroll
+    left center #fff;
+  background-size: contain;
+  text-transform: uppercase;
+  font-size: 26px;
+  padding-left: 45px;
+}
+
+/* Borders */
+.border_bottom {
+  border-bottom: 1px solid #ebebeb;
+}
+.border_top {
+  border-top: 1px solid #ebebeb;
+}

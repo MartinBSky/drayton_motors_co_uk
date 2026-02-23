@@ -1,0 +1,63 @@
+@use "../base/variables/colors";
+
+/*
+// ## Forms
+// --------------------------------------------------
+*/
+
+.form-control {
+  color: colors.$color__text-input;
+
+  &:focus {
+    color: colors.$color__text-input-focus;
+  }
+}
+
+// switches
+.custom-switch {
+  padding-left: 2.25rem;;
+
+  .custom-control-label {
+    &::before {
+      left: 0;
+      width: 1.75rem;
+      pointer-events: all;
+      border-radius: .5rem;
+    }
+
+    &::after {
+      top: calc(.25rem + 2px);
+      left: 2px;
+      width: calc(1rem - 4px);
+      height: calc(1rem - 4px);
+      background-color: #adb5bd;
+      border-radius: .5rem;
+      transition: background-color .15s ease-in-out,
+      border-color .15s ease-in-out,
+      box-shadow .15s ease-in-out,
+      -webkit-transform .15s ease-in-out;
+      transition: transform .15s ease-in-out,
+      background-color .15s ease-in-out,
+      border-color .15s ease-in-out,
+      box-shadow .15s ease-in-out;
+      transition: transform .15s ease-in-out,
+      background-color .15s ease-in-out,
+      border-color .15s ease-in-out,
+      box-shadow .15s ease-in-out,
+      -webkit-transform .15s ease-in-out;
+    }
+  }
+
+  .custom-control-input:checked~.custom-control-label {
+    &::after {
+      background-color: #fff;
+      transform: translateX(.75rem);
+    }
+  }
+
+  .custom-control-input:disabled {
+    &:checked~.custom-control-label::before {
+      background-color: #007bff;
+    }
+  }
+}

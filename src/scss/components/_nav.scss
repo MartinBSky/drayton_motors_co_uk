@@ -1,0 +1,19 @@
+@use "../base/variables/colors";
+
+/*
+// ## Navigation
+// --------------------------------------------------
+*/
+
+.header__navbar {
+  background-color: colors.$color__background-nav;
+}
+
+.navbar__menu {
+  
+}
+
+.no-js .collapse {
+  display: block;
+}
+

@@ -1,0 +1,65 @@
+/*!
+Core: 1.0.0
+Boilerplate: 2.0.0
+Author: Bluesky Interactive
+Author URI: https://www.blueskyinteractive.co.uk/
+
+Boilerplate (2.0.0) is to be used with Core (1.0.0) as the foundation for all Bluesky websites (2019).
+
+Bootstrap v4.2 used for grid structure (https://getbootstrap.com/docs/4.2/getting-started/introduction/).
+*/
+
+@use "base";
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Typography
+# Common
+	## Accessibility
+	## Buttons
+	## Lists
+	## Forms
+# Components
+	## Header
+	## Navigation
+	## Footer
+# Modules
+	## Speedy Search
+	## Finance
+	## Valuation
+# Pages
+	## Home
+	## Used Car Results
+	## Used Car Details
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Typography - all typography defined here
+--------------------------------------------------------------*/
+@use "typography";
+
+/*--------------------------------------------------------------
+# Common - used throughout (button, lists, input, etc)
+--------------------------------------------------------------*/
+@use "common";
+
+/*--------------------------------------------------------------
+# Components - strucutre site components (header, nav, footer)
+--------------------------------------------------------------*/
+@use "components";
+
+/*--------------------------------------------------------------
+# Modules - features used throughout site (speedy-search)
+--------------------------------------------------------------*/
+@use "modules";
+
+/*--------------------------------------------------------------
+# Pages - Page specific styling
+--------------------------------------------------------------*/
+@use "pages";
+
+/*--------------------------------------------------------------
+# Website Ui - Website UI stylesheet used with variables set in SASS.
+--------------------------------------------------------------*/
+@use "website-ui";

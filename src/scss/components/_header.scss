@@ -1,0 +1,35 @@
+/*
+// ## Header
+// --------------------------------------------------
+*/
+
+.page__header {
+  position: relative;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  background-color: #fff;
+
+  .header__container {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .header__tel, .header__logo {
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .header__tel {
+    line-height: 60px;
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+}

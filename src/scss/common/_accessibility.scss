@@ -1,0 +1,36 @@
+/*
+// ## Accessibility
+// --------------------------------------------------
+*/
+
+/* Hide lazyload images if no script */
+.no-js img.lazyload {
+  display: none;
+}
+
+/* lazyload background placeholder */
+.lazyload_fade {
+  overflow: hidden;
+  margin: 0;
+  display: inline-block;
+  background-color: #ebebeb;
+}
+
+/* lazyload loading */
+.lazyload_fade .lazyload,
+.lazyload_fade .lazyloading {
+  -webkit-filter: blur(20px); /* Safari 6.0 - 9.0 */
+  filter: blur(20px);
+  transform: scale(1.03);
+  transition: all 100ms ease-in-out;
+  opacity: 0;
+}
+
+/* lazyload loaded */
+.lazyload_fade .lazyloaded, 
+.lazyload_fade noscript img {
+  -webkit-filter: blur(0); /* Safari 6.0 - 9.0 */
+  filter: blur(0);
+  transform: scale(1);
+  opacity: 1;
+}

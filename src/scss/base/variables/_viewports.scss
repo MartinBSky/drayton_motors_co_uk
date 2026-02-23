@@ -1,0 +1,30 @@
+$menu__desktop-size: 992px;
+
+$smallWidthViewport: "(min-width: 576px)";
+$mediumWidthViewport: "(min-width: 768px)";
+$largeWidthViewport: "(min-width: 992px)";
+$extraLargeWidthViewport: "(min-width: 1200px)";
+
+@mixin small__vp {
+  @media #{$smallWidthViewport} {
+    @content;
+  }
+}
+
+@mixin medium__vp {
+  @media #{$mediumWidthViewport} {
+    @content;
+  }
+}
+
+@mixin large__vp {
+  @media #{$largeWidthViewport} {
+    @content;
+  }
+}
+
+@mixin extraLarge__vp {
+  @media #{$extraLargeWidthViewport} {
+    @content;
+  }
+}

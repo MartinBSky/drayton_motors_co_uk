@@ -1,0 +1,45 @@
+// Backgrounds
+$color__background-body: #fff; // applied to the body element
+$color__background-primary: #369; // 
+$color__background-secondary: #f7f7f7;
+$color__background-invert: #212121;
+
+$color__background-hr: #ccc; // hr element
+$color__background-pre: #eee; // pre format elements
+$color__background-ins: #fff9c0; // insert (ins) elements
+
+// Header navigation background
+$color__background-nav: #2b6fad;
+
+// Primary Button
+$color__primary-button: #007bff;
+$color__primary-button-hover: #007bff;
+$color__primary-button-focus: #007bff;
+
+// Secondary Button
+$color__secondary-button: #6c757d;
+$color__secondary-button-hover: #6c757d;
+$color__secondary-button-focus: #6c757d;
+
+// Bordered Button
+$color__border-button: #ccc #ccc #bbb;
+$color__border-button-hover: #ccc #bbb #aaa;
+$color__border-button-focus: #aaa #bbb #bbb;
+
+// Main text colour - used on body (default)
+$color__text-main: #282828;
+$color__text-primary: #fff;
+$color__text-secondary: #333;
+
+// Generic anchor links
+$color__link: royalblue;
+$color__link-visited: purple;
+$color__link-hover: midnightblue;
+
+
+// Input fields
+$color__text-input: #666;
+$color__text-input-focus: #111;
+
+$color__border-input: #ccc;
+$color__border-abbr: #666;

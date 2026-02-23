@@ -1,0 +1,87 @@
+/*! !!../../node_modules/css-loader/dist/cjs.js!../../node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[3].use[2]!../../node_modules/sass-loader/dist/cjs.js!./index.scss */
+
+/*! !../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */
+
+/*! ../../core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot */
+
+/*! ../../core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.svg */
+
+/*! ../../core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.ttf */
+
+/*! ../../core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff */
+
+/*! ../../core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff2 */
+
+/*! ../../img-raw/valuation/numberplate-bg.gif */
+
+/*! ../../node_modules/css-loader/dist/runtime/api.js */
+
+/*! ../../node_modules/css-loader/dist/runtime/cssWithMappingToString.js */
+
+/*! ../../node_modules/css-loader/dist/runtime/getUrl.js */
+
+/*! ./global */
+
+/*! ./js */
+
+/*! ./scss/index.scss */
+
+/*!**********************!*\
+  !*** ./src/index.js ***!
+  \**********************/
+
+/*!*************************!*\
+  !*** ./src/js/index.js ***!
+  \*************************/
+
+/*!**************************!*\
+  !*** ./src/js/global.js ***!
+  \**************************/
+
+/*!*****************************!*\
+  !*** ./src/scss/index.scss ***!
+  \*****************************/
+
+/*!**********************************************!*\
+  !*** ./img-raw/valuation/numberplate-bg.gif ***!
+  \**********************************************/
+
+/*!*****************************************************!*\
+  !*** ./node_modules/css-loader/dist/runtime/api.js ***!
+  \*****************************************************/
+
+/*!********************************************************!*\
+  !*** ./node_modules/css-loader/dist/runtime/getUrl.js ***!
+  \********************************************************/
+
+/*!***********************************************************************!*\
+  !*** ./core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.eot ***!
+  \***********************************************************************/
+
+/*!***********************************************************************!*\
+  !*** ./core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.svg ***!
+  \***********************************************************************/
+
+/*!***********************************************************************!*\
+  !*** ./core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.ttf ***!
+  \***********************************************************************/
+
+/*!************************************************************************!*\
+  !*** ./core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff ***!
+  \************************************************************************/
+
+/*!************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/runtime/cssWithMappingToString.js ***!
+  \************************************************************************/
+
+/*!*************************************************************************!*\
+  !*** ./core/css/assets/fonts/UKNumberPlate/UKNumberPlate-webfont.woff2 ***!
+  \*************************************************************************/
+
+/*!****************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js ***!
+  \****************************************************************************/
+
+/*!********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[3].use[2]!./node_modules/sass-loader/dist/cjs.js!./src/scss/index.scss ***!
+  \********************************************************************************************************************************************************************************/

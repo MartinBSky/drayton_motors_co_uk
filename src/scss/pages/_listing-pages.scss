@@ -1,0 +1,90 @@
+/*
+// ## List pages
+// --------------------------------------------------
+*/
+
+/* List Items */
+.list-item {
+  border: 1px solid #eaeaea;
+  padding: 30px;
+  margin-bottom: 30px;
+  background-color: #fff;
+}
+.list-item__image {
+  margin-bottom: 1.5rem;
+}
+
+/*
+Pagination -
+Used across all listing pages
+*/
+
+.results-controls__pagination {
+  background-color: #ebebeb;
+  & ul {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: .25rem;
+    & li {
+
+      /* Pager item with and without link */
+      & a, 
+      & span {
+        display: block;
+        margin-left: -1px;
+        line-height: 1.25;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        padding: .5rem .75rem;
+      }
+
+      /* First pager item */
+      &:first-child a,
+      &:first-child span {
+        margin-left: 0;
+        border-top-left-radius: .25rem;
+        border-bottom-left-radius: .25rem;
+      }
+
+      /* Last pager item */
+      &:last-child a, 
+      &:last-child span {
+        border-top-right-radius: .25rem;
+        border-bottom-right-radius: .25rem;
+      }
+
+      /* Pagination with link */
+      & a {
+        color: #004a99;
+      }
+      /* Pagination without link */
+      & span {
+        color: #ccc;
+      }
+      /* Selected pager item */
+      &.COGPagerItemSelected {
+        & span {
+          background-color: #369;
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+/*
+Controls Top -
+Used across all listing pages
+*/
+.results-controls_top {
+  border: 1px solid #ebebeb;
+  padding: 15px;
+  display: flex;
+}
+
+.used-list-vehicle__image a {
+  display: block;
+}

@@ -1,0 +1,25 @@
+@use "../base/variables/colors";
+
+/*
+// ## Buttons
+// --------------------------------------------------
+*/
+
+.btn.btn-primary {
+  background-color: colors.$color__primary-button;
+  &:hover {
+    background-color: colors.$color__primary-button-hover;
+  }
+  &:focus {
+    background-color: colors.$color__primary-button-focus;
+  }
+}
+.btn.btn-secondary {
+  background-color: colors.$color__secondary-button;
+  &:hover {
+    background-color: colors.$color__secondary-button-hover;
+  }
+  &:focus {
+    background-color: colors.$color__secondary-button-focus;
+  }
+}
