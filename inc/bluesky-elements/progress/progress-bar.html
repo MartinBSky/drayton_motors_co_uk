@@ -1,0 +1,70 @@
+<template bsk-element="bsk-progress-bar">
+
+    <style>
+        bsk-progress-bar .progress-steps__item {
+            z-index: 9;
+        }
+        bsk-progress-bar .progress-bar {
+            height: 2px;
+            background-color: #fff;
+            border-radius: 0;
+            width: 96%;
+            position: absolute;
+            top: 75%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        bsk-progress-bar .progress-bar .progress-bar__load {
+            width: 0%;
+            height: 100%;
+            border-radius: 0;
+        }
+    </style>
+
+    <div class="bg-secondary text-white py-5">
+        <div class="container-xxl position-relative">
+
+            <div class="progress-steps position-relative d-none d-sm-flex flex-wrap align-items-center justify-content-around">
+                <div v-for="i in parseInt(maxStep)" :key="i" class="progress-steps__item text-center">
+
+                    <p class="fs-6 mb-2">
+                        <!-- step-titles="Details | Service Options | Confirm | Done" -->
+                        {{ stepTitles.length ? stepTitles.split('|')[i-1] : 'Step ' + i }}
+                    </p>
+                    
+                    <span class="fa-stack small" v-if="i > step"><!--to do-->
+                        <i class="fa-solid fa-circle fa-stack-2x text-light"></i>
+                        <i class="fa-light fa-check fa-stack-1x text-dark text-muted opacity-50"></i>
+                    </span>
+                    
+                    <span class="fa-stack small" v-else-if="i < step || i == maxStep"><!--done-->
+                        <i class="fa-solid fa-circle fa-stack-2x text-success"></i>
+                        <i class="fa-light fa-check fa-stack-1x text-white"></i>
+                    </span>
+                    
+                    <span class="fa-stack small" v-else-if="i == step"><!--current-->
+                        <i class="fa-solid fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa-solid fa-loader fa-spin fa-stack-1x text-white"></i>
+                    </span>
+
+                </div>
+            </div>
+            <div class="progress-bar d-none d-sm-flex">
+                <div v-if="loader" class="progress-bar__load bg-primary" :style="`width: ${step / maxStep * 100}%`"></div>
+            </div>
+            
+            <div class="d-flex d-sm-none justify-content-center gap-2">
+                <span class="fa-stack small">
+                    <i class="fa-solid fa-circle fa-stack-2x text-primary"></i>
+                    <i class="fa-solid fa-loader fa-spin fa-stack-1x text-white"></i>
+                </span>
+                <p class="h4 mb-0">
+                    Step {{step}} of {{maxStep}}
+                </p>
+            </div>
+
+        </div>
+    </div>
+  
+  
+  </template>

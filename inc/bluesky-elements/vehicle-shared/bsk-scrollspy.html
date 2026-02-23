@@ -1,0 +1,96 @@
+<template bsk-element="bsk-nav-group">
+    <style>
+        bsk-nav-group .sticky {
+            position: relative;
+            transition: top .5s;
+            z-index: 999;
+            opacity: 0.95;
+        }
+
+        bsk-nav-group .sticky.fixed {
+            position: fixed;
+            top: 0;
+        }
+
+        bsk-nav-group a.active {
+            color: var(--bs-primary) !important;
+        }
+    </style>
+    <section @vue:mounted="init($el)" class="sticky w-100" :class="{'fixed top-0': fixToTop}" id="bsk-scrollspy-outer">
+        <div class="bg-light w-100">
+            <nav id="bsk-scrollspy"
+                class="d-flex align-items-center justify-content-start w-100 mb-4 mb-lg-0 px-3 py-2">
+                <a class="navbar-brand" href="#">Navbar</a>
+                <ul class="nav list-unstyled d-flex gap-3 gap-xxl-4 mb-4 mb-lg-0">
+                    <li v-for="(obj,index) in arrOfObjs" :key="index" class="nav-item">
+                        <a class="nav-link text-dark" :href="obj.href">{{obj.text}}</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="w-100">
+
+        </div>
+    </section>
+
+</template>
+
+
+<template bsk-element="bsk-scrollspy">
+    <style>
+        bsk-scrollspy .sticky {
+            position: relative;
+            transition: top .5s;
+            z-index: 999;
+            opacity: 0.95;
+        }
+
+        bsk-scrollspy .sticky.fixed {
+            position: fixed;
+            top: 0;
+        }
+
+        bsk-scrollspy a.active {
+            color: var(--bs-primary) !important;
+        }
+    </style>
+    <section @vue:mounted="init($el)" ref="sticky" class="sticky w-100" :class="{'fixed': fixToTop, 'top-0': fixToTop}" id="bsk-scrollspy-outer">
+        <div class="bg-light w-100">
+
+            <nav id="bsk-scrollspy"
+                class="d-flex align-items-center justify-content-start w-100 mb-4 mb-lg-0 px-3 py-2">
+                <a class="navbar-brand" href="#">Navbar</a>
+                <ul class="nav list-unstyled d-flex gap-3 gap-xxl-4 mb-4 mb-lg-0">
+                    <li v-for="(obj,index) in arrOfObjs" :key="index" class="nav-item">
+                        <a class="nav-link text-dark" :href="obj.href">{{obj.text}}</a>
+                    </li>
+                </ul>
+                <!-- <ul class="nav nav-pills">
+                  <li class="nav-item">
+                    <a class="nav-link" href="#scrollspyHeading1">First</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#scrollspyHeading2">Second</a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Dropdown</a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#scrollspyHeading3">Third</a></li>
+                      <li><a class="dropdown-item" href="#scrollspyHeading4">Fourth</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="#scrollspyHeading5">Fifth</a></li>
+                    </ul>
+                  </li>
+                </ul> -->
+            </nav>
+
+
+
+
+        </div>
+        <div class="w-100">
+
+        </div>
+    </section>
+
+</template>

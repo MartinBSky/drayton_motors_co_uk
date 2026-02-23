@@ -1,0 +1,45 @@
+<template bsk-element="bsk-form-layout">
+
+    <style>
+
+        bsk-form-layout [slot="heading"] {
+            text-align: center;
+            margin-bottom: var(--bsk-spacer-4);
+        }
+
+        bsk-form-layout [slot="heading"] .umb-grid .grid-section > * {
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        bsk-form-layout [slot="heading"] .umb-grid .grid-section .container {
+            max-width: 100%;
+            padding: 0;
+            text-align: center;
+        }
+
+        @media only screen and (min-width: 768px) {
+            bsk-form-layout [slot="heading"] {
+                text-align: left;
+            }
+            bsk-form-layout [slot="heading"] .umb-grid .grid-section .container {
+                text-align: left;
+            }
+        }
+
+    </style>
+
+    <section class="py-4 py-lg-8">
+        <div class="container-xxl">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8 col-xl-6">
+                    <slot name="heading"></slot>
+                    <slot name="form"></slot>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3" v-if="is == 'sidebar'">
+                    <slot name="sidebar"></slot>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</template>

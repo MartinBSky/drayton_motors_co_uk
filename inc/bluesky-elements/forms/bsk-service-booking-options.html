@@ -1,0 +1,54 @@
+<template bsk-element="bsk-service-booking-options">
+
+    <style>
+        bsk-service-booking-options .service-option {
+            width: 160px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            flex-grow: 1;
+            border: 1px solid var(--bs-primary);
+            border-radius: var(--bsk-border-radius);
+            text-decoration: none;
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            transition: all 0.3s ease-in-out;
+        }
+
+        bsk-service-booking-options .service-option .service-option__icon {
+            font-size: var(--bsk-h5-font-size);
+            margin-bottom: var(--bsk-space-1);
+            display: block;
+        }
+
+        bsk-service-booking-options .service-option .service-option__title {
+            display: flex;
+            align-items: center;
+            gap: var(--bsk-spacer-1);
+        }
+
+        bsk-service-booking-options .service-option span[data-bs-toggle='tooltip'] {
+            color: var(--bs-dark);
+        }
+
+        bsk-service-booking-options .service-option:hover, bsk-service-booking-options .service-option:focus {
+            border: 1px solid var(--bs-success);
+            color: var(--bs-success);
+        }
+        bsk-service-booking-options .service-option[selected='true'] {
+            background-color: var(--bs-success);
+            border: 1px solid var(--bs-success);
+            color: var(--bs-white);
+        }
+
+        bsk-service-booking-options .service-option[selected='true'] span[data-bs-toggle='tooltip'] {
+            color: var(--bs-light);
+        }
+
+    </style>
+
+
+    <slot name="options"></slot>
+
+</template>
