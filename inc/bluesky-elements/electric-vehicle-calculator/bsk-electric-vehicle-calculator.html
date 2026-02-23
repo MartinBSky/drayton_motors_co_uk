@@ -1,0 +1,2091 @@
+<template bsk-element="bsk-electric-vehicle-calculator">
+    <style>
+        :root {
+            --lg-radius: 1rem;
+            --md-radium: 0.75rem;
+        }
+
+        bsk-electric-vehicle-calculator .text-energy {
+            color: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .btn.btn-primary {
+            background-color: var(--electric);
+            border-color: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator #electric-vehicle-calculator {
+            container-type: inline-size;
+            container-name: electric-vehicle-calculator;
+        }
+
+        bsk-electric-vehicle-calculator .rounded-lg {
+            border-radius: var(--lg-radius);
+        }
+
+        bsk-electric-vehicle-calculator .rounded-md {
+            border-radius: var(--md-radium);
+        }
+
+        bsk-electric-vehicle-calculator .topBar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card {
+            flex: 1 1 200px;
+            display: grid;
+            padding: 1.5rem 1rem;
+            justify-content: center;
+            grid-template-columns: auto auto;
+            grid-template-rows: auto;
+            column-gap: 1rem;
+            grid-template-areas:
+                "icon label"
+                "icon value";
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_icon {
+            grid-area: icon;
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_label {
+            grid-area: label;
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_value {
+            grid-area: value;
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_icon {
+            align-self: start;
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_icon svg {
+            /*width: 32px;
+            height: 32px;*/
+            fill: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_label {
+            color: var(--bs-gray);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: start;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        bsk-electric-vehicle-calculator .topBar_card .topBar_value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        bsk-electric-vehicle-calculator .calculator {
+            display: grid;
+            padding: 1rem;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 1rem;
+            grid-template-areas:
+                "calcTitle"
+                "calcInput"
+                "calcOutput";
+        }
+
+        bsk-electric-vehicle-calculator .calculator_title {
+            grid-area: calcTitle;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_input {
+            grid-area: calcInput;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output {
+            grid-area: calcOutput;
+        }
+
+        @container electric-vehicle-calculator (width > 992px) {
+            bsk-electric-vehicle-calculator .calculator {
+                padding: 2rem;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+                grid-template-areas:
+                    "calcTitle calcTitle"
+                    "calcInput calcOutput";
+            }
+        }
+
+        bsk-electric-vehicle-calculator .rangeField {
+            container-type: inline-size;
+            container-name: electric-vehicle-calculator-input;
+        }
+
+        bsk-electric-vehicle-calculator .range-control {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            grid-template-areas:
+                "formLabel"
+                "formInput";
+        }
+
+        @container electric-vehicle-calculator-input (width > 500px) {
+            bsk-electric-vehicle-calculator .range-control {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-rows: auto;
+                gap: 0.5rem;
+                grid-template-areas:
+                    "formLabel formInput";
+            }
+        }
+
+        bsk-electric-vehicle-calculator .range-control label {
+            grid-area: formLabel;
+        }
+
+        bsk-electric-vehicle-calculator .range-control .input-group {
+            grid-area: formInput;
+        }
+
+        bsk-electric-vehicle-calculator .range-wrap input[type="range"] {
+            accent-color: var(--electric);
+            border-radius: 1rem;
+            height: 0.4rem;
+            -webkit-appearance: none;
+            /* Hides the slider so that custom slider can be made */
+            width: 100%;
+            /* Specific width is required for Firefox. */
+            background: transparent;
+            /* Otherwise white in Chrome */
+        }
+
+        bsk-electric-vehicle-calculator .range-wrap input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+        }
+
+        bsk-electric-vehicle-calculator .range-wrap input[type=range]:focus {
+            outline: none;
+            /* Removes the blue border. You should probably do some kind of focus styling for accessibility reasons though. */
+        }
+
+        bsk-electric-vehicle-calculator .range-wrap input[type=range]::-ms-track {
+            width: 100%;
+            cursor: pointer;
+            /* Hides the slider so custom styles can be added */
+            background: transparent;
+            border-color: transparent;
+            color: transparent;
+        }
+
+        bsk-electric-vehicle-calculator input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            border: 1px solid var(--electric);
+            background: var(--electric);
+            height: 1.5rem;
+            width: 1.5rem;
+            border-radius: 1rem;
+            cursor: pointer;
+        }
+
+        bsk-electric-vehicle-calculator input[type=range]::-moz-range-thumb {
+            border: 1px solid var(--electric);
+            background: var(--electric);
+            height: 1.5rem;
+            width: 1.5rem;
+            border-radius: 1rem;
+            cursor: pointer;
+        }
+
+        bsk-electric-vehicle-calculator input[type=range]::-ms-thumb {
+            border: 1px solid var(--electric);
+            background: var(--electric);
+            height: 1.5rem;
+            width: 1.5rem;
+            border-radius: 1rem;
+            cursor: pointer;
+        }
+
+        bsk-electric-vehicle-calculator .range-wrap {
+            position: relative;
+            width: 100%;
+            padding-top: 2rem;
+        }
+
+        bsk-electric-vehicle-calculator .bubble {
+            background: var(--electric);
+            color: var(--bs-white);
+            font-size: 0.85rem;
+            padding: 0.2rem 0.5rem;
+            position: absolute;
+            border-radius: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            white-space: nowrap;
+        }
+
+        bsk-electric-vehicle-calculator .bubble::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--electric);
+            bottom: -8px;
+            left: 50%;
+            z-index: -1;
+            transform: rotate(45deg) translatex(-50%);
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: start;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label {
+            display: flex;
+            padding: 1rem 0.5rem;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 0.5rem;
+            gap: 0.5rem;
+            flex: 1 1 200px;
+            border: 1px solid var(--bs-gray-300);
+            cursor: pointer;
+            background-color: var(--bs-white);
+            color: var(--bs-gray);
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label:hover {
+            border-color: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label svg {
+            width: 3rem;
+            height: 3rem;
+            stroke: var(--bs-gray);
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label:hover svg {
+            stroke: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label:has(input:checked) svg {
+            stroke: var(--bs-white);
+            animation: jump 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label.fill svg {
+            width: 3rem;
+            height: 3rem;
+            fill: var(--bs-gray);
+            stroke: none;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label.fill:hover svg {
+            fill: var(--electric);
+            stroke: none;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label.fill:has(input:checked) svg {
+            fill: var(--bs-white);
+            stroke: none;
+            animation: jump 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label:has(input:checked) {
+            background-color: var(--electric);
+            border-color: var(--electric);
+            color: var(--bs-white);
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label span {
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        bsk-electric-vehicle-calculator .radio-lg label input {
+            display: none;
+        }
+
+        bsk-electric-vehicle-calculator .weather-marker {
+            display: flex;
+            gap: 0.25rem;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.75;
+        }
+
+        bsk-electric-vehicle-calculator .weather-marker svg {
+            width: 1rem;
+            height: 1rem;
+            fill: var(--bs-gray);
+            opacity: 0.75;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output {
+            container-type: inline-size;
+            container-name: electric-vehicle-calculator-output;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content {
+            padding: 1rem;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 1rem;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item {
+            padding: 1rem;
+            position: relative;
+            border-radius: var(--md-radium);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item .electric-vehicle-results__item-icon svg {
+            /*width: 40px;
+            height: 40px;*/
+            fill: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item .electric-vehicle-results__item-icon.stroke svg {
+            stroke: var(--electric);
+            fill: none;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item .electric-vehicle-results__item-label {
+            color: var(--bs-gray);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: start;
+            gap: 0.25rem;
+            margin-bottom: 0;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item .electric-vehicle-results__item-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item .electric-vehicle-results__item-label svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--bs-gray);
+            margin-top: -0.25rem;
+        }
+
+        bsk-electric-vehicle-calculator .charger-toggle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: var(--bs-gray-200);
+            border-top-left-radius: 50rem;
+            padding: 0rem;
+            width: 2rem;
+            height: 2rem;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .charger-toggle svg {
+            fill: var(--electric);
+            width: 1rem;
+            height: 1rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-30%, -30%);
+            transition: fill 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .charger-toggle:hover {
+            background-color: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .charger-toggle:hover svg {
+            fill: var(--bs-white);
+        }
+
+        @container electric-vehicle-calculator-output (width > 680px) {
+            bsk-electric-vehicle-calculator .calculator_output .calculator_output-content {
+                padding: 3rem;
+            }
+
+            bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item:first-child {
+                grid-column: 1 / -1;
+            }
+
+            bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item .electric-vehicle-results__item-value {
+                font-size: 1.3rem;
+            }
+
+            bsk-electric-vehicle-calculator .charger-toggle {
+                width: 3rem;
+                height: 3rem;
+            }
+
+            bsk-electric-vehicle-calculator .charger-toggle svg {
+                transform: translate(-15%, -15%);
+            }
+
+            bsk-electric-vehicle-calculator .calculator_output .calculator_output-content .electric-vehicle-results .electric-vehicle-results__item:first-child:nth-last-child(3) {
+                grid-column: span 2;
+            }
+        }
+
+        bsk-electric-vehicle-calculator .line-clamp {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            overflow: hidden;
+        }
+
+        @keyframes jump {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.2);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        bsk-electric-vehicle-calculator .bsktooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        bsk-electric-vehicle-calculator .bsktooltip svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--bs-gray);
+            margin-top: -0.25rem;
+        }
+
+        bsk-electric-vehicle-calculator .bsktooltip .bsktooltiptext {
+            visibility: hidden;
+            width: clamp(100px, 50vw, 180px);
+            background-color: var(--bs-dark);
+            color: #fff;
+            text-align: center;
+            font-size: 12px;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            top: 100%;
+            left: 50%;
+            transform: translate(-50%, 30%);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            user-select: none;
+            word-break: keep-all;
+            transition: all 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .bsktooltip .bsktooltiptext::after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent var(--bs-dark) transparent;
+        }
+
+        bsk-electric-vehicle-calculator .bsktooltip:hover .bsktooltiptext {
+            visibility: visible;
+            pointer-events: all;
+        }
+
+        bsk-electric-vehicle-calculator .outline-electric {
+            outline: 1px solid var(--bs-success);
+        }
+
+        bsk-electric-vehicle-calculator .collapse-trigger {
+            border: 1px solid var(--bs-gray-300);
+            border-radius: 5px;
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            color: var(--bs-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        bsk-electric-vehicle-calculator .collapse-trigger .collapse-trigger__arrow svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        bsk-electric-vehicle-calculator .collapse-trigger[aria-expanded="true"] .collapse-trigger__arrow svg {
+            transform: rotate(180deg);
+        }
+
+        bsk-electric-vehicle-calculator .collapse-trigger .selectedValue {
+            color: var(--electric);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        bsk-electric-vehicle-calculator .collapse-trigger .selectedValue svg {
+            height: 24px;
+            stroke: var(--electric);
+        }
+
+        bsk-electric-vehicle-calculator .collapse-trigger .collapse-trigger__label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: space-between;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <div id="electric-vehicle-calculator"
+            :style="{ '--electric' : electricColor, '--slider-track' : sliderTrackColor }">
+            <div class="card rounded-lg mb-5">
+                <div class="card-body topBar">
+                    <div v-if="chargerTypesJson != '~'"
+                        class="card topBar_card rounded-md">
+                        <div class="topBar_icon">
+                            <svg width="28"
+                                height="28"
+                                viewBox="0 0 28 28"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#a)">
+                                    <path d="M15.204 21.527a.451.451 0 0 1-.111-.889 4.36 4.36 0 0 0 3.274-4.228v-2.762c0-.66.268-1.306.735-1.772a1.6 1.6 0 0 0 .47-1.134V9.96a.324.324 0 0 0-.324-.323H8.754a.324.324 0 0 0-.324.323v.783c0 .422.172.836.47 1.134q.349.35.543.811c.127.306.191.63.191.96v2.763a4.36 4.36 0 0 0 3.274 4.228.452.452 0 0 1-.224.875 5.266 5.266 0 0 1-3.951-5.103v-2.762q0-.32-.122-.613a1.6 1.6 0 0 0-.348-.521 2.52 2.52 0 0 1-.735-1.772V9.96c0-.676.55-1.227 1.227-1.227H19.25c.676 0 1.227.55 1.227 1.227v.783a2.5 2.5 0 0 1-.735 1.773c-.298.298-.47.712-.47 1.134v2.762a5.24 5.24 0 0 1-1.542 3.726 5.27 5.27 0 0 1-2.41 1.378.5.5 0 0 1-.113.015z" />
+                                    <path d="M12.796 9.635h-2.409a.45.45 0 0 1-.451-.452V4.366a1.657 1.657 0 0 1 3.311 0v4.817a.45.45 0 0 1-.451.452m-1.957-.904h1.505V4.366a.753.753 0 0 0-1.505 0zm6.774.904h-2.408a.45.45 0 0 1-.452-.452V4.366a1.657 1.657 0 0 1 3.312 0v4.817c0 .25-.202.452-.452.452m-1.957-.904h1.505V4.366a.753.753 0 0 0-1.505 0zM14 25.29a1.657 1.657 0 0 1-1.656-1.655v-2.56a.452.452 0 0 1 .563-.436 4.4 4.4 0 0 0 2.184 0 .452.452 0 0 1 .563.437v2.559c0 .913-.742 1.656-1.656 1.656zm-.753-3.665v2.01a.753.753 0 0 0 1.505 0v-2.01a5.4 5.4 0 0 1-1.505 0" />
+                                    <path d="M14 28C6.28 28 0 21.72 0 14S6.28 0 14 0c3.04 0 5.931.957 8.36 2.77a14.13 14.13 0 0 1 5 7.03.451.451 0 1 1-.861.271A13.04 13.04 0 0 0 14 .903C6.779.903.903 6.78.903 14S6.78 27.097 14 27.097 27.097 21.22 27.097 14A.451.451 0 1 1 28 14c0 7.72-6.28 14-14 14" />
+                                </g>
+                                <defs>
+                                    <clipPath id="a">
+                                        <path fill="#fff"
+                                            d="M0 0h28v28H0z" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="topBar_label">
+                            <div class="bsktooltip">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512">
+                                    <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                </svg>
+                                <span class="bsktooltiptext">
+                                    Number of charging options this car supports
+                                </span>
+                            </div>
+                            <span>Charger types</span>
+                        </div>
+                        <div class="topBar_value">{{chargerTypesJson.length}}</div>
+                    </div>
+                    <div v-if="batteryWarrantyYears != '~'"
+                        class="card topBar_card rounded-md">
+                        <div class="topBar_icon">
+                            <svg width="28"
+                                height="28"
+                                viewBox="0 0 28 28"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#a)">
+                                    <path d="M16.629 24.613h-6.442a2.315 2.315 0 0 1-2.312-2.312V8.239a2.315 2.315 0 0 1 2.312-2.312h6.442a2.315 2.315 0 0 1 2.312 2.312.451.451 0 1 1-.903 0 1.41 1.41 0 0 0-1.41-1.409h-6.44a1.41 1.41 0 0 0-1.41 1.409v14.062a1.41 1.41 0 0 0 1.41 1.409h6.44a1.41 1.41 0 0 0 1.41-1.41v-.68a.451.451 0 1 1 .903 0v.68a2.315 2.315 0 0 1-2.312 2.313" />
+                                    <path d="M15.948 6.831h-5.08a.45.45 0 0 1-.452-.451V4.662c0-.703.572-1.273 1.274-1.273h3.435c.703 0 1.273.572 1.273 1.273V6.38a.45.45 0 0 1-.451.451zm-4.629-.903h4.178V4.662a.37.37 0 0 0-.37-.37H11.69a.37.37 0 0 0-.37.37zm5.758 13.675a.45.45 0 0 1-.442-.54l.597-2.989h-.861a.46.46 0 0 1-.399-.237.45.45 0 0 1 .023-.464l2.822-4.233a.453.453 0 0 1 .828.25v2.37h.96c.17 0 .324.095.402.246a.45.45 0 0 1-.034.47l-3.529 4.939a.45.45 0 0 1-.367.19zm.138-4.432h.568a.45.45 0 0 1 .442.54l-.293 1.465 1.794-2.514h-.534a.45.45 0 0 1-.452-.451V12.88z" />
+                                    <path d="M18.487 22.071a6.81 6.81 0 0 1-6.802-6.802 6.81 6.81 0 0 1 6.802-6.803 6.83 6.83 0 0 1 5.892 3.4.452.452 0 0 1-.78.454 5.92 5.92 0 0 0-5.112-2.951 5.906 5.906 0 0 0-5.9 5.9c0 3.253 2.647 5.9 5.9 5.9s5.9-2.647 5.9-5.9a.451.451 0 1 1 .903 0 6.81 6.81 0 0 1-6.803 6.802" />
+                                    <path d="M14 28C6.28 28 0 21.72 0 14S6.28 0 14 0c3.04 0 5.931.957 8.36 2.77a14.13 14.13 0 0 1 5 7.03.451.451 0 1 1-.861.271A13.04 13.04 0 0 0 14 .903C6.779.903.903 6.78.903 14S6.78 27.097 14 27.097 27.097 21.22 27.097 14A.451.451 0 1 1 28 14c0 7.72-6.28 14-14 14" />
+                                </g>
+                                <defs>
+                                    <clipPath id="a">
+                                        <path fill="#fff"
+                                            d="M0 0h28v28H0z" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="topBar_label">
+                            <div class="bsktooltip">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512">
+                                    <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                </svg>
+                                <span class="bsktooltiptext">
+                                    Length of the manufacturer’s battery warranty
+                                </span>
+                            </div>
+                            <span>Battery warranty</span>
+                        </div>
+                        <div class="topBar_value">{{batteryWarrantyYears}} years</div>
+                    </div>
+                    <div class="card topBar_card rounded-md">
+                        <div class="topBar_icon">
+                            <svg width="19"
+                                height="35"
+                                viewBox="0 0 19 35"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_10101_1373)">
+                                    <path d="M6.20945 27.9437C6.13418 27.9437 6.05703 27.9287 5.98552 27.8967C5.7409 27.7913 5.60353 27.5298 5.65622 27.2682L6.93203 20.8873H4.79816C4.58929 20.8873 4.39923 20.7725 4.2995 20.59C4.19977 20.4074 4.21294 20.1835 4.32773 20.0104L9.97289 11.5427C10.1103 11.3357 10.368 11.2435 10.607 11.315C10.846 11.3865 11.0078 11.6066 11.0078 11.855V16.9357H13.2659C13.4767 16.9357 13.6705 17.0542 13.7683 17.2424C13.8643 17.4306 13.8492 17.6564 13.725 17.8295L6.66859 27.7085C6.55945 27.8609 6.38633 27.9456 6.20945 27.9456V27.9437ZM5.8538 19.7583H7.62074C7.79009 19.7583 7.95004 19.8335 8.0573 19.9652C8.16455 20.0951 8.20783 20.2682 8.17396 20.4338L7.27826 24.9104L12.1689 18.0647H10.4433C10.131 18.0647 9.8788 17.8126 9.8788 17.5002V13.7198L5.8538 19.7583Z" />
+                                    <path d="M14.4008 34.9995H3.66371C1.64274 34.9995 0 33.3549 0 31.3358V7.89711C0 5.87614 1.64462 4.2334 3.66371 4.2334H14.3989C16.4199 4.2334 18.0626 5.87802 18.0626 7.89711C18.0626 8.20947 17.8105 8.46162 17.4981 8.46162C17.1858 8.46162 16.9336 8.20947 16.9336 7.89711C16.9336 6.49899 15.797 5.36243 14.3989 5.36243H3.66371C2.26559 5.36243 1.12903 6.49899 1.12903 7.89711V31.3339C1.12903 32.7321 2.26559 33.8686 3.66371 33.8686H14.3989C15.797 33.8686 16.9336 32.7321 16.9336 31.3339V13.2638C16.9336 12.9514 17.1858 12.6993 17.4981 12.6993C17.8105 12.6993 18.0626 12.9514 18.0626 13.2638V31.3339C18.0626 33.3549 16.418 34.9976 14.3989 34.9976L14.4008 34.9995Z" />
+                                    <path d="M13.2657 5.3629H4.79791C4.48555 5.3629 4.2334 5.11075 4.2334 4.79839V1.59194C4.2334 0.713172 4.94845 0 5.82533 0H12.2364C13.1151 0 13.8283 0.715054 13.8283 1.59194V4.79839C13.8283 5.11075 13.5761 5.3629 13.2638 5.3629H13.2657ZM5.36243 4.23387H12.7011V1.59194C12.7011 1.33602 12.4923 1.12903 12.2382 1.12903H5.82533C5.56942 1.12903 5.36243 1.3379 5.36243 1.59194V4.23387Z" />
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_10101_1373">
+                                        <rect width="18.0645"
+                                            height="35"
+                                            fill="white" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="topBar_label">
+                            <div class="bsktooltip">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512">
+                                    <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                </svg>
+                                <span class="bsktooltiptext"
+                                    v-if="pluginVehicleGrant && pluginVehicleGrant != '~'">
+                                    {{ `Eligible for a government plug-in grant (up to £${pluginVehicleGrant})`}}
+                                </span>
+                                <span class="bsktooltiptext"
+                                    v-else>
+                                    Is this eligible for a governmental plugin grant?
+                                </span>
+                            </div>
+                            <span>Eligible for Plugin Grant?</span>
+                        </div>
+                        <div class="topBar_value">
+                            <span v-if="pluginVehicleGrant != '~'">
+                                <svg width="18"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512">
+                                    <path d="M435.848 83.466L172.804 346.51l-96.652-96.652c-4.686-4.686-12.284-4.686-16.971 0l-28.284 28.284c-4.686 4.686-4.686 12.284 0 16.971l133.421 133.421c4.686 4.686 12.284 4.686 16.971 0l299.813-299.813c4.686-4.686 4.686-12.284 0-16.971l-28.284-28.284c-4.686-4.686-12.284-4.686-16.97 0z" />
+                                </svg><span class="visually-hidden">Yes</span>
+                            </span>
+                            <span v-else>
+                                <svg width="18"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 320 512">
+                                    <path d="M207.6 256l107.72-107.72c6.23-6.23 6.23-16.34 0-22.58l-25.03-25.03c-6.23-6.23-16.34-6.23-22.58 0L160 208.4 52.28 100.68c-6.23-6.23-16.34-6.23-22.58 0L4.68 125.7c-6.23 6.23-6.23 16.34 0 22.58L112.4 256 4.68 363.72c-6.23 6.23-6.23 16.34 0 22.58l25.03 25.03c6.23 6.23 16.34 6.23 22.58 0L160 303.6l107.72 107.72c6.23 6.23 16.34 6.23 22.58 0l25.03-25.03c6.23-6.23 6.23-16.34 0-22.58L207.6 256z" />
+                                </svg><span class="visually-hidden">No</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div v-if="p111dPriceFrom !== '~'"
+                        class="card topBar_card rounded-md">
+                        <div class="topBar_icon">
+                            <svg width="28"
+                                height="28"
+                                viewBox="0 0 28 28"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#a)">
+                                    <path d="M11.252 19.431q-1.042 0-1.997-.453c-3.366-1.602-4.574-6.889-4.624-7.113a.45.45 0 0 1 .4-.548c4.486-.408 7.452.339 8.817 2.22 1.545 2.126.411 4.837.363 4.952a.45.45 0 0 1-.214.226c-.954.477-1.872.716-2.745.716m-5.606-7.257c.379 1.319 1.592 4.844 4 5.988 1.125.536 2.4.474 3.791-.179.19-.545.741-2.463-.322-3.92-1.1-1.508-3.677-2.159-7.468-1.888zm11.103 2.121q-1.311 0-2.746-.717a.46.46 0 0 1-.214-.226c-.043-.1-1.047-2.5.11-4.558.78-1.386 2.329-2.254 4.604-2.577a.452.452 0 0 1 .126.894c-1.978.281-3.304.994-3.941 2.12-.795 1.406-.304 3.107-.126 3.616 1.389.654 2.664.715 3.792.179 2.407-1.144 3.62-4.67 4-5.989q-.848-.06-1.608-.062a.452.452 0 0 1 0-.903c.69 0 1.437.038 2.222.109a.45.45 0 0 1 .4.548c-.05.224-1.258 5.51-4.624 7.113a4.6 4.6 0 0 1-1.997.453z" />
+                                    <path d="M14.205 18.656a.45.45 0 0 1-.405-.25c-2.017-4.034-4.929-4.11-5.05-4.112a.455.455 0 0 1-.45-.455.45.45 0 0 1 .45-.448c.145 0 3.578.052 5.857 4.612a.45.45 0 0 1-.404.653z" />
+                                    <path d="M14.204 21.927a.45.45 0 0 1-.452-.451v-8.724a.46.46 0 0 1 .075-.25c2.288-3.434 4.64-3.473 4.738-3.473a.451.451 0 0 1 .004.904c-.042 0-1.955.09-3.914 2.958v8.586a.45.45 0 0 1-.451.452z" />
+                                    <path d="M14 28C6.28 28 0 21.72 0 14S6.28 0 14 0c3.04 0 5.931.957 8.36 2.77a14.13 14.13 0 0 1 5 7.03.451.451 0 1 1-.861.271A13.04 13.04 0 0 0 14 .903C6.779.903.903 6.78.903 14S6.78 27.097 14 27.097 27.097 21.22 27.097 14A.451.451 0 1 1 28 14c0 7.72-6.28 14-14 14" />
+                                </g>
+                                <defs>
+                                    <clipPath id="a">
+                                        <path fill="#fff"
+                                            d="M0 0h28v28H0z" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="topBar_label">
+                            <div class="bsktooltip">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512">
+                                    <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                </svg>
+                                <span class="bsktooltiptext">
+                                    Official list price used for tax purposes
+                                </span>
+                            </div>
+                            <span>P11D from price</span>
+                        </div>
+                        <div class="topBar_value">£{{p111dPriceFrom}}</div>
+                    </div>
+                    <div v-if="batteryOwnership != '~'"
+                        class="card topBar_card rounded-md">
+                        <div class="topBar_icon">
+                            <svg width="40"
+                                height="43"
+                                viewBox="0 0 40 43"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_10101_1466)">
+                                    <path d="M25.7632 20.6072C25.6198 20.6072 25.474 20.5771 25.3328 20.517C24.8655 20.3134 24.6086 19.8228 24.7081 19.3231L26.0594 12.5644H23.181C22.9242 12.5644 22.6905 12.4233 22.5678 12.1988C22.4452 11.9744 22.4614 11.699 22.6025 11.4862L30.0553 0.310411C30.2243 0.0558911 30.5413 -0.057486 30.8351 0.0304391C31.129 0.118364 31.3279 0.389081 31.3279 0.694505V7.45085H34.359C34.6182 7.45085 34.8565 7.59663 34.9768 7.82801C35.0948 8.05939 35.0763 8.33705 34.9236 8.54992L26.6332 20.1583C26.425 20.4499 26.101 20.6095 25.7655 20.6095L25.7632 20.6072ZM24.479 11.1761H26.9086C27.1168 11.1761 27.3135 11.2687 27.4454 11.4306C27.5772 11.5903 27.6305 11.8031 27.5888 12.0068L26.3602 18.15L33.0101 8.84146H30.6338C30.2497 8.84146 29.9397 8.53141 29.9397 8.14731V2.9875L24.479 11.1761Z" />
+                                    <path d="M5.41818 31.5278C5.24001 31.5278 5.06185 31.4607 4.92765 31.3242C4.65693 31.0535 4.65693 30.6139 4.92765 30.3431L6.46402 28.8068C8.77553 26.4953 11.8483 25.2227 15.1154 25.2227H25.0879C26.8256 25.2227 28.2417 26.6364 28.2417 28.3764C28.2417 30.1164 26.8279 31.5301 25.0879 31.5301H17.7115C17.3274 31.5301 17.0173 31.2201 17.0173 30.836C17.0173 30.4519 17.3274 30.1418 17.7115 30.1418H25.0879C26.0621 30.1418 26.8534 29.3505 26.8534 28.3764C26.8534 27.4023 26.0621 26.6109 25.0879 26.6109H15.1154C12.2185 26.6109 9.49512 27.7401 7.44508 29.7878L5.90871 31.3242C5.77219 31.4607 5.59634 31.5278 5.41818 31.5278Z" />
+                                    <path d="M11.3556 37.886C11.1774 37.886 11.0016 37.8189 10.865 37.6824C10.5943 37.4117 10.592 36.9721 10.865 36.7014L10.9946 36.5718C11.971 35.593 13.2691 35.0562 14.6504 35.0562H24.7757C26.3769 35.0562 27.8855 34.4315 29.0193 33.3L31.9393 30.3777L38.5013 21.6291C38.5661 21.5412 38.58 21.451 38.58 21.3931C38.58 21.2751 38.5221 21.1201 38.3601 21.0391C36.5345 20.1275 34.3063 20.7175 33.1749 22.4158L31.0068 25.6691C30.794 25.9884 30.3636 26.074 30.0443 25.8611C29.725 25.6482 29.6394 25.2179 29.8522 24.8986L32.0203 21.6453C33.5381 19.3662 36.5322 18.5726 38.9802 19.7989C39.5888 20.1043 39.9682 20.7152 39.9682 21.3955C39.9682 21.7842 39.8456 22.1521 39.6119 22.4644L33.0198 31.2523C33.0013 31.2778 32.9782 31.3032 32.9551 31.3264L29.998 34.2857C28.6005 35.681 26.7448 36.4492 24.7734 36.4492H14.6481C13.637 36.4492 12.6883 36.8425 11.9757 37.5575L11.8461 37.687C11.7096 37.8236 11.5337 37.8907 11.3556 37.8907V37.886Z" />
+                                    <path d="M10.335 43.0003C9.65015 43.0003 8.96526 42.7388 8.44465 42.2182L0.811368 34.5849C0.306955 34.0805 0.0292969 33.4095 0.0292969 32.6945C0.0292969 31.9796 0.306955 31.3085 0.811368 30.8041L1.49163 30.1239C1.99604 29.6195 2.66705 29.3418 3.38202 29.3418C4.09699 29.3418 4.768 29.6195 5.27241 30.1239L12.9057 37.7572C13.4101 38.2616 13.6878 38.9326 13.6878 39.6475C13.6878 40.3625 13.4101 41.0335 12.9057 41.5379L12.2254 42.2182C11.7048 42.7388 11.0199 43.0003 10.335 43.0003ZM3.37971 30.7324C3.03726 30.7324 2.71333 30.8666 2.47269 31.1072L1.79243 31.7875C1.54948 32.0305 1.41527 32.3521 1.41527 32.6945C1.41527 33.037 1.54948 33.3609 1.79243 33.6015L9.42571 41.2348C9.9255 41.7346 10.74 41.7346 11.2421 41.2348L11.9223 40.5546C12.1653 40.3116 12.2995 39.99 12.2995 39.6475C12.2995 39.3051 12.1653 38.9812 11.9223 38.7405L4.28904 31.1072C4.04609 30.8643 3.72446 30.7324 3.38202 30.7324H3.37971Z" />
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_10101_1466">
+                                        <rect width="39.9411"
+                                            height="43"
+                                            fill="white"
+                                            transform="translate(0.0292969)" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="topBar_label">
+                            <span>Battery owned / leased?</span>
+                        </div>
+                        <div class="topBar_value">{{batteryOwnership}}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card calculator rounded-md mb-0">
+                <div class="calculator_title">
+                    <h3>How much will an EV cost?</h3>
+                </div>
+                <div class="calculator_input pe-xl-5">
+                    <div class="d-flex flex-column gap-5">
+                        <div class="form-group">
+                            <div class="form-title mb-3">
+                                <span>Where are you charging? <span class="small text-danger">*</span></span>
+                                <div class="bsktooltip">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 512 512">
+                                        <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                    </svg>
+                                    <span class="bsktooltiptext">
+                                        Uses average home and public charging rates
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="radio-lg">
+                                <label class="card fill"
+                                    for="DomesticCheap">
+                                    <svg width="50"
+                                        height="38"
+                                        viewBox="0 0 50 38"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_10101_1613)">
+                                            <path d="M20.4353 34.4432C20.2767 34.4432 20.1154 34.406 19.9648 34.3316C19.5267 34.1136 19.3036 33.6325 19.4218 33.162L21.5562 24.7226H19.0777C18.7202 24.7226 18.3869 24.5631 18.1665 24.284C17.946 24.0049 17.8681 23.6461 17.9568 23.3032L20.2928 14.061C20.4971 13.253 21.2283 12.6895 22.067 12.6895H28.5455C28.9568 12.6895 29.3412 12.8915 29.5724 13.229C29.8036 13.5666 29.8493 13.9946 29.696 14.372L27.7364 19.2151H30.3923C30.9729 19.2151 31.4864 19.5367 31.7337 20.055C31.981 20.5733 31.9084 21.1714 31.5401 21.6126L21.2363 34.0658C21.032 34.313 20.7364 34.4459 20.4326 34.4459L20.4353 34.4432ZM19.6611 23.1278H21.8251C22.2605 23.1278 22.6638 23.3218 22.9299 23.662C23.1987 23.9996 23.2901 24.4355 23.1853 24.8502L21.6046 31.1047L30.1234 20.8072H27.032C26.6557 20.8072 26.3036 20.6238 26.0939 20.3155C25.8842 20.0072 25.8412 19.6164 25.981 19.2709L27.9971 14.2843H22.0697C21.9702 14.2843 21.8842 14.3508 21.86 14.4464L19.6638 23.1278H19.6611Z" />
+                                            <path d="M2.2659 20.1506C2.14224 20.1506 2.0159 20.14 1.88956 20.1187C1.29278 20.0204 0.771276 19.6988 0.419125 19.2123C-0.306681 18.2102 -0.070122 16.8094 0.943319 16.0917L22.6664 0.738636C24.0616 -0.247514 25.9379 -0.247514 27.3358 0.738636L49.0535 16.0917C49.5455 16.44 49.8707 16.9556 49.9702 17.5457C50.0697 18.1358 49.9299 18.7286 49.5777 19.215C48.8519 20.2197 47.4353 20.451 46.4218 19.7333L26.2767 5.49395C25.5132 4.95436 24.4863 4.95436 23.7202 5.49395L3.57773 19.7333C3.19063 20.0071 2.73364 20.1506 2.2659 20.1506ZM24.9971 3.49241C25.774 3.49241 26.5508 3.72632 27.2121 4.19415L47.3573 18.4362C47.6476 18.6408 48.0535 18.5744 48.2632 18.2873C48.3654 18.1464 48.4057 17.9763 48.3761 17.8062C48.3465 17.6361 48.2551 17.4899 48.1127 17.3889L26.3976 2.03844C25.5616 1.44834 24.4406 1.44834 23.6046 2.03844L1.88418 17.3915C1.59386 17.5962 1.52665 18.0002 1.73364 18.2873C1.83579 18.4282 1.98364 18.5186 2.15568 18.5478C2.32504 18.5771 2.49977 18.5372 2.63956 18.4362L22.782 4.19415C23.446 3.72632 24.2202 3.49241 24.9971 3.49241Z" />
+                                            <path d="M40.5941 37.9996H9.38172C7.10484 37.9996 5.25 36.1655 5.25 33.9141V17.0406C5.25 16.5993 5.61022 16.2432 6.05645 16.2432C6.50269 16.2432 6.8629 16.5993 6.8629 17.0406V33.9141C6.8629 35.2883 7.99194 36.4047 9.38172 36.4047H40.5968C41.9866 36.4047 43.1156 35.2883 43.1156 33.9141V22.1229C43.1156 21.6816 43.4758 21.3254 43.922 21.3254C44.3683 21.3254 44.7285 21.6816 44.7285 22.1229V33.9141C44.7285 36.1682 42.8737 37.9996 40.5968 37.9996H40.5941Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_10101_1613">
+                                                <rect width="50"
+                                                    height="38"
+                                                    fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    <span>Home <br>(Cheap Overnight Tariff)</span>
+                                    <input type="radio"
+                                        id="DomesticCheap"
+                                        name="charger"
+                                        value="DomesticCheap"
+                                        @change="doCalculation()"
+                                        checked>
+                                </label>
+                                <label class="card fill"
+                                    for="DomesticStandard">
+                                    <svg width="50"
+                                        height="38"
+                                        viewBox="0 0 50 38"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_10101_1613)">
+                                            <path d="M20.4353 34.4432C20.2767 34.4432 20.1154 34.406 19.9648 34.3316C19.5267 34.1136 19.3036 33.6325 19.4218 33.162L21.5562 24.7226H19.0777C18.7202 24.7226 18.3869 24.5631 18.1665 24.284C17.946 24.0049 17.8681 23.6461 17.9568 23.3032L20.2928 14.061C20.4971 13.253 21.2283 12.6895 22.067 12.6895H28.5455C28.9568 12.6895 29.3412 12.8915 29.5724 13.229C29.8036 13.5666 29.8493 13.9946 29.696 14.372L27.7364 19.2151H30.3923C30.9729 19.2151 31.4864 19.5367 31.7337 20.055C31.981 20.5733 31.9084 21.1714 31.5401 21.6126L21.2363 34.0658C21.032 34.313 20.7364 34.4459 20.4326 34.4459L20.4353 34.4432ZM19.6611 23.1278H21.8251C22.2605 23.1278 22.6638 23.3218 22.9299 23.662C23.1987 23.9996 23.2901 24.4355 23.1853 24.8502L21.6046 31.1047L30.1234 20.8072H27.032C26.6557 20.8072 26.3036 20.6238 26.0939 20.3155C25.8842 20.0072 25.8412 19.6164 25.981 19.2709L27.9971 14.2843H22.0697C21.9702 14.2843 21.8842 14.3508 21.86 14.4464L19.6638 23.1278H19.6611Z" />
+                                            <path d="M2.2659 20.1506C2.14224 20.1506 2.0159 20.14 1.88956 20.1187C1.29278 20.0204 0.771276 19.6988 0.419125 19.2123C-0.306681 18.2102 -0.070122 16.8094 0.943319 16.0917L22.6664 0.738636C24.0616 -0.247514 25.9379 -0.247514 27.3358 0.738636L49.0535 16.0917C49.5455 16.44 49.8707 16.9556 49.9702 17.5457C50.0697 18.1358 49.9299 18.7286 49.5777 19.215C48.8519 20.2197 47.4353 20.451 46.4218 19.7333L26.2767 5.49395C25.5132 4.95436 24.4863 4.95436 23.7202 5.49395L3.57773 19.7333C3.19063 20.0071 2.73364 20.1506 2.2659 20.1506ZM24.9971 3.49241C25.774 3.49241 26.5508 3.72632 27.2121 4.19415L47.3573 18.4362C47.6476 18.6408 48.0535 18.5744 48.2632 18.2873C48.3654 18.1464 48.4057 17.9763 48.3761 17.8062C48.3465 17.6361 48.2551 17.4899 48.1127 17.3889L26.3976 2.03844C25.5616 1.44834 24.4406 1.44834 23.6046 2.03844L1.88418 17.3915C1.59386 17.5962 1.52665 18.0002 1.73364 18.2873C1.83579 18.4282 1.98364 18.5186 2.15568 18.5478C2.32504 18.5771 2.49977 18.5372 2.63956 18.4362L22.782 4.19415C23.446 3.72632 24.2202 3.49241 24.9971 3.49241Z" />
+                                            <path d="M40.5941 37.9996H9.38172C7.10484 37.9996 5.25 36.1655 5.25 33.9141V17.0406C5.25 16.5993 5.61022 16.2432 6.05645 16.2432C6.50269 16.2432 6.8629 16.5993 6.8629 17.0406V33.9141C6.8629 35.2883 7.99194 36.4047 9.38172 36.4047H40.5968C41.9866 36.4047 43.1156 35.2883 43.1156 33.9141V22.1229C43.1156 21.6816 43.4758 21.3254 43.922 21.3254C44.3683 21.3254 44.7285 21.6816 44.7285 22.1229V33.9141C44.7285 36.1682 42.8737 37.9996 40.5968 37.9996H40.5941Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_10101_1613">
+                                                <rect width="50"
+                                                    height="38"
+                                                    fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    <span>Home <br>(Standard Tariff)</span>
+                                    <input type="radio"
+                                        id="DomesticStandard"
+                                        name="charger"
+                                        value="DomesticStandard"
+                                        @change="doCalculation()">
+                                </label>
+                                <label class="card fill"
+                                    for="PublicCharger">
+                                    <svg width="50"
+                                        height="41"
+                                        viewBox="0 0 50 41"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_10105_1327)">
+                                            <path d="M43.7631 20.1524H41.7846C39.0722 20.1524 36.8652 17.9336 36.8652 15.2067V14.2122C36.8652 11.4854 39.0722 9.2666 41.7846 9.2666H43.7631C44.6609 9.2666 45.3894 10.0017 45.3894 10.9016V18.5173C45.3894 19.42 44.6582 20.1524 43.7631 20.1524ZM41.7846 10.8854C39.962 10.8854 38.4781 12.3772 38.4781 14.2095V15.204C38.4781 17.0364 39.962 18.5282 41.7846 18.5282H43.7631L43.7765 10.8989L41.7846 10.8854Z" />
+                                            <path d="M49.1933 13.2045H44.5857C44.1395 13.2045 43.7793 12.8424 43.7793 12.3938C43.7793 11.9451 44.1395 11.583 44.5857 11.583H49.1933C49.6395 11.583 49.9997 11.9451 49.9997 12.3938C49.9997 12.8424 49.6395 13.2045 49.1933 13.2045Z" />
+                                            <path d="M49.1933 17.8364H44.5857C44.1395 17.8364 43.7793 17.4742 43.7793 17.0256C43.7793 16.577 44.1395 16.2148 44.5857 16.2148H49.1933C49.6395 16.2148 49.9997 16.577 49.9997 17.0256C49.9997 17.4742 49.6395 17.8364 49.1933 17.8364Z" />
+                                            <path d="M26.1531 29.4193C25.7069 29.4193 25.3467 29.0571 25.3467 28.6085C25.3467 28.1599 25.7069 27.7977 26.1531 27.7977C28.2499 27.7977 29.9542 26.0843 29.9542 23.9764V18.0119C29.9542 15.7445 31.7875 13.9014 34.0429 13.9014H37.6719C38.1182 13.9014 38.4784 14.2635 38.4784 14.7121C38.4784 15.1607 38.1182 15.5229 37.6719 15.5229H34.0429C32.6773 15.5229 31.5671 16.639 31.5671 18.0119V23.9764C31.5671 26.9789 29.137 29.4193 26.1531 29.4193Z" />
+                                            <path d="M26.1532 34.0518H3.11016C2.66393 34.0518 2.30371 33.6897 2.30371 33.241V4.4916C2.30371 2.01608 4.30909 0 6.77145 0H22.4892C24.9542 0 26.9569 2.01608 26.9569 4.4916V21.658C26.9569 22.1066 26.5967 22.4688 26.1505 22.4688C25.7042 22.4688 25.344 22.1066 25.344 21.658V4.4916C25.344 2.90792 24.0618 1.62151 22.4892 1.62151H6.77145C5.19618 1.62151 3.91661 2.91062 3.91661 4.4916V32.4303H25.344V28.6089C25.344 28.1603 25.7042 27.7982 26.1505 27.7982C26.5967 27.7982 26.9569 28.1603 26.9569 28.6089V33.241C26.9569 33.6897 26.5967 34.0518 26.1505 34.0518H26.1532Z" />
+                                            <path d="M26.9973 41.0001H2.26613C1.01613 41.0001 0 39.9786 0 38.7219V34.706C0 33.4493 1.01613 32.4277 2.26613 32.4277H26.9973C28.2473 32.4277 29.2634 33.4493 29.2634 34.706V38.7219C29.2634 39.9786 28.2473 41.0001 26.9973 41.0001ZM2.26613 34.052C1.90591 34.052 1.6129 34.3465 1.6129 34.7087V38.7246C1.6129 39.0868 1.90591 39.3813 2.26613 39.3813H26.9973C27.3575 39.3813 27.6505 39.0868 27.6505 38.7246V34.7087C27.6505 34.3465 27.3575 34.052 26.9973 34.052H2.26613Z" />
+                                            <path d="M20.93 13.2042H8.33318C7.55092 13.2042 6.91113 12.5637 6.91113 11.7746V7.31004C6.91113 5.83446 8.10737 4.63184 9.57511 4.63184H19.6853C21.1531 4.63184 22.3493 5.83446 22.3493 7.31004V11.7746C22.3493 12.561 21.7122 13.2042 20.9273 13.2042H20.93ZM8.52672 11.5827H20.7391V7.31274C20.7391 6.72899 20.2687 6.25605 19.688 6.25605H9.5778C8.99715 6.25605 8.52672 6.72899 8.52672 7.31274V11.5827Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_10105_1327">
+                                                <rect width="50"
+                                                    height="41"
+                                                    fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    <span>Public charger</span>
+                                    <input type="radio"
+                                        id="PublicCharger"
+                                        name="charger"
+                                        value="PublicCharger"
+                                        @change="doCalculation()">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group rangeField">
+                            <div class="range-control">
+                                <label for="journeyDistanceSlider">How far is a typical journey? <span class="small text-danger">*</span></label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number"
+                                        id="journeyDistance"
+                                        class="form-control form-control-sm inputField"
+                                        min="1"
+                                        step="1"
+                                        max="300"
+                                        value="120"
+                                        @change="debouncedJourney()"
+                                        aria-describedby="journeyDistancel">
+                                    <span class="input-group-text bg-light"
+                                        id="journeyDistance">miles</span>
+                                </div>
+                            </div>
+                            <div class="range-wrap">
+                                <output class="bubble"
+                                    data-suffix=" miles"></output>
+                                <input id="journeyDistanceSlider"
+                                    class="range w-100"
+                                    type="range"
+                                    min="1"
+                                    max="300"
+                                    value="120"
+                                    step="1"
+                                    @input="debouncedJourney()">
+                            </div>
+                        </div>
+                        <hr class="bg-dark" />
+                        <h5>Make it yours - add some extra info <span class="fw-light">(optional)</span></h5>
+                        <div class="d-flex flex-column gap-4">
+                            <div>
+                                <a class="collapse-trigger"
+                                    data-bs-toggle="collapse"
+                                    href="#WhereDriving"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="WhereDriving">
+                                    <div class="collapse-trigger__label">
+                                        <span>Where are you driving?</span>
+                                        <div v-if="drivingSelected == 'Combined'"
+                                            class="selectedValue">
+                                            <svg viewBox="0 0 36 38"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_10105_1277)">
+                                                    <path d="M17.5063 0.302734H13.7129V37.6974H17.5063V0.302734Z"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M17.5059 13.5039H31.5677L35.1985 9.73293L31.5677 5.95996H17.5059"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M17.5078 18.2578H24.1353L27.7662 22.0227L24.1353 25.7977H17.5078"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M13.7145 16.3611H4.43164L0.800781 12.5881L4.43164 8.82324H13.7145"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M6.77441 37.6973H21.1373"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M23.5977 37.6973H25.667"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_10105_1277">
+                                                        <rect width="35"
+                                                            height="38"
+                                                            fill="white"
+                                                            transform="translate(0.5)" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                            <span>Bit of both</span>
+                                        </div>
+                                        <div v-else-if="drivingSelected == 'City'"
+                                            class="selectedValue">
+                                            <svg viewBox="0 0 38 38"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_10101_1785)">
+                                                    <path d="M0.306641 28.7549H9.42228V37.697"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.6937 28.7549H28.5801V37.697"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M0.306641 25.7373H9.42228H12.4427V37.6978"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.6936 25.7373H28.58H25.5596V28.7557V37.6978"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M0.306641 12.2652H9.42228H12.4427V0.302734"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.6936 12.2652H28.58H25.5596V9.24486V0.302734"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M0.306641 9.24486H9.42228V0.302734"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.6937 9.24486H28.5801V0.302734"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19 10.1166V7.38672"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19 3.03258V0.302734"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19 37.6976V34.9697"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19 30.6136V27.8838"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M27.8838 19H30.6136"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M34.9697 19H37.6976"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M0.302734 19H3.03258"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M7.38672 19H10.1166"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M21.2589 19.5333C21.5535 18.285 20.7804 17.0343 19.5322 16.7396C18.2839 16.445 17.0331 17.2181 16.7385 18.4664C16.4439 19.7146 17.217 20.9654 18.4653 21.26C19.7135 21.5546 20.9643 20.7815 21.2589 19.5333Z"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_10101_1785">
+                                                        <rect width="38"
+                                                            height="38"
+                                                            fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                            <span>Urban</span>
+                                        </div>
+                                        <div v-else-if="drivingSelected == 'Highway'"
+                                            class="selectedValue">
+                                            <svg viewBox="0 0 39 38"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_10101_1735)">
+                                                    <path d="M38.6893 6.86621H0.310547V11.8006H38.6893V6.86621Z"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M0.310547 11.8027V15.6036"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M38.6895 11.8027V15.6036"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M10.3372 11.7988L5.60352 37.1224"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M12.4805 0.314453L11.2588 6.8643"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M5.96961 11.7988L1.84473 31.22"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M8.40324 0.314453L7.01172 6.8643"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M33.4027 37.1224L28.667 11.7988"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M27.746 6.8643L26.5264 0.314453"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.1589 31.22L33.0361 11.7988"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M31.993 6.8643L30.6035 0.314453"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19.5 1.36426V4.11536"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19.5 14.7949V17.546"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19.5 21.5078V24.2589"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19.5 28.2217V30.9728"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M19.5 34.9346V37.6857"
+                                                        stroke-width="1.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_10101_1735">
+                                                        <rect width="39"
+                                                            height="38"
+                                                            fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                            <span>Motorway</span>
+                                        </div>
+                                    </div>
+                                    <span class="collapse-trigger__arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 448 512">
+                                            <path d="M443.5 162.6l-7.1-7.1c-4.7-4.7-12.3-4.7-17 0L224 351 28.5 155.5c-4.7-4.7-12.3-4.7-17 0l-7.1 7.1c-4.7 4.7-4.7 12.3 0 17l211 211.1c4.7 4.7 12.3 4.7 17 0l211-211.1c4.8-4.7 4.8-12.3.1-17z" />
+                                        </svg>
+                                    </span>
+                                </a>
+                                <div class="collapse multi-collapse"
+                                    id="WhereDriving">
+                                    <div class="p-3 mt-2 rounded-3 bg-light">
+                                        <div class="radio-lg">
+                                            <label class="card"
+                                                for="Highway">
+                                                <svg width="39"
+                                                    height="38"
+                                                    viewBox="0 0 39 38"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <g clip-path="url(#clip0_10101_1735)">
+                                                        <path d="M38.6893 6.86621H0.310547V11.8006H38.6893V6.86621Z"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M0.310547 11.8027V15.6036"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M38.6895 11.8027V15.6036"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M10.3372 11.7988L5.60352 37.1224"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M12.4805 0.314453L11.2588 6.8643"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M5.96961 11.7988L1.84473 31.22"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M8.40324 0.314453L7.01172 6.8643"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M33.4027 37.1224L28.667 11.7988"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M27.746 6.8643L26.5264 0.314453"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M37.1589 31.22L33.0361 11.7988"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M31.993 6.8643L30.6035 0.314453"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19.5 1.36426V4.11536"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19.5 14.7949V17.546"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19.5 21.5078V24.2589"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19.5 28.2217V30.9728"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19.5 34.9346V37.6857"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_10101_1735">
+                                                            <rect width="39"
+                                                                height="38"
+                                                                fill="white" />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                                <span>Motorway</span>
+                                                <input type="radio"
+                                                    id="Highway"
+                                                    name="driving"
+                                                    value="Highway"
+                                                    @change="doCalculation()">
+                                            </label>
+                                            <label class="card"
+                                                for="City">
+                                                <svg width="38"
+                                                    height="38"
+                                                    viewBox="0 0 38 38"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <g clip-path="url(#clip0_10101_1785)">
+                                                        <path d="M0.306641 28.7549H9.42228V37.697"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M37.6937 28.7549H28.5801V37.697"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M0.306641 25.7373H9.42228H12.4427V37.6978"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M37.6936 25.7373H28.58H25.5596V28.7557V37.6978"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M0.306641 12.2652H9.42228H12.4427V0.302734"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M37.6936 12.2652H28.58H25.5596V9.24486V0.302734"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M0.306641 9.24486H9.42228V0.302734"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M37.6937 9.24486H28.5801V0.302734"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19 10.1166V7.38672"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19 3.03258V0.302734"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19 37.6976V34.9697"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M19 30.6136V27.8838"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M27.8838 19H30.6136"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M34.9697 19H37.6976"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M0.302734 19H3.03258"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M7.38672 19H10.1166"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M21.2589 19.5333C21.5535 18.285 20.7804 17.0343 19.5322 16.7396C18.2839 16.445 17.0331 17.2181 16.7385 18.4664C16.4439 19.7146 17.217 20.9654 18.4653 21.26C19.7135 21.5546 20.9643 20.7815 21.2589 19.5333Z"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_10101_1785">
+                                                            <rect width="38"
+                                                                height="38"
+                                                                fill="white" />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                                <span>Urban</span>
+                                                <input type="radio"
+                                                    id="City"
+                                                    name="driving"
+                                                    value="City"
+                                                    @change="doCalculation()">
+                                            </label>
+                                            <label class="card"
+                                                for="Combined">
+                                                <svg width="36"
+                                                    height="38"
+                                                    viewBox="0 0 36 38"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <g clip-path="url(#clip0_10105_1277)">
+                                                        <path d="M17.5063 0.302734H13.7129V37.6974H17.5063V0.302734Z"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M17.5059 13.5039H31.5677L35.1985 9.73293L31.5677 5.95996H17.5059"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M17.5078 18.2578H24.1353L27.7662 22.0227L24.1353 25.7977H17.5078"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M13.7145 16.3611H4.43164L0.800781 12.5881L4.43164 8.82324H13.7145"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M6.77441 37.6973H21.1373"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                        <path d="M23.5977 37.6973H25.667"
+                                                            stroke-width="1.5"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_10105_1277">
+                                                            <rect width="35"
+                                                                height="38"
+                                                                fill="white"
+                                                                transform="translate(0.5)" />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                                <span>Bit of both</span>
+                                                <input type="radio"
+                                                    id="Combined"
+                                                    name="driving"
+                                                    value="Combined"
+                                                    @change="doCalculation()"
+                                                    checked>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <a class="collapse-trigger"
+                                    data-bs-toggle="collapse"
+                                    href="#Weather"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="Weather">
+                                    <div class="collapse-trigger__label">
+                                        <span>What's the weather like?</span>
+                                        <div v-if="weatherSelected == 'Cold'"
+                                            class="selectedValue">
+                                            <svg data-name="Layer 2"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 229.54 234.59">
+                                                <path d="M114.83 5.05v224.49M19.5 58.05l190.67 118.48m-190.67 0L210.17 58.05M75.62 12.58l39.21 46.47m39.22-46.47-39.22 46.47M75.62 222.01l39.21-46.47m39.22 46.47-39.22-46.47m68.31-146.77-18.82 57.82m60.17 8.83-60.17-8.83m18.82 119.23L164.32 148m60.17-8.83L164.32 148M5.05 96.05l60.11-9.18M46.02 29.16l19.14 57.71M5.05 138.54l60.11 9.17m-19.14 57.72 19.14-57.72"
+                                                    style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:10.1px"
+                                                    data-name="frost" />
+                                            </svg>
+                                            <span>Cold</span>
+                                        </div>
+                                        <div v-else-if="weatherSelected == 'Mild'"
+                                            class="selectedValue">
+                                            <svg width="28"
+                                                data-name="Layer 2"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 269.35 147.79">
+                                                <path d="M188.79 75.73c.32-1.7.49-3.46.49-5.25 0-15.64-12.68-28.31-28.31-28.31-6.54 0-12.55 2.22-17.35 5.94-7.16-18.89-25.42-32.32-46.81-32.32-27.64 0-50.05 22.41-50.05 50.05v.15c-1.07-.09-2.16-.15-3.26-.15-21.24 0-38.45 17.22-38.45 38.45s17.22 38.45 38.45 38.45h144.28c18.51 0 33.52-15.01 33.52-33.52s-14.47-32.96-32.51-33.49m57.58 28.33v.19c10.19-1.85 17.93-10.76 17.93-21.49 0-12.06-9.78-21.84-21.84-21.84-1.38 0-2.74.13-4.05.38.34-2.34.52-4.73.52-7.17 0-27.11-21.97-49.08-49.08-49.08-13.37 0-25.48 5.35-34.33 14.01"
+                                                    style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:10.1px"
+                                                    data-name="‘ëîé_1" />
+                                            </svg>
+                                            <span>Mild</span>
+                                        </div>
+                                        <div v-else-if="weatherSelected == 'Warm'"
+                                            class="selectedValue">
+                                            <svg id="Layer_2"
+                                                data-name="Layer 2"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 228.17 225.03">
+                                                <defs>
+                                                    <style>
+                                                        .cls-1 {
+                                                            fill: none;
+                                                            stroke-linecap: round;
+                                                            stroke-linejoin: round;
+                                                            stroke-width: 10.1px
+                                                        }
+                                                    </style>
+                                                </defs>
+                                                <g id="sun"
+                                                    data-name="sun">
+                                                    <circle class="cls-1"
+                                                        cx="113.43"
+                                                        cy="115.23"
+                                                        r="50.21"
+                                                        transform="rotate(-13.28 113.44 115.247)" />
+                                                    <path class="cls-1"
+                                                        d="M114.23 5.05v23.39m70.97 2.37-15 17.95m52.92 47.34-23.02 4.14m10.24 70.27-20.32-11.59m-37.22 60.47-8.16-21.93M77.3 219.98l7.81-22.05M19 172l20.14-11.9M5.05 97.81l23.09 3.78m13.81-69.66 15.28 17.71" />
+                                                </g>
+                                            </svg>
+                                            <span>Warm</span>
+                                        </div>
+                                    </div>
+                                    <span class="collapse-trigger__arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 448 512">
+                                            <path d="M443.5 162.6l-7.1-7.1c-4.7-4.7-12.3-4.7-17 0L224 351 28.5 155.5c-4.7-4.7-12.3-4.7-17 0l-7.1 7.1c-4.7 4.7-4.7 12.3 0 17l211 211.1c4.7 4.7 12.3 4.7 17 0l211-211.1c4.8-4.7 4.8-12.3.1-17z" />
+                                        </svg>
+                                    </span>
+                                </a>
+                                <div class="collapse multi-collapse"
+                                    id="Weather">
+                                    <div class="p-3 mt-2 rounded-3 bg-light">
+                                        <div class="radio-lg">
+                                            <label class="card"
+                                                for="Cold">
+                                                <svg data-name="Layer 2"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    viewBox="0 0 229.54 234.59">
+                                                    <path d="M114.83 5.05v224.49M19.5 58.05l190.67 118.48m-190.67 0L210.17 58.05M75.62 12.58l39.21 46.47m39.22-46.47-39.22 46.47M75.62 222.01l39.21-46.47m39.22 46.47-39.22-46.47m68.31-146.77-18.82 57.82m60.17 8.83-60.17-8.83m18.82 119.23L164.32 148m60.17-8.83L164.32 148M5.05 96.05l60.11-9.18M46.02 29.16l19.14 57.71M5.05 138.54l60.11 9.17m-19.14 57.72 19.14-57.72"
+                                                        style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:10.1px"
+                                                        data-name="frost" />
+                                                </svg>
+                                                <span>Cold</span>
+                                                <input type="radio"
+                                                    id="Cold"
+                                                    name="weather"
+                                                    value="Cold"
+                                                    @change="doCalculation()">
+                                            </label>
+                                            <label class="card"
+                                                for="Mild">
+                                                <svg data-name="Layer 2"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    viewBox="0 0 269.35 147.79">
+                                                    <path d="M188.79 75.73c.32-1.7.49-3.46.49-5.25 0-15.64-12.68-28.31-28.31-28.31-6.54 0-12.55 2.22-17.35 5.94-7.16-18.89-25.42-32.32-46.81-32.32-27.64 0-50.05 22.41-50.05 50.05v.15c-1.07-.09-2.16-.15-3.26-.15-21.24 0-38.45 17.22-38.45 38.45s17.22 38.45 38.45 38.45h144.28c18.51 0 33.52-15.01 33.52-33.52s-14.47-32.96-32.51-33.49m57.58 28.33v.19c10.19-1.85 17.93-10.76 17.93-21.49 0-12.06-9.78-21.84-21.84-21.84-1.38 0-2.74.13-4.05.38.34-2.34.52-4.73.52-7.17 0-27.11-21.97-49.08-49.08-49.08-13.37 0-25.48 5.35-34.33 14.01"
+                                                        style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:10.1px"
+                                                        data-name="‘ëîé_1" />
+                                                </svg>
+                                                <span>Mild</span>
+                                                <input type="radio"
+                                                    id="Mild"
+                                                    name="weather"
+                                                    value="Mild"
+                                                    @change="doCalculation()"
+                                                    checked>
+                                            </label>
+                                            <label class="card"
+                                                for="Warm">
+                                                <svg id="Layer_2"
+                                                    data-name="Layer 2"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    viewBox="0 0 228.17 225.03">
+                                                    <defs>
+                                                        <style>
+                                                            .cls-1 {
+                                                                fill: none;
+                                                                stroke-linecap: round;
+                                                                stroke-linejoin: round;
+                                                                stroke-width: 10.1px
+                                                            }
+                                                        </style>
+                                                    </defs>
+                                                    <g id="sun"
+                                                        data-name="sun">
+                                                        <circle class="cls-1"
+                                                            cx="113.43"
+                                                            cy="115.23"
+                                                            r="50.21"
+                                                            transform="rotate(-13.28 113.44 115.247)" />
+                                                        <path class="cls-1"
+                                                            d="M114.23 5.05v23.39m70.97 2.37-15 17.95m52.92 47.34-23.02 4.14m10.24 70.27-20.32-11.59m-37.22 60.47-8.16-21.93M77.3 219.98l7.81-22.05M19 172l20.14-11.9M5.05 97.81l23.09 3.78m13.81-69.66 15.28 17.71" />
+                                                    </g>
+                                                </svg>
+                                                <span>Hot</span>
+                                                <input type="radio"
+                                                    id="Warm"
+                                                    name="weather"
+                                                    value="Warm"
+                                                    @change="doCalculation()">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="calculator_output">
+                    <div class="bg-light rounded-lg calculator_output-content">
+                        <div class="d-flex flex-column align-items-center justify-content-center text-center mx-auto mb-4"
+                            style="max-width: 450px;">
+                            <h3>Your Results</h3>
+                            <p class="small text-muted mb-0">These results will be based on a combination of the vehicle specs and the information provided in the EV calculator.</p>
+                        </div>
+                        <div class="electric-vehicle-results">
+                            <div class="card bg-white electric-vehicle-results__item flex-column journeyPrice">
+                                <div class="d-flex flex-row gap-3 align-items-center">
+                                    <div class="electric-vehicle-results__item-icon stroke">
+                                        <svg width="40"
+                                            height="43"
+                                            viewBox="0 0 40 43"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_10101_1963)">
+                                                <path d="M31.42 7.56899C32.1163 6.87613 32.1163 5.75278 31.42 5.05992C30.7237 4.36705 29.5948 4.36705 28.8985 5.05991C28.2022 5.75278 28.2022 6.87613 28.8985 7.56899C29.5948 8.26185 30.7237 8.26185 31.42 7.56899Z"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M35.1717 6.31348C35.1717 9.06728 30.1596 14.5379 30.1596 14.5379C30.1596 14.5379 25.1475 9.06728 25.1475 6.31348C25.1475 3.55969 27.3921 1.32617 30.1596 1.32617C32.927 1.32617 35.1717 3.55969 35.1717 6.31348Z"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M3.82812 39.9772C3.82812 39.9772 16.972 34.5872 7.13817 22.2071C-2.69351 9.82694 24.0953 11.5228 24.0953 11.5228"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M32.7238 41.6732C32.7238 41.6732 37.4384 32.6086 22.4896 25.7099C7.54082 18.8113 22.4896 16.5146 22.4896 16.5146"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M20.0811 40.6766C20.0811 40.6766 22.3891 38.8806 21.1837 35.9854"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M18.7768 31.1921C18.7768 31.1921 16.9719 30.4933 16.4688 29.0957"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M11.0516 19.3118C11.0516 19.3118 10.5506 17.3155 13.0577 16.5166"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                                <path d="M13.9616 25.7098C13.9616 25.7098 12.8918 24.6671 12.4893 23.7354"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_10101_1963">
+                                                    <rect width="32"
+                                                        height="41"
+                                                        fill="white"
+                                                        transform="translate(3.5 1)" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                    <div class="electric-vehicle-results__item-label">
+                                        <div class="bsktooltip">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 512 512">
+                                                <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                            </svg>
+                                            <span class="bsktooltiptext">
+                                                Estimated cost of your trip, based on distance, driving conditions, and temperature
+                                            </span>
+                                        </div>
+                                        Cost of journey
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column flex-fill w-100"
+                                    style="max-width: 650px;">
+                                    <div class="d-flex flex-column flex-sm-row gap-3 align-items-center align-items-sm-start justify-content-between">
+                                        <div class="d-flex flex-column justify-content-between align-items-center gap-1">
+                                            <span class="small fw-bold">This vehicle</span>
+                                            <span class="fs-4 fw-bold text-energy">£<span class="journeyPrice">{{journeyCostPrice}}</span></span>
+                                        </div>
+                                        <div class="d-flex flex-column justify-content-between align-items-center gap-1 text-muted">
+                                            <span class="small">Your current vehicle</span>
+                                            <span class="small fw-bold">{{compareVehicle ? "£" + currentTotalCostPrice : "-"}}</span>
+                                        </div>
+                                        <div class="d-flex flex-column justify-content-between align-items-center gap-1 text-energy">
+                                            <span class="small">You saved</span>
+                                            <span class="small"
+                                                v-if="currentTotalCostPrice - journeyCostPrice > 0">{{compareVehicle ? "£" + (currentTotalCostPrice - journeyCostPrice) : '-'}}</span>
+                                        </div>
+                                    </div>
+                                    <button type="button"
+                                        class="btn btn-link btn-sm mt-3 p-0 text-energy fw-bold text-decoration-underline"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#currentVehicleModal">
+                                        {{compareVehicle ? 'Edit comparison' : 'Compare with current vehicle'}}
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-if="chargerTypesJson != '~'"
+                                class="card bg-white electric-vehicle-results__item">
+                                <div class="electric-vehicle-results__item-icon">
+                                    <svg width="19"
+                                        height="35"
+                                        viewBox="0 0 19 35"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_10101_1373)">
+                                            <path d="M6.20945 27.9437C6.13418 27.9437 6.05703 27.9287 5.98552 27.8967C5.7409 27.7913 5.60353 27.5298 5.65622 27.2682L6.93203 20.8873H4.79816C4.58929 20.8873 4.39923 20.7725 4.2995 20.59C4.19977 20.4074 4.21294 20.1835 4.32773 20.0104L9.97289 11.5427C10.1103 11.3357 10.368 11.2435 10.607 11.315C10.846 11.3865 11.0078 11.6066 11.0078 11.855V16.9357H13.2659C13.4767 16.9357 13.6705 17.0542 13.7683 17.2424C13.8643 17.4306 13.8492 17.6564 13.725 17.8295L6.66859 27.7085C6.55945 27.8609 6.38633 27.9456 6.20945 27.9456V27.9437ZM5.8538 19.7583H7.62074C7.79009 19.7583 7.95004 19.8335 8.0573 19.9652C8.16455 20.0951 8.20783 20.2682 8.17396 20.4338L7.27826 24.9104L12.1689 18.0647H10.4433C10.131 18.0647 9.8788 17.8126 9.8788 17.5002V13.7198L5.8538 19.7583Z" />
+                                            <path d="M14.4008 34.9995H3.66371C1.64274 34.9995 0 33.3549 0 31.3358V7.89711C0 5.87614 1.64462 4.2334 3.66371 4.2334H14.3989C16.4199 4.2334 18.0626 5.87802 18.0626 7.89711C18.0626 8.20947 17.8105 8.46162 17.4981 8.46162C17.1858 8.46162 16.9336 8.20947 16.9336 7.89711C16.9336 6.49899 15.797 5.36243 14.3989 5.36243H3.66371C2.26559 5.36243 1.12903 6.49899 1.12903 7.89711V31.3339C1.12903 32.7321 2.26559 33.8686 3.66371 33.8686H14.3989C15.797 33.8686 16.9336 32.7321 16.9336 31.3339V13.2638C16.9336 12.9514 17.1858 12.6993 17.4981 12.6993C17.8105 12.6993 18.0626 12.9514 18.0626 13.2638V31.3339C18.0626 33.3549 16.418 34.9976 14.3989 34.9976L14.4008 34.9995Z" />
+                                            <path d="M13.2657 5.3629H4.79791C4.48555 5.3629 4.2334 5.11075 4.2334 4.79839V1.59194C4.2334 0.713172 4.94845 0 5.82533 0H12.2364C13.1151 0 13.8283 0.715054 13.8283 1.59194V4.79839C13.8283 5.11075 13.5761 5.3629 13.2638 5.3629H13.2657ZM5.36243 4.23387H12.7011V1.59194C12.7011 1.33602 12.4923 1.12903 12.2382 1.12903H5.82533C5.56942 1.12903 5.36243 1.3379 5.36243 1.59194V4.23387Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_10101_1373">
+                                                <rect width="18.0645"
+                                                    height="35"
+                                                    fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="electric-vehicle-results__item-label">
+                                        <div class="bsktooltip">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 512 512">
+                                                <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                            </svg>
+                                            <span class="bsktooltiptext">
+                                                Fastest possible charging time for this car
+                                            </span>
+                                        </div>
+                                        <span>Charging time</span>
+                                    </div>
+                                    <div class="electric-vehicle-results__item-value">{{lowestChargeTime}} minutes</div>
+                                </div>
+                                <button type="button"
+                                    class="btn btn-link charger-toggle"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#chargersModal">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 512 512">
+                                        <path d="M384 240v32c0 6.6-5.4 12-12 12h-88v88c0 6.6-5.4 12-12 12h-32c-6.6 0-12-5.4-12-12v-88h-88c-6.6 0-12-5.4-12-12v-32c0-6.6 5.4-12 12-12h88v-88c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v88h88c6.6 0 12 5.4 12 12zm120 16c0 137-111 248-248 248S8 393 8 256 119 8 256 8s248 111 248 248zm-48 0c0-110.5-89.5-200-200-200S56 145.5 56 256s89.5 200 200 200 200-89.5 200-200z" />
+                                    </svg>
+                                    <span class="visually-hidden">Open charger information</span>
+                                </button>
+                            </div>
+                            <div class="card bg-white electric-vehicle-results__item ">
+                                <div class="electric-vehicle-results__item-icon">
+                                    <svg width="40"
+                                        height="43"
+                                        viewBox="0 0 40 43"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_10101_2051)">
+                                            <path d="M24.6282 41.9999C24.5379 41.9999 24.4453 41.9818 24.3595 41.9434C24.066 41.817 23.9011 41.5031 23.9644 41.1892L26.6515 27.7538H21.7785C21.5279 27.7538 21.2998 27.616 21.1802 27.397C21.0627 27.1757 21.0763 26.9092 21.214 26.7015L32.6105 9.60569C32.7753 9.3573 33.0847 9.24666 33.3715 9.33246C33.6582 9.41827 33.8524 9.68246 33.8524 9.98053V20.6996H38.8744C39.1273 20.6996 39.3598 20.8418 39.4773 21.0676C39.5924 21.2934 39.5744 21.5644 39.4253 21.7721L25.1792 41.7154C25.0482 41.8983 24.8405 41.9999 24.6282 41.9999ZM23.0453 26.3989H27.4779C27.6811 26.3989 27.8731 26.4892 28.0018 26.6473C28.1305 26.8031 28.1824 27.0109 28.1418 27.2096L25.9108 38.3599L37.5579 22.0544H33.175C32.8002 22.0544 32.4976 21.7518 32.4976 21.377V12.2183L23.0431 26.3989H23.0453Z" />
+                                            <path d="M32.9966 33.6742C32.6986 33.6742 32.4253 33.4755 32.3441 33.1752L31.6757 30.7207C31.5763 30.3594 31.7908 29.9868 32.1521 29.8897C32.5111 29.7926 32.886 30.0049 32.9831 30.3662L33.6515 32.8207C33.7508 33.182 33.5363 33.5546 33.175 33.6517C33.1163 33.6675 33.0553 33.6765 32.9966 33.6765V33.6742Z" />
+                                            <path d="M28.594 17.532C28.296 17.532 28.0227 17.3333 27.9414 17.033L23.5292 0.85624C23.4298 0.49495 23.6443 0.122369 24.0056 0.0252727C24.3647 -0.0740821 24.7395 0.140434 24.8366 0.501724L29.2466 16.6785C29.346 17.0398 29.1314 17.4124 28.7701 17.5095C28.7114 17.5253 28.6505 17.5343 28.5918 17.5343L28.594 17.532Z" />
+                                            <path d="M0.677043 33.6741C0.618333 33.6741 0.557366 33.6674 0.498656 33.6493C0.137366 33.5499 -0.0748925 33.1796 0.0244624 32.8183L8.83769 0.498656C8.93704 0.137366 9.30962 -0.0748925 9.66866 0.0244624C10.0299 0.123817 10.2422 0.496398 10.1451 0.85543L1.33188 33.1751C1.25059 33.4754 0.977366 33.6741 0.679301 33.6741H0.677043Z" />
+                                            <path d="M16.8386 30.7372C16.4637 30.7372 16.1611 30.4346 16.1611 30.0597V24.1843C16.1611 23.8094 16.4637 23.5068 16.8386 23.5068C17.2134 23.5068 17.516 23.8094 17.516 24.1843V30.0597C17.516 30.4346 17.2134 30.7372 16.8386 30.7372Z" />
+                                            <path d="M16.8386 18.9833C16.4637 18.9833 16.1611 18.6807 16.1611 18.3058V12.4303C16.1611 12.0555 16.4637 11.7529 16.8386 11.7529C17.2134 11.7529 17.516 12.0555 17.516 12.4303V18.3058C17.516 18.6807 17.2134 18.9833 16.8386 18.9833Z" />
+                                            <path d="M16.8386 7.23032C16.4637 7.23032 16.1611 6.92774 16.1611 6.5529V0.677419C16.1611 0.302581 16.4637 0 16.8386 0C17.2134 0 17.516 0.302581 17.516 0.677419V6.5529C17.516 6.92774 17.2134 7.23032 16.8386 7.23032Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_10101_2051">
+                                                <rect width="39.5523"
+                                                    height="42"
+                                                    fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="electric-vehicle-results__item-label">
+                                        <div class="bsktooltip">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 512 512">
+                                                <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                            </svg>
+                                            <span class="bsktooltiptext">
+                                                Estimated cost per mile, based on your tariff, driving conditions, and temperature
+                                            </span>
+                                        </div>
+                                        <span>Cost per mile</span>
+                                    </div>
+                                    <div class="electric-vehicle-results__item-value">{{PencePerMileValue}}p</div>
+                                </div>
+                            </div>
+                            <div class="card bg-white electric-vehicle-results__item">
+                                <div class="electric-vehicle-results__item-icon stroke">
+                                    <svg width="40"
+                                        height="43"
+                                        viewBox="0 0 40 43"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_10101_1963)">
+                                            <path d="M31.42 7.56899C32.1163 6.87613 32.1163 5.75278 31.42 5.05992C30.7237 4.36705 29.5948 4.36705 28.8985 5.05991C28.2022 5.75278 28.2022 6.87613 28.8985 7.56899C29.5948 8.26185 30.7237 8.26185 31.42 7.56899Z"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M35.1717 6.31348C35.1717 9.06728 30.1596 14.5379 30.1596 14.5379C30.1596 14.5379 25.1475 9.06728 25.1475 6.31348C25.1475 3.55969 27.3921 1.32617 30.1596 1.32617C32.927 1.32617 35.1717 3.55969 35.1717 6.31348Z"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M3.82812 39.9772C3.82812 39.9772 16.972 34.5872 7.13817 22.2071C-2.69351 9.82694 24.0953 11.5228 24.0953 11.5228"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M32.7238 41.6732C32.7238 41.6732 37.4384 32.6086 22.4896 25.7099C7.54082 18.8113 22.4896 16.5146 22.4896 16.5146"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M20.0811 40.6766C20.0811 40.6766 22.3891 38.8806 21.1837 35.9854"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M18.7768 31.1921C18.7768 31.1921 16.9719 30.4933 16.4688 29.0957"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M11.0516 19.3118C11.0516 19.3118 10.5506 17.3155 13.0577 16.5166"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M13.9616 25.7098C13.9616 25.7098 12.8918 24.6671 12.4893 23.7354"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_10101_1963">
+                                                <rect width="32"
+                                                    height="41"
+                                                    fill="white"
+                                                    transform="translate(3.5 1)" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="electric-vehicle-results__item-label">
+                                        <div class="bsktooltip">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 512 512">
+                                                <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                            </svg>
+                                            <span class="bsktooltiptext">
+                                                Expected real-world driving range, adjusted for conditions
+                                            </span>
+                                        </div>
+                                        <span>Real vehicle range</span>
+                                    </div>
+                                    <div class="electric-vehicle-results__item-value">{{RealElectricRangeValue}} miles</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade"
+                id="chargersModal"
+                tabindex="-1"
+                aria-labelledby="chargersModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-body p-3 p-md-5">
+                            <button type="button"
+                                class="btn p-0 ms-auto d-block"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                                <svg width="18"
+                                    class="opacity-75"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 320 512">
+                                    <path d="M207.6 256l107.72-107.72c6.23-6.23 6.23-16.34 0-22.58l-25.03-25.03c-6.23-6.23-16.34-6.23-22.58 0L160 208.4 52.28 100.68c-6.23-6.23-16.34-6.23-22.58 0L4.68 125.7c-6.23 6.23-6.23 16.34 0 22.58L112.4 256 4.68 363.72c-6.23 6.23-6.23 16.34 0 22.58l25.03 25.03c6.23 6.23 16.34 6.23 22.58 0L160 303.6l107.72 107.72c6.23 6.23 16.34 6.23 22.58 0l25.03-25.03c6.23-6.23 6.23-16.34 0-22.58L207.6 256z" />
+                                </svg>
+                            </button>
+                            <h4 class="mb-4">Chargers</h4>
+                            <div class="card">
+                                <div class="table-responsive"
+                                    style="padding: 1px;">
+                                    <table class="table table-borderless mb-0">
+                                        <thead>
+                                            <th>Charger type</th>
+                                            <th>Power</th>
+                                            <th>Charge time</th>
+                                            <th>End battery percentage</th>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="4"
+                                                    class="py-1">
+                                                    <hr class="bg-dark bg-opacity-50 my-0" />
+                                                </td>
+                                            </tr>
+                                            <tr v-for="charger in chargerTypesJson"
+                                                :key="charger.Type"
+                                                :class="{'outline-electric rounded': charger.Highlight}">
+                                                <td :class="{'bg-success bg-opacity-25 rounded-start': charger.Highlight}">
+                                                    {{charger.ChargerType}}
+                                                </td>
+                                                <td :class="{'bg-success bg-opacity-25': charger.Highlight}">
+                                                    {{charger.ChargerDescription}}
+                                                </td>
+                                                <td :class="{'bg-success bg-opacity-25 rounded-end': charger.Highlight}">
+                                                    {{charger.DurationMinutes}} minutes
+                                                </td>
+                                                <td :class="{'bg-success bg-opacity-25 rounded-end': charger.Highlight}">
+                                                    {{charger.EndBatteryPercentage}}%
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade"
+                id="currentVehicleModal"
+                tabindex="-1"
+                aria-labelledby="currentVehicleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-body p-3 p-md-5">
+                            <button type="button"
+                                class="btn p-0 ms-auto d-block"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                                <svg width="18"
+                                    class="opacity-75"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 320 512">
+                                    <path d="M207.6 256l107.72-107.72c6.23-6.23 6.23-16.34 0-22.58l-25.03-25.03c-6.23-6.23-16.34-6.23-22.58 0L160 208.4 52.28 100.68c-6.23-6.23-16.34-6.23-22.58 0L4.68 125.7c-6.23 6.23-6.23 16.34 0 22.58L112.4 256 4.68 363.72c-6.23 6.23-6.23 16.34 0 22.58l25.03 25.03c6.23 6.23 16.34 6.23 22.58 0L160 303.6l107.72 107.72c6.23 6.23 16.34 6.23 22.58 0l25.03-25.03c6.23-6.23 6.23-16.34 0-22.58L207.6 256z" />
+                                </svg>
+                            </button>
+                            <h4 class="mb-4">Compare to your current vehicle</h4>
+                            <div class="d-flex flex-column gap-4">
+                                <div class="form-group rangeField">
+                                    <div class="range-control">
+                                        <label for="currentVehicleMPGSlider">What is your current vehicle's MPG (Optional)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="number"
+                                                id="currentVehicleMPG"
+                                                class="form-control inputField"
+                                                min="1"
+                                                max="100"
+                                                :value="currentMPG"
+                                                @change="currentVehicleCalculation()"
+                                                aria-describedby="currentVehicleMPG">
+                                            <span class="input-group-text"
+                                                id="currentVehicleMPG">MPG</span>
+                                        </div>
+                                    </div>
+                                    <div class="range-wrap">
+                                        <output class="bubble"
+                                            data-suffix=" miles"></output>
+                                        <input id="currentVehicleMPGSlider"
+                                            class="range w-100"
+                                            type="range"
+                                            min="1"
+                                            max="100"
+                                            :value="currentMPG"
+                                            step="1"
+                                            @change="currentVehicleCalculation()">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-title mb-3">
+                                        <span>Is your current main fuel type petrol or diesel?</span>
+                                        <div class="bsktooltip">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 512 512">
+                                                <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM208 352c-8.8 0-16 7.2-16 16s7.2 16 16 16l96 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-112c0-8.8-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0 0 96-32 0zm48-168a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                                            </svg>
+                                            <span class="bsktooltiptext">
+                                                We’ll use an average petrol/diesel cost (you can change this if needed)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="radio-lg"
+                                        style="max-width: 430px;">
+                                        <label class="card"
+                                            for="CurrentFuelPetrol">
+                                            <svg width="52"
+                                                height="53"
+                                                viewBox="0 0 52 53"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_10127_1236)">
+                                                    <path d="M6.10769 45.9971C5.25715 45.9971 4.56641 45.3157 4.56641 44.4768V2.12769C4.56641 1.28875 5.25715 0.607422 6.10769 0.607422H31.2567C32.1072 0.607422 32.798 1.28875 32.798 2.12769V44.4773C32.798 45.3162 32.1072 45.9975 31.2567 45.9975"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M27.5648 3.80762H9.56113C8.8327 3.80762 8.24219 4.39008 8.24219 5.10858V15.3015C8.24219 16.02 8.8327 16.6025 9.56113 16.6025H27.5648C28.2933 16.6025 28.8838 16.02 28.8838 15.3015V5.10858C28.8838 4.39008 28.2933 3.80762 27.5648 3.80762Z"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M36.7477 45.9971H0.615234V52.3934H36.7477V45.9971Z"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M18.6824 39.6011C16.0555 39.6011 14.1946 37.4292 15.0168 35.3168L18.6824 25.8926L22.348 35.3168C23.1684 37.427 21.3098 39.6011 18.6824 39.6011Z"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M32.7979 25.9561H35.5307V36.0594H32.7979"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M35.5303 28.6221H37.7947V33.3936H35.5303"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.7949 31.0069C40.7958 31.0497 43.2154 33.4643 43.2154 36.4346C43.2154 39.4049 43.6729 38.5533 44.4116 39.2838C45.1498 40.0119 46.1711 40.4636 47.3001 40.4636C48.4291 40.4636 49.4481 40.0124 50.1886 39.2838C50.9291 38.5556 51.3848 37.5482 51.3848 36.4346V8.63476C51.3848 7.93632 51.1665 7.25725 50.7607 6.68444L49.3856 4.75123L46.4409 0.607422"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M51.3844 10.8122C49.5084 10.8122 47.9863 9.31081 47.9863 7.46045C47.9863 5.6101 48.5369 5.35883 49.3852 4.75"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_10127_1236">
+                                                        <rect width="52"
+                                                            height="53"
+                                                            fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                            <span>Petrol</span>
+                                            <input type="radio"
+                                                id="CurrentFuelPetrol"
+                                                name="currentFuel"
+                                                value="Petrol"
+                                                @change="currentVehicleCalculation()"
+                                                @click="fuelTypeActive = 'Petrol'"
+                                                checked>
+                                        </label>
+                                        <label class="card"
+                                            for="CurrentFuelDiesel">
+                                            <svg width="52"
+                                                height="53"
+                                                viewBox="0 0 52 53"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_10127_1236)">
+                                                    <path d="M6.10769 45.9971C5.25715 45.9971 4.56641 45.3157 4.56641 44.4768V2.12769C4.56641 1.28875 5.25715 0.607422 6.10769 0.607422H31.2567C32.1072 0.607422 32.798 1.28875 32.798 2.12769V44.4773C32.798 45.3162 32.1072 45.9975 31.2567 45.9975"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M27.5648 3.80762H9.56113C8.8327 3.80762 8.24219 4.39008 8.24219 5.10858V15.3015C8.24219 16.02 8.8327 16.6025 9.56113 16.6025H27.5648C28.2933 16.6025 28.8838 16.02 28.8838 15.3015V5.10858C28.8838 4.39008 28.2933 3.80762 27.5648 3.80762Z"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M36.7477 45.9971H0.615234V52.3934H36.7477V45.9971Z"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M18.6824 39.6011C16.0555 39.6011 14.1946 37.4292 15.0168 35.3168L18.6824 25.8926L22.348 35.3168C23.1684 37.427 21.3098 39.6011 18.6824 39.6011Z"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M32.7979 25.9561H35.5307V36.0594H32.7979"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M35.5303 28.6221H37.7947V33.3936H35.5303"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M37.7949 31.0069C40.7958 31.0497 43.2154 33.4643 43.2154 36.4346C43.2154 39.4049 43.6729 38.5533 44.4116 39.2838C45.1498 40.0119 46.1711 40.4636 47.3001 40.4636C48.4291 40.4636 49.4481 40.0124 50.1886 39.2838C50.9291 38.5556 51.3848 37.5482 51.3848 36.4346V8.63476C51.3848 7.93632 51.1665 7.25725 50.7607 6.68444L49.3856 4.75123L46.4409 0.607422"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M51.3844 10.8122C49.5084 10.8122 47.9863 9.31081 47.9863 7.46045C47.9863 5.6101 48.5369 5.35883 49.3852 4.75"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_10127_1236">
+                                                        <rect width="52"
+                                                            height="53"
+                                                            fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                            <span>Diesel</span>
+                                            <input type="radio"
+                                                id="CurrentFuelDiesel"
+                                                name="currentFuel"
+                                                value="Diesel"
+                                                @change="currentVehicleCalculation()"
+                                                @click="fuelTypeActive = 'Diesel'">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group rangeField"
+                                    v-show="fuelTypeActive === 'Petrol'">
+                                    <div class="range-control">
+                                        <label for="currentVehiclePetrolSlider">Fuel Price (Petrol)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="number"
+                                                id="currentVehiclePetrol"
+                                                class="form-control inputField"
+                                                min="1"
+                                                max="300"
+                                                :value="fuelCostPetrol"
+                                                @change="currentVehicleCalculation()"
+                                                aria-describedby="currentVehiclePetrol">
+                                            <span class="input-group-text"
+                                                id="currentVehiclePetrol">Pence Per Litre</span>
+                                        </div>
+                                    </div>
+                                    <div class="range-wrap">
+                                        <output class="bubble"
+                                            data-suffix="p"></output>
+                                        <input id="currentVehiclePetrolSlider"
+                                            class="range w-100"
+                                            type="range"
+                                            min="1"
+                                            max="300"
+                                            :value="fuelCostPetrol.toFixed(2)"
+                                            step="1"
+                                            @change="currentVehicleCalculation()">
+                                    </div>
+                                </div>
+                                <div class="form-group rangeField"
+                                    v-show="fuelTypeActive === 'Diesel'">
+                                    <div class="range-control">
+                                        <label for="currentVehicleDieselSlider">Fuel Price (Diesel)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="number"
+                                                id="currentVehicleDiesel"
+                                                class="form-control inputField"
+                                                min="1"
+                                                max="300"
+                                                :value="fuelCostDiesel"
+                                                @change="currentVehicleCalculation()"
+                                                aria-describedby="currentVehicleDiesel">
+                                            <span class="input-group-text"
+                                                id="currentVehicleDiesel">Pence Per Litre</span>
+                                        </div>
+                                    </div>
+                                    <div class="range-wrap">
+                                        <output class="bubble"
+                                            data-suffix="p"></output>
+                                        <input id="currentVehicleDieselSlider"
+                                            class="range w-100"
+                                            type="range"
+                                            min="1"
+                                            max="300"
+                                            :value="fuelCostDiesel.toFixed(2)"
+                                            step="1"
+                                            @change="currentVehicleCalculation()">
+                                    </div>
+                                </div>
+                                <button type="button"
+                                    style="max-width: 200px;"
+                                    class="btn btn-primary"
+                                    data-bs-dismiss="modal"
+                                    @click="compareVehicle = true">
+                                    {{compareVehicle ? 'Update' : 'Save & compare'}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

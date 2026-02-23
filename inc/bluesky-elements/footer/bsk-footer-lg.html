@@ -1,0 +1,65 @@
+<template bsk-element="bsk-footer-lg">
+    <style>
+        bsk-footer-lg article P {
+            max-width: 64ch;
+        }
+
+        bsk-footer-lg .w-100:has([slot="footer-right"]) {
+            overflow-x: hidden;
+        }
+
+        bsk-footer-lg [slot="footer-right"] {
+            display: block;
+            position: relative;
+            z-index: 2;
+            padding: 0 var(--bsk-spacer-5);
+        }
+
+        bsk-footer-lg div[class*="col"]:has([slot="footer-right"]):after {
+            position: absolute;
+            top: -50vh;
+            left: 0rem;
+            width: 100vw;
+            height: 200vh;
+            content: "";
+            background-color: var(--bs-light);
+            z-index: 0;
+        }
+
+        @media only screen and (max-width: 991px) {
+            bsk-footer-lg div[class*="col"]:has([slot="footer-right"]) {
+                overflow: hidden;
+            }
+        }
+    </style>
+    <footer class="bg-dark">
+        <div class="w-100 bg-dark overflow-hidden">
+            <div class="container-xxl">
+                <div class="row my-lg-5">
+                    <div class="col-12 col-lg-5 order-lg-1 z-index-1 position-relative"
+                        :class="is == 'footer-form' ? 'bg-white py-4' : 'bg-light py-5'">
+                        <slot v-if="is == 'footer-form'"
+                            name="footer-form"></slot>
+                        <slot v-else
+                            name="footer-right"></slot>
+                    </div>
+                    <div class="col-12 col-lg-7 pt-lg-4 py-5">
+                        <div class="footer-lg__title-section px-3 pe-lg-4">
+                            <div class="w-100 d-flex justify-content-between align-items-center">
+                                <img src="https://bluesky.sirv.com/Websites/cog_boilerplate/images/logo-white-text.png"
+                                    width="187"
+                                    height="40"
+                                    alt="logo with white text" />
+                                <slot name="socials"></slot>
+                            </div>
+                            <hr class="footer-lg__title-hr bg-white" />
+                        </div>
+                        <!-- disclosure group : START  -->
+                        <slot name="disclosure-group"></slot>
+                        <!-- disclosure group : END  -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</template>
