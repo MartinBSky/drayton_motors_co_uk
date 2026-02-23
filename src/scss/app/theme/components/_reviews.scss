@@ -1,0 +1,20 @@
+.testimonial {
+    height: auto;
+    display: block !important;
+
+    img {
+        object-fit: cover;
+    }
+
+    .clamp {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+
+    .fa-star path {
+        fill : $yellow-300;
+    }
+}
