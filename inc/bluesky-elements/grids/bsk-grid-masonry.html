@@ -1,0 +1,70 @@
+<template bsk-element="bsk-grid-masonry">
+    <style>
+        bsk-grid-masonry [slot="grid"]:not(.slick-initialized) {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        bsk-grid-masonry [slot="grid"]>* {
+            grid-column: 1 / span 12;
+        }
+
+        bsk-grid-masonry .slick-slider .slick-dots {
+            margin: var(--bsk-spacer-2) auto var(--bsk-spacer-2);
+        }
+
+        @media only screen and (min-width: 576px) and (max-width: 991px) {
+            bsk-grid-masonry:not([is="alt-one"]) [slot="grid"]:not(.slick-initialized)> :is(:nth-child(1), :nth-child(2)) {
+                grid-column: span 6;
+            }
+
+            bsk-grid-masonry:not([is="alt-one"]) [slot="grid"]:not(.slick-initialized)> :not(:nth-child(1), :nth-child(2)) {
+                grid-column: span 4;
+            }
+        }
+
+        @media only screen and (min-width: 992px) {
+            bsk-grid-masonry:not([is="alt-one"]) [slot="grid"]> :is(:nth-child(1), :nth-child(2)) {
+                grid-column: span 6;
+            }
+
+            bsk-grid-masonry:not([is="alt-one"]) [slot="grid"]> :not(:nth-child(1), :nth-child(2)) {
+                grid-column: span 4;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-grid-masonry:not([is="alt-one"])>[slot="grid"] {
+                gap: 1.5rem;
+            }
+        }
+
+        @media only screen and (min-width: 768px) {
+            bsk-grid-masonry[is="alt-one"] img {
+                object-fit: cover;
+            }
+
+            bsk-grid-masonry[is="alt-one"] [slot="grid"] {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            bsk-grid-masonry[is="alt-one"] [slot="grid"]>a {
+                grid-column: span 1;
+            }
+
+            bsk-grid-masonry[is="alt-one"] [slot="grid"]> :nth-child(1) {
+                grid-row: span 2;
+            }
+
+            bsk-grid-masonry[is="alt-one"] [slot="grid"]> :nth-child(2) {
+                grid-column: span 2;
+            }
+        }
+    </style>
+    <div @vue:mounted="init($el)">
+        <slot name="grid"></slot>
+    </div>
+</template>

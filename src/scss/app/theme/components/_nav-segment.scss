@@ -1,0 +1,25 @@
+.nav-segment {
+  position: relative;
+  background-color: #f8fafd;
+  padding: var(--bsk-spacer-1) var(--bsk-spacer-1);
+  border-radius: .3125rem;
+
+  &:not(.nav-fill) {
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+  }
+
+  .nav-link {
+    color: #677788;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    padding: var(--bsk-spacer-2) var(--bsk-spacer-3);
+    border-radius: .3125rem;
+
+    &.active {
+      color: $dark;
+      background-color: $white;
+      box-shadow: $box-shadow-sm;
+    }
+  }
+}

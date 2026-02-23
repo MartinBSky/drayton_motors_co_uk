@@ -1,0 +1,44 @@
+// Addresses issue with setting full width background colours in cms
+
+.container-wrapper-sm, .container-wrapper-md, .container-wrapper-lg, .container-wrapper-fluid {
+
+    &:is(.bg-white, .bg-light, .bg-dark, .bg-info, .bg-warning, .bg-danger, .bg-success, .bg-secondary, .bg-primary) {
+      clip-path: inset(-0.1vmax -100vmax);
+    }
+
+    &.bg-white {
+      box-shadow: 0 0 0 100vmax $white;
+    }
+
+    &.bg-light {
+      box-shadow: 0 0 0 100vmax $light;
+    }
+
+    &.bg-dark {
+      box-shadow: 0 0 0 100vmax $dark;
+    }
+
+    &.bg-info {
+      box-shadow: 0 0 0 100vmax $info;
+    }
+
+    &.bg-warning {
+      box-shadow: 0 0 0 100vmax $warning;
+    }
+
+    &.bg-danger {
+      box-shadow: 0 0 0 100vmax $danger;
+    }
+
+    &.bg-success {
+      box-shadow: 0 0 0 100vmax $success;
+    }
+
+    &.bg-secondary {
+      box-shadow: 0 0 0 100vmax $secondary;
+    }
+
+    &.bg-primary {
+      box-shadow: 0 0 0 100vmax $primary;
+    }
+  }
