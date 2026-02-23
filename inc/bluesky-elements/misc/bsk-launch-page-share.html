@@ -1,0 +1,12 @@
+<template bsk-element="bsk-launch-page-share">
+    <a :class="is =='buttons' ? 'btn btn-primary' : 'p-0 text-decoration-none text-black'"
+        href="#"
+        data-fancybox
+        data-src="#share"
+        :style="{unsetStylesWhenIconsOnly}"
+        @vue:mounted="init($el)">
+        <i class="fa-regular fa-share-nodes p-0 me-0 me-lg-1"></i>
+        <span v-if="btnText"
+            class="d-none d-lg-inline-block">{{btnText}}</span>
+    </a>
+</template>

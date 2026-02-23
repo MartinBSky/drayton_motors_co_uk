@@ -1,0 +1,9 @@
+User-Agent: *
+Disallow: /
+
+User-agent: Screaming Frog SEO Spider
+allow: /
+Disallow: /*?
+
+User-agent: MJ12bot
+Disallow: /
