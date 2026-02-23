@@ -1,0 +1,15 @@
+<template bsk-element="bsk-gallery-actions">
+    <style>
+        bsk-gallery-actions .btn {
+            flex: 1;
+        }
+    </style>
+
+    <div
+        @vue:mounted="init($el)"
+        class="gallery-actions flex-c mb-4 mb-lg-0 w-100"
+        :class="is == 'buttons' ? 'gap-4 gap-lg-0 gap-xl-4 mt-3' : 'justify-content-start gap-3 mt-1'">
+        <slot name="actions"></slot>
+    </div>
+
+</template>

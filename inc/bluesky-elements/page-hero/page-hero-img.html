@@ -1,0 +1,110 @@
+<template bsk-element="bsk-page-hero-img">
+    <style v-if="is == 'lg'">
+        bsk-page-hero-img .main-image {
+            height: calc(var(--hero-height) / 2);
+        }
+
+        @media only screen and (min-width: 768px) {
+            bsk-page-hero-img .main-image {
+                height: var(--hero-height);
+            }
+        }
+
+        bsk-page-hero-img .main-image img {
+            -o-object-fit: cover;
+            object-fit: cover;
+            opacity: var(--hero-img-opacity, 0.6);
+            transform: scale(2);
+            animation: zoomOutIn .6s cubic-bezier(.54, .46, .54, .94) 0s forwards;
+
+        }
+
+        bsk-page-hero-img .main-image__text {
+            text-shadow: 0 0 .625rem rgba(0, 0, 0, .5);
+            z-index: 2;
+            transform: translateY(150%);
+        }
+
+        bsk-page-hero-img .loaded .main-image__text {
+            animation: slideIn .4s cubic-bezier(.54, .46, .54, .94) 0.4s forwards;
+        }
+
+        @keyframes zoomOutIn {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <style v-else>
+        .image-bg {
+            background-position: 50%;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .image-bg.loaded {
+            background-image: var(--hero-image);
+        }
+
+        .image-bg:before {
+            background: #000;
+            content: "";
+            height: 100%;
+            left: 0;
+            opacity: 0.5;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 0;
+        }
+
+        .image-bg>* {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+
+
+    <div @vue:mounted="init($el)" v-cloak>
+
+        <!-- lg image version : START -->
+        <div v-if="is == 'lg'" class="main-image position-relative overflow-hidden w-100 bg-dark"
+            :class="{'loaded': loaded}" :style="`--hero-height: ${heroHeight}; --hero-img-opacity: ${opacity}`">
+            <picture>
+                <source v-if="imgSrcMob" :srcset="`${imgSrcMob}?imgeng=/w_400/h_300/m_cropbox/`" media="(max-width: 767px)"
+                  width="400">
+                  <img :src="`${imgSrc}?width=1500&amp;height=500&amp;scale=both&amp;mode=crop`" :alt="title"
+                  class="w-100 h-100 position-absolute">
+              </picture>
+            <div
+                class="main-image__text text-white text-center d-flex flex-column justify-content-center align-items-center position-absolute w-100 h-100 start-0 top-0 text-uppercase">
+                <div class="text-uppercase fw-semi display-4" style="letter-spacing: .125rem;">{{title}}</div>
+                <p class="m-0 mx-auto px-3" style="max-width: 75rem;">{{bodyText}}</p>
+            </div>
+        </div>
+        <!-- lg image version : END -->
+
+        <!-- default image version : START -->
+        <div v-else class="image-bg position-relative text-white py-5" :class="{'loaded': loaded}"
+            :style="`--hero-image: url(${imgSrc});`">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 my-5 text-center">
+                        <div class="text-uppercase fw-semi display-4" style="letter-spacing: .125rem;">{{title}}</div>
+                        <p class="mx-auto" style="max-width: 46.875rem;">{{bodyText}}</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- default image version : END -->
+    </div>
+
+</template>

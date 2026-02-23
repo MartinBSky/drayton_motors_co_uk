@@ -1,0 +1,10 @@
+<template bsk-element="bsk-specs-table">
+    <table class="table" :class="tableClass" @vue:mounted="init($el)">
+        <tbody class="row row-cols-1" :class="rowCols">
+            <tr v-for="(value, key) in specsObj">
+                <th scope="row" class="w-100">{{key.trim()}}</th>
+                <td class="text-end">{{value.trim()}}</td>
+            </tr>
+        </tbody>
+    </table>
+</template>

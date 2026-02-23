@@ -1,0 +1,61 @@
+<template bsk-element="bsk-page-share">
+
+  <div class="d-none" @vue:mounted="init($el)">
+    <div id="share" class="rounded px-3 px-md-5 py-6" style="min-width: 30%;">
+      <div class="container-fluid">
+        <div class="row pb-3">
+          <div class="col-12 text-center">
+            <h3>Share this page</h3>
+          </div>
+        </div>
+        <div class="row g-2 text-center">
+          <div class="col-6 col-sm-3 mb-2">
+            <a :href="`https://www.facebook.com/sharer/sharer.php?u=${pageUrl}&title=${pageTitle}`" target="_blank"
+              class="d-block bg-primary p-2 text-white w-100">
+              <i class="fa-brands fa-facebook-f fs-4"></i>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3 mb-2">
+            <a :href="`https://twitter.com/intent/tweet?original_referer=${pageUrl}&text=${pageTitle}`" target="_blank"
+              class="d-block bg-primary p-2 text-white w-100">
+              <i class="fa-brands fa-twitter fs-4"></i>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3 mb-2">
+            <a :href="`https://www.linkedin.com/shareArticle?mini=true&url=${pageUrl}&title=${pageTitle}`"
+              target="_blank" class="d-block bg-primary p-2 text-white w-100">
+              <i class="fa-brands fa-linkedin fs-4"></i>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3 mb-2">
+            <a :href="`mailto:?subject=${pageTitle}&body=Check out this page - ${pageUrl}`" target="_blank"
+              class="d-block bg-primary p-2 text-white w-100">
+              <svg width="25" height="20" viewBox="0 0 17 15">
+                <path fill="#fff"
+                  d="M 15,0 H 1.6666667 C 0.75,0 0.00833333,0.75 0.00833333,1.6666667 L 0,11.666667 c 0,0.916666 0.75,1.666666 1.6666667,1.666666 H 15 c 0.916667,0 1.666667,-0.75 1.666667,-1.666666 V 1.6666667 C 16.666667,0.75 15.916667,0 15,0 Z M 15,3.3333333 8.3333333,7.5 1.6666667,3.3333333 V 1.6666667 L 8.3333333,5.8333333 15,1.6666667 Z">
+                </path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="row pt-3">
+          <div class="col-12">
+            <div class="input-group">
+              <input ref="url-input" type="text" class="form-control" :placeholder="pageUrl" :value="pageUrl"
+                :aria-label="pageUrl" aria-describedby="copy-btn">
+              <button @click.prevent="copyFunction" class="btn btn-primary btn-blank" id="copy-btn">Copy <span
+                  class="d-none d-sm-inline">link</span>
+              </button>
+            </div>
+          </div>
+          <div class="text-end position-relative pb-5">
+            <p class="small position-absolute text-success end-0 bottom-0 p-1"
+              :class="showCopyAlert ? 'd-inline-flex' : 'd-none'">
+              Link is now copied to your clipboard
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

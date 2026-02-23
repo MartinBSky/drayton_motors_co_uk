@@ -1,0 +1,104 @@
+<template bsk-element="bsk-sticky-summary">
+    <style>
+
+        bsk-sticky-summary .sticky {
+            top: -150px;
+            transition: top .5s;
+            z-index: 999;
+            opacity: 0.95;
+        }
+
+        bsk-sticky-summary .sticky.fixed {
+            top: 0;
+        }
+
+        bsk-sticky-summary .d-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr;
+            gap: 0px 0px;
+            grid-template-areas: "image titles spec cta";
+        }
+
+        @media only screen and (min-width: 576px) and (max-width: 767px) {
+            bsk-sticky-summary .d-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media only screen and (min-width: 767px) and (max-width: 1199px) {
+            bsk-sticky-summary .d-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            bsk-sticky-summary .d-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+                column-gap: 2rem;
+            }
+        }
+
+        bsk-sticky-summary div:has([slot="image"]) {
+            grid-column: 1;
+        }
+
+
+        @media only screen and (max-width: 767px) {
+            bsk-sticky-summary .sticky img {
+                object-fit: cover;
+                max-height: 60px;
+            }
+        }
+
+        bsk-sticky-summary :is([slot="shortlist"], [slot="titles"]) {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Overrides for shortlist icon when nested in bsk-sticky-summary */
+        bsk-sticky-summary bsk-shortlist-local-heart {
+            position: relative !important;
+            margin: 0 !important;
+        }
+
+        bsk-sticky-summary [slot="shortlist"] {
+            padding-left: 0.75rem;
+            transform: translateY(1.5px);
+        }
+    </style>
+    <div
+    @vue:mounted="init($el)"
+    ref="sticky"
+    class="sticky container-fluid bg-dark text-white start-0 p-2 position-fixed w-100"
+    :class="{'fixed': fixToTop, 'top-0': fixToTop}"
+    >
+        <div class="d-grid container-xxl py-1">
+            <div class="flex-c justify-content-start gap-4">
+                <slot name="image"></slot>
+                <p class="flex-c my-0">
+                    <slot name="titles"></slot>
+                </p>
+            </div>
+            <!-- Vehicle Spec Summary -->
+            <div class="d-none d-xl-flex flex-c gap-4 border-start border-end">
+                <span class="col-auto">{{specOne}}</span>
+                <span class="col-auto">{{specTwo}}</span>
+                <span class="col-auto">{{specThree}}</span>
+            </div>
+            <div class="d-none d-md-flex flex-c justify-content-end">
+                <h3 v-if="price" class="d-none d-md-block h5 fw-normal flex-c-col flex-lg-row gap-2 mb-0 pe-xxl-3">
+                    <span>£{{price}}</span>
+                    <span class="fs-6">or</span>
+                    <span>£{{monthlyPrice ? monthlyPrice : 'POA'}}</span>
+                    <span v-if="monthlyPrice" class="fs-6">p/m</span>
+                </h3>
+                <div v-if="ctaUrl" class="flex-c">
+                    <a :href="ctaUrl" class="btn btn-primary gtm-track--btn_email ms-2">Enquire Now</a>
+                </div>
+                <slot name="shortlist"></slot>
+            </div>
+        </div>
+    </div>
+</template>

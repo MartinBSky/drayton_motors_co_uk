@@ -1,0 +1,12 @@
+<template bsk-element="bsk-article-full-width">
+    <section class="container-xxl text-center" style="padding: 5rem 0;">
+        <div class="flex-c-col gap-4 px-3">
+            <h2 class="h1 mb-0">{{title}}</h2>
+            <p class="mx-auto mb-0" style="max-width: 120ch;">
+                <slot name="article-body-copy"></slot>
+            </p>
+            <slot name="article-icons"></slot>
+            <slot name="article-cta"></slot>
+        </div>
+    </section>
+</template>
