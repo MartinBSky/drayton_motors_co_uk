@@ -1,0 +1,15 @@
+@import "./maps/spacers";
+
+:root {
+  // spacing sizes
+  // these follow the sizes in the sass map $spacers in _variables.scss
+  // use like this: var(--bsk-spacer-1);
+
+  @for $i from 1 through length($bsk-spacers) {
+
+    @for $i from 1 through length($bsk-spacers) {
+      $key: nth(map-keys($bsk-spacers), $i);
+      --bsk-spacer-#{$i - 1}: #{map-get($bsk-spacers, $key)};
+    }
+  }
+}

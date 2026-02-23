@@ -1,0 +1,70 @@
+.proxy-list {
+
+	li {
+		margin-bottom: var(--bsk-spacer-1);
+
+		span {
+			display: inline-flex;
+			align-items: center;
+		}
+
+	$proxy-color-map: (
+			"black": #000,
+			"blue": #03c,
+			"bronze": #c90,
+			"brown": #630,
+			"gold": #c93,
+			"green": #090,
+			"grey": #999,
+			"orange": #f60,
+			"purple": #639,
+			"red": #c00,
+			"yellow": #ff0,
+			"silver": #ccc,
+		);
+
+		// Generates classes for all the colors in the key
+
+		@each $key, $color in $proxy-color-map{
+			&.proxy-#{$key} span::before {
+				background-color: $color;
+			}
+		}
+
+		// Generates the class for white (since it needs a border
+
+		&.proxy-white span::before {
+				background-color: #fff;
+				border: 1px solid #aeaeae;
+		}
+
+		&.proxy-unknown::after {
+			position: absolute;
+			top: 7px;
+			right: 10px;
+			color: #3c5866;
+			content: "?";
+			font-family: "Open Sans", "Arial", "Helvetica", sans-serif;
+			font-weight: bold;
+			text-align: center;
+		}
+	}
+}
+
+.colour-group {
+
+	.proxy-list {
+
+		li {
+
+			span::before {
+				display: inline-block;
+				content: "";
+				width: 1em;
+				height: 1em;
+				border-radius: 50%;
+				margin-right: var(--bsk-spacer-1);
+			}
+		}
+	}
+}

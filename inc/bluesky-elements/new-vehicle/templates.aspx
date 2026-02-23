@@ -1,0 +1,9 @@
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card-body.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card-img.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card-modal.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card-price.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card-spec.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card-title.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-card.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-data-card.html" -->
+<!--#include file="/inc/bluesky-elements/new-vehicle/bsk-cap-modal-trigger.html" -->

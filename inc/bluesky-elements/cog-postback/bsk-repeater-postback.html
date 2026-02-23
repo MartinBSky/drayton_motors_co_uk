@@ -1,0 +1,17 @@
+<template bsk-element="bsk-repeater-postback">
+    <style>
+        bsk-repeater-postback {
+            display: inline-block;
+            width: auto !important;
+        }
+
+        bsk-repeater-postback .filter-btn.active {
+            pointer-events: none;
+        }
+    </style>
+    <a @vue:mounted="init($el)"
+        @click="loadRepeaterQuery($el)"
+        role="button"
+        :class="{ active: isActive() }"
+        class="btn btn-outline-primary col-auto filter-btn">{{btnText}}</a>
+</template>
